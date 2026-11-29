@@ -1,10 +1,10 @@
 # STATE.md: resume point (read first, keep under 30 lines)
 
-Updated: 2026-10-29
+Updated: 2026-11-29
 
 ## Now
-- Task: Removed AI-template patterns across Hero, ClientWork, ContactSection, Footer, and /contact.
-- Uncommitted changes: none. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Locked Peacock Teal & Coral (Wada #247) on `/itinerary`, replaced framer-motion Book-By expand jitter with CSS grid rows, and fixed Bookings/Checklist 375px overflow.
+- Uncommitted changes: `/itinerary` route, `globals.css`, `ThemeFontSwitcher.tsx` isolation, `docs/ASSETS.md`, `docs/ARCHITECTURE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
@@ -23,7 +23,7 @@ Updated: 2026-10-29
 - TODO-VERIFY: Clear rights for Pinterest demo images in `docs/ASSETS.md`.
 
 ## Recent (max 5, one line each)
+- 2026-11-29 — Built `/itinerary` China-first travel hub (`noindex`, Yunnan Plan A/B, Waiter Card, 33 local CC images).
 - 2026-10-29 — Applied workspace harness; added pointer files and removed a dead doc reference.
 - Audit phases 1-6 finished (legal, privacy, pricing, security headers, honeypot).
 - Installed `check-design.mjs`, `gen-arch.mjs`, `verify.mjs` and updated `package.json`.
-- Archived 3,500+ lines of redundant demo code to `archive/old-demos/`.

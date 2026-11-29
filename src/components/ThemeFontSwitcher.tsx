@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { runThemeTransition } from "./theme-transition";
 
 export interface PaletteTone {
@@ -1115,6 +1116,8 @@ export function applyPaletteAndFonts(
  * never resets or interrupts the 15s / 10s countdown timer.
  */
 export default function ThemeFontSwitcher() {
+  const pathname = usePathname();
+  const isIsolatedRoute = pathname?.startsWith("/itinerary") ?? false;
   const [paletteId, setPaletteId] = useState("00");
   const [fontId, setFontId] = useState("00");
   const [isLightMode, setIsLightMode] = useState(true);
@@ -1141,6 +1144,7 @@ export default function ThemeFontSwitcher() {
 
   // Initial load from localStorage
   useEffect(() => {
+    if (isIsolatedRoute) return;
     const savedPalette = localStorage.getItem("ag_wada_palette") || "00";
     const savedFont = localStorage.getItem("ag_font_pair") || "00";
     const savedAuto = localStorage.getItem("ag_auto_cycle");
@@ -1154,10 +1158,11 @@ export default function ThemeFontSwitcher() {
       setAutoCycleEnabled(false);
     }
     applyPaletteAndFonts(savedPalette, savedFont, !light);
-  }, []);
+  }, [isIsolatedRoute]);
 
   // Listen for manual Light/Dark button clicks from Header.tsx
   useEffect(() => {
+    if (isIsolatedRoute) return;
     const onManualModeChange = (e: Event) => {
       const custom = e as CustomEvent<{ isLightMode: boolean }>;
       if (custom.detail && typeof custom.detail.isLightMode === "boolean") {
@@ -1169,7 +1174,7 @@ export default function ThemeFontSwitcher() {
     window.addEventListener("ag-manual-theme-toggle", onManualModeChange);
     return () =>
       window.removeEventListener("ag-manual-theme-toggle", onManualModeChange);
-  }, []);
+  }, [isIsolatedRoute]);
 
   const themeStepDirRef = useRef<1 | -1>(1);
 
@@ -1235,7 +1240,7 @@ export default function ThemeFontSwitcher() {
   // Persistent 1s tick in RootLayout: 15s for Theme -> 10s for Font -> 15s for Theme
   // Side effects run outside React setState updater so StrictMode never double-fires both theme & font!
   useEffect(() => {
-    if (!autoCycleEnabled) return;
+    if (isIsolatedRoute || !autoCycleEnabled) return;
 
     const timer = window.setInterval(() => {
       if (secondsRef.current <= 1) {
@@ -1257,14 +1262,14 @@ export default function ThemeFontSwitcher() {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [autoCycleEnabled, triggerRandomSwitch]);
+  }, [isIsolatedRoute, autoCycleEnabled, triggerRandomSwitch]);
 
   const handleDisable = () => {
     setAutoCycleEnabled(false);
     localStorage.setItem("ag_auto_cycle", "0");
   };
 
-  if (!autoCycleEnabled || secondsLeft > 5) {
+  if (isIsolatedRoute || !autoCycleEnabled || secondsLeft > 5) {
     return null;
   }
 

@@ -6,14 +6,13 @@ Project rules only. Working, safety, code and copy-ban rules live in the global 
 1. Read `docs/STATE.md` (resume point), then `docs/ARCHITECTURE.md` (route and file map). Both are small.
 2. Open only what the map points to, by line range.
 3. Finish with `npm run verify` (tsc + check:legal + check:design). No `npm run build` for routine edits.
-4. After the task, update `docs/STATE.md` (max 5 lines).
+4. After the task, update `docs/STATE.md` (max 5 lines). Older history lives in `docs/archive/`; never read it unless asked.
 
 | File | Read when |
 |---|---|
 | `docs/STATE.md` | always, first |
 | `docs/ARCHITECTURE.md` | always, second |
 | `docs/DESIGN.md` | UI, layout, components |
-| `docs/INSPO_WORKFLOW.md` | picking references or library components |
 | `docs/PRICING.md` | prices, offers, marketing copy |
 | `docs/ASSETS.md` | any image, icon, font, logo, model |
 | `docs/CHANGE_PLAN.md` | tick items only, don't rewrite |

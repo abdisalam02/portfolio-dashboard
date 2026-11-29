@@ -5,35 +5,40 @@ Read this before searching. Open files by line range. Never read a "Big file" wh
 ## Routes
 | URL | Entry (lines) | UI lives in (lines) |
 |---|---|---|
-| / | src/app/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/Hero.tsx (81)<br>src/components/ClientWork.tsx (362) |
+| / | src/app/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/Hero.tsx (73)<br>src/components/ClientWork.tsx (320) |
 | /api/auth-pin | src/app/api/auth-pin/route.ts (21) | API handler |
 | /api/generate-pitch | src/app/api/generate-pitch/route.ts (256) | API handler |
 | /api/send-email | src/app/api/send-email/route.ts (321) | API handler |
-| /contact | src/app/contact/page.tsx (348) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (125) |
+| /contact | src/app/contact/page.tsx (348) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (128) |
 | /customizer | src/app/customizer/page.tsx (12) | src/app/library/page.tsx (778) |
-| /demo | src/app/demo/page.tsx (102) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (125)<br>src/components/StudioPinGate.tsx (149) |
+| /demo | src/app/demo/page.tsx (102) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (128)<br>src/components/StudioPinGate.tsx (149) |
 | /demo/cakes | src/app/demo/cakes/page.tsx (17) | src/components/demo/LuffyCakesView.tsx (1857)<br>src/components/StudioPinGate.tsx (149) |
 | /demo/nails | src/app/demo/nails/page.tsx (17) | src/components/demo/StudioKloNailsView.tsx (1168)<br>src/components/StudioPinGate.tsx (149) |
 | /estimate | src/app/estimate/page.tsx (6) | self-contained |
 | /inspo | src/app/inspo/page.tsx (618) | src/data/inspo-index.json (1432)<br>src/components/library/extracted/WeeklyAvailabilityTicker.tsx (54)<br>src/components/library/extracted/EditorialGridBooking.tsx (93) |
+| /itinerary | src/app/itinerary/page.tsx (6) | src/components/itinerary/ItineraryApp.tsx (161) |
 | /library | src/app/library/page.tsx (778) | src/components/library/registry.ts (2234)<br>src/components/library/ComponentCard.tsx (152)<br>src/components/library/types.ts (62) |
 | /planner | src/app/planner/page.tsx (6) | self-contained |
 | /preview/cakes | src/app/preview/cakes/page.tsx (13) | src/components/demo/LuffyCakesView.tsx (1857)<br>src/components/StudioPinGate.tsx (149) |
 | /preview/nails | src/app/preview/nails/page.tsx (13) | src/components/demo/StudioKloNailsView.tsx (1168)<br>src/components/StudioPinGate.tsx (149) |
 | /pricing | src/app/pricing/page.tsx (6) | self-contained |
-| /privacy | src/app/privacy/page.tsx (135) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (125)<br>src/config/legal.ts (19) |
+| /privacy | src/app/privacy/page.tsx (135) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (128)<br>src/config/legal.ts (19) |
 | /studio | src/app/studio/page.tsx (1426) | self-contained |
-| /work | src/app/work/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/ClientWork.tsx (362)<br>src/components/Footer.tsx (125) |
+| /work | src/app/work/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/ClientWork.tsx (320)<br>src/components/Footer.tsx (128) |
 
 ## Big files (over 500 lines: use these ranges)
+### src/data/chinaItineraryData.ts (2716 lines)
+ChinaItineraryConfig L130-174; chinaItineraryData L175-2716
+### src/data/itineraryData.ts (2621 lines)
+WAITER_CARD L236-255; FLIGHT_LEGS L256-352; HOTEL_BOOKINGS L353-456; TRANSIT_MODES L457-479; CITY_LEGS L480-2601; PART_2_THAILAND L2602-2621
 ### src/components/library/registry.ts (2234 lines)
 Mostly data or one block. Split it or add an index before editing.
 ### src/components/demo/LuffyCakesView.tsx (1857 lines)
 LuffyCakesLogo L26-56; GALLERY_CAKES L243-293; SIGNATURE_PRESETS L294-359; FROSTING_OPTIONS L393-425; LuffyCakesView L434-1857
 ### src/app/studio/page.tsx (1426 lines)
 generateCuratedPitch L29-162; StudioPage L163-1426
-### src/components/ThemeFontSwitcher.tsx (1297 lines)
-WADA_PALETTES L36-788; FONT_PAIRINGS L811-1049; applyPaletteOnly L1053-1088; ThemeFontSwitcher L1117-1297
+### src/components/ThemeFontSwitcher.tsx (1302 lines)
+WADA_PALETTES L37-789; FONT_PAIRINGS L812-1050; applyPaletteOnly L1054-1089; ThemeFontSwitcher L1118-1302
 ### src/components/demo/StudioKloNailsView.tsx (1168 lines)
 PALETTES L34-97; SERVICES L139-181; LOOKBOOK L182-245; StudioKloNailsView L285-1168
 ### src/components/library/HeroComponents.tsx (916 lines)
@@ -46,12 +51,16 @@ BookingDateStrip L19-63; BookingTimeMatrix L64-103; BookingBoardingPass L104-142
 GalleryFilmstrip L8-49; GalleryEditorialDuo L50-83; GalleryMasonryTrio L84-109; GalleryPolaroidSpecimen L110-135; GalleryVerticalStacker L136-158; GalleryHoverZoom L159-200; GallerySixGrid L201-227; GalleryBeforeAfter L245-282; GalleryBlueprintReveal L283-312; GalleryCircularFraming L313-332; GalleryFocusTrio L333-358; GalleryTerracottaUrns L359-381; GalleryCakeFlavorsGrid L382-408; GalleryZenMatchaNails L409-436; GalleryCyberChromeGrillz L437-462; GalleryNeoPopStickerPinboard L463-496; GalleryMagicParallaxStack L497-528; GalleryLuxuryGoldJewels L529-552; GalleryWedding35mmFilm L553-576; GalleryBarberFadeGrid L577-602; GalleryEspressoPolaroidStrip L622-651; GalleryRetroSunsetMosaic L652-685
 ### src/components/library/DropdownComponents.tsx (655 lines)
 AccordionHairlineRule L16-48; AccordionBrutalistCell L49-81; AccordionNumberedDossier L82-117; AccordionSideBySide L118-158; AccordionPlusMinus L159-184; AccordionFloatingCards L185-215; AccordionServicePrice L216-245; AccordionTabPills L246-275; AccordionCodeInspector L276-310; AccordionChevronSnap L311-334; AccordionNestedDrilldown L335-380; AccordionBorderlessGhost L381-408; AccordionTerracottaPill L409-432; AccordionPatisserieFlavors L433-464; AccordionWabiSabiTea L465-486; AccordionCyberTerminal L487-508; AccordionNeoPopChunky L509-532; AccordionMagicGlassGlow L533-557; AccordionLuxuryGoldAtelier L558-584; AccordionWeddingTimeline L585-610; AccordionBarberQueueCheck L611-634; AccordionBotanicalCare L635-655
+### src/components/itinerary/BookingsPageView.tsx (642 lines)
+PREP_ITEMS L43-81; PHOTO_CREDITS L82-109; StatusBadge L119-143; BookingsPageView L144-642
 ### src/components/theme-transition.ts (637 lines)
 nextVariant L74-94; getKeyframesPx L111-143; shouldUseDomClone L144-167; applyThemeSnapshot L182-207; runDomCloneTransition L208-526; runDesktopViewTransition L527-603; runThemeTransition L604-637
 ### src/app/inspo/page.tsx (618 lines)
 EXTRACTED_MAP L30-55; Pill L98-126; InspectModal L127-343; InspoVaultInner L344-610
 ### src/components/library/NavComponents.tsx (605 lines)
 NavEditorialSplit L20-39; NavBrutalistGrid L40-60; NavFloatingPill L61-84; NavTerminalHud L85-105; NavMagazineStack L106-127; NavUnderlineRule L128-155; NavCornerAnchors L156-176; NavBottomDock L177-213; NavMarqueeTicker L214-234; NavAtelierCart L235-254; NavDotDrawer L255-294; NavFolderTabs L329-359; NavTerracottaEarthy L360-379; NavNeoBrutalistPop L437-456; NavMagicFloatingDock L457-478; NavStreetwearBadge L516-535; NavNordicCobaltPill L555-578; NavY2KChromeMarquee L579-605
+### src/components/itinerary/FlightsVisaModal.tsx (586 lines)
+READINESS_ITEMS L42-74; PHOTO_CREDITS L75-106; FlightsVisaModal L107-586
 ### src/components/library/PricingComponents.tsx (549 lines)
 PricingEditorialLedger L7-36; PricingBrutalist3Tier L37-67; PricingTerracottaCards L68-91; PricingPatisserieTiers L92-119; PricingWabiSabiMenu L120-143; PricingCyberGrillzCaps L144-171; PricingNeoPopStickers L172-193; PricingMagicGlowingCard L194-214; PricingLuxuryJewelryCarat L215-238; PricingWeddingPackages L239-266; PricingBarberBoard L267-292; PricingBotanicalSubscription L293-314; PricingAddonChecklist L315-367; PricingSliderDeposit L368-389; PricingSplitTwoTone L390-413; PricingNordicCobaltMatrix L429-487; PricingSolarAmberIndustrial L488-517; PricingNeoMintTreatmentTree L518-549
 

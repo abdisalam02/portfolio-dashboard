@@ -239,3 +239,37 @@ input, textarea {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+/* Scoped /itinerary typography, locked Peacock Teal & Coral theme, and scrollbar hiding */
+.itinerary-root {
+  --font-heading: var(--font-jakarta);
+  --font-body: var(--font-jakarta);
+  --font-mono: var(--font-ibm-mono);
+  --it-bg: #F3F8F8;
+  --it-surface: #FFFFFF;
+  --it-soft: #E3EFEF;
+  --it-track: #CFE1E1;
+  --it-ink: #10282A;
+  --it-muted: #4B6366;
+  --it-accent: #DF6A53;
+  --it-accent-fg: #FFFFFF;
+  --it-accent-deep: #A8422E;
+  --it-border: rgba(16, 40, 42, 0.10);
+}
+
+.itinerary-root h1,
+.itinerary-root h2,
+.itinerary-root h3,
+.itinerary-root h4 {
+  font-family: var(--font-jakarta), var(--font-dmsans), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.itinerary-scroll-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.itinerary-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+

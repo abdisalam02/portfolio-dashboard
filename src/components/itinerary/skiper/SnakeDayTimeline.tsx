@@ -1,0 +1,268 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import {
+  FiCoffee,
+  FiNavigation,
+  FiTruck,
+  FiArrowUpRight,
+  FiCheck,
+} from "react-icons/fi";
+import { MdFlight, MdTrain, MdDirectionsWalk } from "react-icons/md";
+import {
+  DayBackup,
+  ItineraryDay,
+  TimelineStep,
+  TransitMode,
+} from "@/data/chinaItineraryData";
+import ItineraryImage from "../ItineraryImage";
+import PhotoCard from "../PhotoCard";
+
+interface SnakeDayTimelineProps {
+  day: ItineraryDay;
+  onSelectStep: (step: TimelineStep) => void;
+  onSelectBackup: (backup: DayBackup) => void;
+  visitedIds: string[];
+}
+
+function HopIcon({ mode }: { mode: TransitMode }) {
+  if (mode === "Flight") return <MdFlight className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (mode === "Bullet Train") return <MdTrain className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (mode === "Walk") return <MdDirectionsWalk className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (mode === "Private Car" || mode === "Park Shuttle" || mode === "DiDi")
+    return <FiTruck className="h-3.5 w-3.5" aria-hidden="true" />;
+  return <FiNavigation className="h-3.5 w-3.5" aria-hidden="true" />;
+}
+
+const STEP_PILL: Record<
+  TimelineStep["stepType"],
+  { label: string; classes: string }
+> = {
+  transit: { label: "Transit", classes: "bg-[var(--it-soft)] text-[var(--it-ink)]" },
+  sight: { label: "Sight", classes: "bg-black/75 text-white" },
+  food: { label: "Food", classes: "bg-[var(--it-accent)] text-[var(--it-accent-fg)]" },
+  "free-time": { label: "Free Time", classes: "bg-[var(--it-soft)] text-[var(--it-accent-deep)]" },
+  hotel: { label: "Stay", classes: "bg-[var(--it-surface)] text-[var(--it-ink)]" },
+};
+
+/**
+ * Skiper19-inspired curving accent SVG snake scroll timeline
+ * modeled directly after Image 2: draws smoothly with scroll progress while
+ * anchoring big image-first stop cards and inline transit connectors.
+ */
+export default function SnakeDayTimeline({
+  day,
+  onSelectStep,
+  onSelectBackup,
+  visitedIds,
+}: SnakeDayTimelineProps) {
+  const snakeRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: snakeRef,
+    offset: ["start 80%", "end 85%"],
+  });
+  const pathLength = useSpring(scrollYProgress, {
+    stiffness: 130,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  // Smooth S-curve snake coordinates inside a 0..100 x 0..1000 SVG canvas
+  const snakePath =
+    "M 50 0 C 86 90, 14 210, 50 320 C 86 430, 14 550, 50 660 C 86 770, 14 890, 50 1000";
+
+  return (
+    <div className="space-y-8">
+      {/* Compact Day Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] px-4 py-3.5 sm:px-5">
+        <div>
+          <p className="text-xs font-medium text-[var(--it-accent-deep)]">
+            Day {day.dayNumber} / {day.weekdayLabel} / {day.baseLocation}
+          </p>
+          <h2 className="mt-0.5 text-xl font-semibold text-[var(--it-ink)] sm:text-2xl">
+            {day.headline}
+          </h2>
+        </div>
+        <span className="rounded-full bg-[var(--it-soft)] px-3 py-1 text-xs font-medium text-[var(--it-ink)]">
+          {day.steps.length} stops
+        </span>
+      </div>
+
+      {/* Curving Accent SVG Snake Container */}
+      <div ref={snakeRef} className="relative py-2">
+        {/* Desktop Center Snake SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-y-0 left-1/2 hidden h-full w-48 -translate-x-1/2 md:block"
+        >
+          <path
+            d={snakePath}
+            fill="none"
+            stroke="var(--it-track)"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          <motion.path
+            d={snakePath}
+            fill="none"
+            stroke="var(--it-accent)"
+            strokeWidth="12"
+            strokeLinecap="round"
+            style={{ pathLength }}
+          />
+        </svg>
+
+        {/* Mobile Left-Spine Flowing Snake SVG */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 36 1000"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute bottom-0 left-1 top-0 h-full w-9 md:hidden"
+        >
+          <path
+            d="M 18 0 C 32 120, 4 240, 18 360 C 32 480, 4 600, 18 720 C 32 840, 4 940, 18 1000"
+            fill="none"
+            stroke="var(--it-track)"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <motion.path
+            d="M 18 0 C 32 120, 4 240, 18 360 C 32 480, 4 600, 18 720 C 32 840, 4 940, 18 1000"
+            fill="none"
+            stroke="var(--it-accent)"
+            strokeWidth="7"
+            strokeLinecap="round"
+            style={{ pathLength }}
+          />
+        </svg>
+
+        {/* Chronological Stop Cards + Transit Connectors */}
+        <div className="relative z-10 space-y-5 pl-10 md:space-y-6 md:pl-0">
+          {day.steps.map((step, idx) => {
+            const isLeft = idx % 2 === 0;
+            const visited = visitedIds.includes(step.id);
+            const pill = STEP_PILL[step.stepType];
+
+            return (
+              <div key={step.id} className="space-y-4">
+                <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2 md:gap-14">
+                  {/* Card Column (alternates left/right on desktop) */}
+                  <div className={isLeft ? "md:col-start-1" : "md:col-start-2"}>
+                    <article
+                      onClick={() => onSelectStep(step)}
+                      className="group relative cursor-pointer overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
+                    >
+                      <ItineraryImage
+                        src={step.image}
+                        alt={step.title}
+                        chineseLabel={step.chineseName}
+                        aspectClass="aspect-[16/10]"
+                        radiusClass="rounded-[20px]"
+                        className="transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.18) 50%, rgba(16,16,16,0.14) 100%)",
+                        }}
+                      />
+
+                      {/* Top Badges */}
+                      <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
+                            {step.timeSlot}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${pill.classes}`}
+                          >
+                            {step.stepType === "free-time" ? (
+                              <FiCoffee className="h-3 w-3" aria-hidden="true" />
+                            ) : null}
+                            {step.halalStatus === "halal-bonus"
+                              ? "Halal 清真"
+                              : pill.label}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          {visited ? (
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                              <FiCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                            </span>
+                          ) : null}
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                            <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Bottom Title */}
+                      <div className="absolute bottom-3 left-3.5 right-3.5">
+                        <p className="text-[11px] font-medium text-white/80">
+                          {step.duration}
+                          {step.isOptional ? " / Optional" : ""}
+                        </p>
+                        <h3 className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-white sm:text-lg">
+                          {step.title}
+                        </h3>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                {/* Transit Connector Pill Riding the Snake */}
+                {step.transitToNext ? (
+                  <div className="flex justify-start md:justify-center">
+                    <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-3.5 py-1.5 text-xs text-[var(--it-ink)]">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                        <HopIcon mode={step.transitToNext.mode} />
+                      </span>
+                      <span className="truncate font-medium">
+                        {step.transitToNext.mode} / {step.transitToNext.estMinutes}m /{" "}
+                        {step.transitToNext.estRmb}
+                      </span>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Day Backups & Swaps Photo Grid */}
+      {day.dayBackups.length > 0 ? (
+        <section aria-label="Backups for this day" className="space-y-3 pt-2">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold text-[var(--it-ink)]">
+              Backups &amp; Swaps for Day {day.dayNumber}
+            </h3>
+            <span className="text-xs text-[var(--it-muted)]">Tap for details</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            {day.dayBackups.map((bk) => (
+              <PhotoCard
+                key={bk.id}
+                title={bk.title}
+                subtitle={bk.transitFromPath}
+                chineseName={bk.chineseName}
+                images={bk.images}
+                badgeText="Backup"
+                badgeVariant="default"
+                aspectClass="aspect-[4/3]"
+                onClick={() => onSelectBackup(bk)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
