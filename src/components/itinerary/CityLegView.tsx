@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import {
   FiCloud,
   FiChevronDown,
@@ -23,6 +24,15 @@ import MorphTabs from "./skiper/MorphTabs";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import SnakeDayTimeline from "./skiper/SnakeDayTimeline";
 
+const CityMapView = dynamic(() => import("./CityMapView"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[54dvh] min-h-[340px] items-center justify-center rounded-[20px] border border-[var(--it-border)] bg-[var(--it-soft)] text-xs font-medium text-[var(--it-muted)]">
+      Loading interactive city map...
+    </div>
+  ),
+});
+
 interface CityLegViewProps {
   region: RegionInfo;
   days: ItineraryDay[];
@@ -30,7 +40,7 @@ interface CityLegViewProps {
   visitedIds: string[];
 }
 
-type CitySectionTab = "days" | "stays" | "alerts";
+type CitySectionTab = "days" | "map" | "stays" | "alerts";
 
 /**
  * Clean Region View featuring Image 1 charcoal photo hero + thumbnail strip,
@@ -163,18 +173,21 @@ export default function CityLegView({
       </section>
 
       {/* Clean Two Controls: MorphTabs + Day Picker */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <MorphTabs
-            layoutId={`city-tabs-${region.id}`}
-            activeId={sectionTab}
-            onChange={setSectionTab}
-            items={[
-              { id: "days", label: "Days" },
-              { id: "stays", label: `Stays (${region.hotels.length})` },
-              { id: "alerts", label: `Pacing Alerts (${regionAlerts.length})` },
-            ]}
-          />
+      <div className="min-w-0 space-y-3">
+        <div className="min-w-0">
+          <FadeScrollTrack showIndicator={false}>
+            <MorphTabs
+              layoutId={`city-tabs-${region.id}`}
+              activeId={sectionTab}
+              onChange={setSectionTab}
+              items={[
+                { id: "days", label: "Days" },
+                { id: "map", label: "Map" },
+                { id: "stays", label: `Stays (${region.hotels.length})` },
+                { id: "alerts", label: `Alerts (${regionAlerts.length})` },
+              ]}
+            />
+          </FadeScrollTrack>
         </div>
 
         {sectionTab === "days" ? (
@@ -207,6 +220,16 @@ export default function CityLegView({
           </FadeScrollTrack>
         ) : null}
       </div>
+
+      {/* SECTION MAP: INTERACTIVE CITY MAP */}
+      {sectionTab === "map" ? (
+        <CityMapView
+          region={region}
+          days={days}
+          onOpenDetail={onOpenDetail}
+          visitedIds={visitedIds}
+        />
+      ) : null}
 
       {/* SECTION 1: DAYS */}
       {sectionTab === "days" ? (
