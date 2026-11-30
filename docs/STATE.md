@@ -3,8 +3,8 @@
 Updated: 2026-11-29
 
 ## Now
-- Task: Added interactive MapLibre + MapTiler `Map` tab (`CityMapView.tsx`, `itineraryMapCoords.ts`) inside `CityLegView.tsx` with numbered role pins, day paths, mid-leg transit pills, stays/backups toggles, 3D pitch, and Amap links.
-- Uncommitted changes: `package.json`, `package-lock.json`, `next.config.mjs`, `itineraryMapCoords.ts`, `CityMapView.tsx`, `CityLegView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Pinned `maplibre-gl@5.24.1` and added `script-src ... blob:` CSP in `next.config.mjs` to fix MapLibre worker loading (`Worker failed to load`) in Next.js 15 / Vercel.
+- Uncommitted changes: `package.json`, `package-lock.json`, `next.config.mjs`, `CityMapView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
