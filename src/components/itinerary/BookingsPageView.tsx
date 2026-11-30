@@ -50,7 +50,7 @@ const PREP_ITEMS = [
   {
     id: "onward-ticket",
     icon: "file",
-    title: "Printed Jan 22 KMG to Thailand ticket",
+    title: "Printed Jan 22 KMG to Krabi (FD 583 / FD 3215) ticket",
     note: "Mandatory proof at Chengdu TFU 240h TWOV immigration desk.",
   },
   {
@@ -424,7 +424,7 @@ export default function BookingsPageView() {
                 </h2>
               </div>
               <span className="rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-semibold text-[var(--it-accent-fg)]">
-                8h 39m exit margin
+                10h 29m exit margin
               </span>
             </div>
 
@@ -442,7 +442,7 @@ export default function BookingsPageView() {
                 </p>
               </div>
               <div className="rounded-[14px] bg-[var(--it-soft)] p-3.5">
-                <p className="text-[11px] text-[var(--it-accent-deep)]">3. Target Exit (KMG)</p>
+                <p className="text-[11px] text-[var(--it-accent-deep)]">3. Exit Flight (KMG)</p>
                 <p className="mt-1 text-xs font-semibold text-[var(--it-ink)]">
                   {twovTracker.exitFlightTarget}
                 </p>

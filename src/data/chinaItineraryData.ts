@@ -190,9 +190,10 @@ export const chinaItineraryData: ChinaItineraryConfig = {
     clockStart: "2027-01-13 00:00",
     hardExitDeadline: "2027-01-22 23:59",
     exitPort: "Kunming Changshui International Airport (KMG)",
-    exitFlightTarget: "2027-01-22 15:20 (KMG to Southern Thailand)",
+    exitFlightTarget:
+      "2027-01-22 13:30 (Thai AirAsia FD 583 KMG to DMK / FD 3215 to Krabi KBV)",
     checklist: [
-      "Print confirmed Jan 22 Kunming to Thailand onward flight ticket (mandatory at TFU 240h TWOV desk).",
+      "Print confirmed Jan 22 Kunming to Krabi (Thai AirAsia FD 583 / FD 3215) onward ticket (mandatory at TFU 240h TWOV desk).",
       "Save offline PDFs of all 5 China hotel confirmations.",
       "All provinces on this route (Sichuan, Chongqing, Yunnan) are approved for cross-province 240h TWOV travel.",
     ],
@@ -2271,13 +2272,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       weekdayLabel: "Fri Jan 22",
       regionId: "yunnan",
       headline:
-        "Green Lake Seagulls & Exit Flight to Southern Thailand (240h Deadline)",
-      baseLocation: "Kunming → Southern Thailand",
+        "Green Lake Seagulls & Thai AirAsia Exit to Krabi (240h Deadline)",
+      baseLocation: "Kunming to Krabi (KBV)",
       steps: [
         {
           id: "d11-s1",
-          timeSlot: "09:00–10:30",
-          duration: "1h 30m",
+          timeSlot: "08:00–09:05",
+          duration: "1h 05m",
           title: "Green Lake Park (Winter Seagulls) & Morning Coffee",
           chineseName: "翠湖公园",
           stepType: "free-time",
@@ -2289,7 +2290,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             estRmb: "¥15",
           },
           winterTip:
-            "Thousands of Siberian red-billed gulls winter on Green Lake every January: sunny 14°C stroll before flying to the tropics.",
+            "Thousands of Siberian red-billed gulls winter on Green Lake every January: crisp morning walk right after 07:55 sunrise before heading south.",
           image: "/itinerary/images/yunnan-dali-erhai-3.jpg",
           images: [
             "/itinerary/images/yunnan-dali-erhai-3.jpg",
@@ -2298,10 +2299,10 @@ export const chinaItineraryData: ChinaItineraryConfig = {
         },
         {
           id: "d11-s2",
-          timeSlot: "10:45–11:40",
-          duration: "55m",
-          title: "Check-Out & Early Lunch Near Shuncheng St",
-          chineseName: "顺城街早午餐",
+          timeSlot: "09:15–10:05",
+          duration: "50m",
+          title: "Check-Out & Breakfast Near Shuncheng St",
+          chineseName: "顺城街早餐",
           stepType: "food",
           halalStatus: "halal-bonus",
           transitToNext: {
@@ -2312,39 +2313,61 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             estRmb: "¥6",
           },
           winterTip:
-            "Pack your winter jacket into checked luggage right before heading to the metro.",
+            "Pack your winter jacket into checked luggage before boarding Metro Line 6.",
           image: "/itinerary/images/yunnan-food-2.jpg",
           images: ["/itinerary/images/yunnan-food-2.jpg"],
         },
         {
           id: "d11-s3",
-          timeSlot: "11:45–12:40",
-          duration: "55m",
+          timeSlot: "10:10–11:00",
+          duration: "50m",
           title: "Airport Transfer: Metro Line 6 to KMG",
           chineseName: "昆明长水国际机场 (地铁6号线)",
           stepType: "transit",
           halalStatus: "n/a",
           transitToNext: {
             mode: "Flight",
-            routeDetail: "Board 15:20 flight to Southern Thailand",
-            estMinutes: 160,
-            estRmb: "Booked onward",
+            routeDetail: "Check in and board Thai AirAsia FD 583 (13:30 KMG to DMK)",
+            estMinutes: 145,
+            estRmb: "Booked",
           },
           winterTip:
-            "CHUNYUN DAY 1 WARNING: Fri Jan 22 is the estimated start of Chunyun 2027. Take Metro Line 6 (not a taxi) to bypass highway traffic and arrive 2h 40m early.",
+            "CHUNYUN DAY 1 WARNING: Fri Jan 22 is the estimated start of Chunyun 2027. Take Metro Line 6 by 10:10 to reach KMG around 11:00 (2h 30m before FD 583; international counters close 60m prior).",
           image: "/itinerary/images/yunnan-hero.jpg",
           images: ["/itinerary/images/yunnan-hero.jpg"],
         },
         {
           id: "d11-s4",
-          timeSlot: "15:20",
-          duration: "5h 20m",
-          title: "International Flight: KMG to Southern Thailand (Krabi / Phuket)",
-          chineseName: "昆明 → 甲米 / 普吉",
+          timeSlot: "13:30–14:55",
+          duration: "2h 25m",
+          title: "Flight FD 583: Kunming (KMG) to Bangkok (DMK T1)",
+          chineseName: "昆明长水 → 曼谷廊曼 T1 (FD 583)",
+          stepType: "transit",
+          halalStatus: "n/a",
+          transitToNext: {
+            mode: "Walk",
+            routeDetail: "1h 45m DMK layover: Terminal 1 arrival to Terminal 2 domestic gate",
+            estMinutes: 105,
+            estRmb: "T1 to T2 transfer",
+          },
+          winterTip:
+            "Thai AirAsia FD 583 (Economy Promo), 13:30 GMT+08 to 14:55 GMT+07 at Don Mueang Terminal 1. Clears China exit immigration 10h 29m ahead of the Jan 22 23:59 240h TWOV hard deadline.",
+          image: "/itinerary/images/thailand-2.jpg",
+          images: [
+            "/itinerary/images/thailand-2.jpg",
+            "/itinerary/images/yunnan-hero.jpg",
+          ],
+        },
+        {
+          id: "d11-s5",
+          timeSlot: "16:40–18:05",
+          duration: "1h 25m",
+          title: "Flight FD 3215: Bangkok (DMK T2) to Krabi (KBV)",
+          chineseName: "曼谷廊曼 T2 → 甲米国际机场 (FD 3215)",
           stepType: "transit",
           halalStatus: "n/a",
           winterTip:
-            "Clears exit immigration cleanly 8+ hours ahead of your 240h Visa-Free Transit hard deadline (Jan 22 23:59).",
+            "Thai AirAsia FD 3215 (Economy Promo), 16:40 to 18:05 GMT+07 from Don Mueang Terminal 2 to Krabi International Airport (KBV). Total KMG to KBV time: 5h 35m (1 stop).",
           image: "/itinerary/images/thailand-hero.jpg",
           images: [
             "/itinerary/images/thailand-hero.jpg",
@@ -2386,15 +2409,15 @@ export const chinaItineraryData: ChinaItineraryConfig = {
     {
       id: "bk-flt-2",
       category: "flight",
-      item: "Kunming (KMG) to Krabi (KBV) / Phuket (HKT)",
-      tripDate: "Fri Jan 22, 2027 (15:20)",
-      bookByDate: "Dec 10, 2026",
-      status: "alarm-required",
-      bestPlatform: "THAI Airways direct or Trip.com",
-      estNok: "1,450–1,950 NOK",
-      costBasis: "per-person",
+      item: "Kunming (KMG) to Krabi (KBV): Thai AirAsia FD 583 + FD 3215",
+      tripDate: "Fri Jan 22, 2027 (13:30–18:05, 5h 35m, 1 stop DMK)",
+      bookByDate: "Booked",
+      status: "booked",
+      bestPlatform: "Thai AirAsia (Economy Promo)",
+      estNok: "Booked",
+      costBasis: "booked",
       criticalNote:
-        "Book earliest: Jan 22 is ~Chunyun Day 1, and confirmed onward ticket is mandatory proof for 240h TWOV entry on Jan 12.",
+        "FD 583 departs KMG 13:30 (GMT+08) and lands DMK T1 14:55 (GMT+07, 2h 25m). 1h 45m layover DMK T1 to T2. FD 3215 departs DMK T2 16:40 and lands Krabi KBV 18:05 (1h 25m). Print confirmation for the TFU 240h TWOV immigration desk.",
       coverImage: "/itinerary/images/thailand-hero.jpg",
     },
     {
@@ -2698,7 +2721,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
     dateRange: "Fri Jan 22 – Mon Feb 1, 2027",
     nights: 10,
     inboundTarget:
-      "Arrive Southern Thailand (Krabi KBV / Phuket HKT) evening of Fri Jan 22",
+      "Fri Jan 22, 18:05 (KBV): Thai AirAsia FD 583 (KMG 13:30 to DMK T1 14:55) + FD 3215 (DMK T2 16:40 to Krabi KBV 18:05, 5h 35m)",
     heroImages: [
       "/itinerary/images/thailand-hero.jpg",
       "/itinerary/images/thailand-2.jpg",

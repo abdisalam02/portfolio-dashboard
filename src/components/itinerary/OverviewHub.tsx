@@ -282,7 +282,7 @@ export default function OverviewHub({
 
             <div className="mt-3 flex items-center justify-between text-xs text-[var(--it-muted)]">
               <span>In: Jan 12, 13:55</span>
-              <span>Out: Jan 22, 15:20</span>
+              <span>Out: Jan 22, 13:30 (FD 583)</span>
             </div>
           </button>
 

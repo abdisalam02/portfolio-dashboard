@@ -3,8 +3,8 @@
 Updated: 2026-11-29
 
 ## Now
-- Task: Locked Peacock Teal & Coral (Wada #247) on `/itinerary`, replaced framer-motion Book-By expand jitter with CSS grid rows, and fixed Bookings/Checklist 375px overflow.
-- Uncommitted changes: `/itinerary` route, `globals.css`, `ThemeFontSwitcher.tsx` isolation, `docs/ASSETS.md`, `docs/ARCHITECTURE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Updated Jan 22 Kunming (KMG) to Krabi (KBV) exit flight to Thai AirAsia FD 583 (13:30–14:55 DMK T1) + FD 3215 (16:40 DMK T2–18:05 KBV), synced Day 11 & TWOV margin (10h 29m).
+- Uncommitted changes: `src/data/chinaItineraryData.ts`, `OverviewHub.tsx`, `BookingsPageView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
