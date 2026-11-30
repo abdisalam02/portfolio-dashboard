@@ -3,8 +3,8 @@
 Updated: 2026-11-29
 
 ## Now
-- Task: Pinned `maplibre-gl@5.24.1` and added `script-src ... blob:` CSP in `next.config.mjs` to fix MapLibre worker loading (`Worker failed to load`) in Next.js 15 / Vercel.
-- Uncommitted changes: `package.json`, `package-lock.json`, `next.config.mjs`, `CityMapView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Fixed all 10 Chengdu spots in `savedReelsPlaces.json` (moved from `chongqing` to `chengdu` with verified WGS-84 coords, removed hotlinked IG thumbnails), updated `normalizeRegion` + merge priority, and added 1-tap city `<select>` in `SavedReelsDrawer`.
+- Uncommitted changes: `src/data/savedReelsPlaces.*`, `src/app/api/itinerary/*`, `SavedReelsDrawer.tsx`, `CityMapView.tsx`, `CityLegView.tsx`, `ItineraryApp.tsx`, `docs/*`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

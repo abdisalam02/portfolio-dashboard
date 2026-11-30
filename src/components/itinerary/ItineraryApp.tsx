@@ -1,8 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FiMessageSquare, FiSearch } from "react-icons/fi";
+import { FiBookmark, FiMessageSquare, FiSearch } from "react-icons/fi";
 import { chinaItineraryData, TabId } from "@/data/chinaItineraryData";
+import {
+  INITIAL_SAVED_PLACES,
+  mergeSavedPlaces,
+  SAVED_PLACES_DELETED_KEY,
+  SAVED_PLACES_STORAGE_KEY,
+  SavedPlaceRegion,
+  SavedReelPlace,
+} from "@/data/savedReelsPlaces";
 import OverviewHub from "./OverviewHub";
 import CityLegView from "./CityLegView";
 import ThailandPlaceholderView from "./ThailandPlaceholderView";
@@ -10,6 +18,7 @@ import BookingsPageView from "./BookingsPageView";
 import SpotDetailSheet, { DetailTarget } from "./SpotDetailSheet";
 import WaiterCardModal from "./WaiterCardModal";
 import SearchModal from "./SearchModal";
+import SavedReelsDrawer from "./SavedReelsDrawer";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import MorphTabs from "./skiper/MorphTabs";
 
@@ -24,7 +33,18 @@ export default function ItineraryApp() {
   const [detailTarget, setDetailTarget] = useState<DetailTarget>(null);
   const [waiterOpen, setWaiterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [reelsOpen, setReelsOpen] = useState(false);
   const [visitedIds, setVisitedIds] = useState<string[]>([]);
+  const [savedPlaces, setSavedPlaces] = useState<SavedReelPlace[]>(
+    INITIAL_SAVED_PLACES
+  );
+  const [storageMode, setStorageMode] = useState<
+    "local-repo" | "upstash" | "browser-only"
+  >("browser-only");
+  const [mapRequest, setMapRequest] = useState<{
+    placeId: string;
+    seq: number;
+  } | null>(null);
 
   useEffect(() => {
     try {
@@ -32,10 +52,144 @@ export default function ItineraryApp() {
       if (savedVisited) {
         setVisitedIds(JSON.parse(savedVisited));
       }
+      const localSavedRaw = localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
+      const deletedRaw = localStorage.getItem(SAVED_PLACES_DELETED_KEY);
+      const localList: SavedReelPlace[] = localSavedRaw
+        ? JSON.parse(localSavedRaw)
+        : [];
+      const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+      setSavedPlaces(
+        mergeSavedPlaces(INITIAL_SAVED_PLACES, localList, deletedIds)
+      );
     } catch {
       // Ignore storage errors
     }
+
+    fetch("/api/itinerary/saved-places")
+      .then((res) => res.json())
+      .then((data: { ok?: boolean; storageMode?: "local-repo" | "upstash" | "browser-only"; places?: SavedReelPlace[] }) => {
+        if (!data?.ok) return;
+        if (data.storageMode) setStorageMode(data.storageMode);
+        if (Array.isArray(data.places)) {
+          try {
+            const localRaw = localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
+            const deletedRaw = localStorage.getItem(SAVED_PLACES_DELETED_KEY);
+            const localList: SavedReelPlace[] = localRaw ? JSON.parse(localRaw) : [];
+            const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
+            setSavedPlaces(
+              mergeSavedPlaces(data.places, localList, deletedIds)
+            );
+          } catch {
+            setSavedPlaces(data.places);
+          }
+        }
+      })
+      .catch(() => {
+        // Offline fallback keeps localStorage + INITIAL_SAVED_PLACES
+      });
   }, []);
+
+  const persistLocalSaved = (list: SavedReelPlace[], deletedIds?: string[]) => {
+    try {
+      localStorage.setItem(SAVED_PLACES_STORAGE_KEY, JSON.stringify(list));
+      if (deletedIds) {
+        localStorage.setItem(SAVED_PLACES_DELETED_KEY, JSON.stringify(deletedIds));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleAddSavedPlaces = async (newPlaces: SavedReelPlace[]) => {
+    const deletedIds: string[] = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(SAVED_PLACES_DELETED_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    })();
+
+    const merged = mergeSavedPlaces(savedPlaces, newPlaces, deletedIds);
+    setSavedPlaces(merged);
+    persistLocalSaved(merged);
+
+    try {
+      const res = await fetch("/api/itinerary/saved-places", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ places: newPlaces }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        storageMode?: "local-repo" | "upstash" | "browser-only";
+      };
+      if (data?.storageMode) setStorageMode(data.storageMode);
+    } catch {
+      // Offline mode still keeps browser state
+    }
+  };
+
+  const handleDeleteSavedPlace = async (id: string) => {
+    const next = savedPlaces.filter((p) => p.id !== id);
+    let deletedIds: string[] = [];
+    try {
+      deletedIds = JSON.parse(
+        localStorage.getItem(SAVED_PLACES_DELETED_KEY) || "[]"
+      );
+    } catch {
+      deletedIds = [];
+    }
+    if (!deletedIds.includes(id)) deletedIds.push(id);
+    setSavedPlaces(next);
+    persistLocalSaved(next, deletedIds);
+
+    try {
+      await fetch(`/api/itinerary/saved-places?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+    } catch {
+      // Offline fallback still removes locally
+    }
+  };
+
+  const handleUpdatePlaceRegion = async (
+    id: string,
+    nextRegion: SavedPlaceRegion
+  ) => {
+    const target = savedPlaces.find((p) => p.id === id);
+    if (!target || target.regionId === nextRegion) return;
+    const updated: SavedReelPlace = { ...target, regionId: nextRegion };
+    const next = savedPlaces.map((p) => (p.id === id ? updated : p));
+    setSavedPlaces(next);
+    persistLocalSaved(next);
+
+    try {
+      const res = await fetch("/api/itinerary/saved-places", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ places: [updated] }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        storageMode?: "local-repo" | "upstash" | "browser-only";
+      };
+      if (data?.storageMode) setStorageMode(data.storageMode);
+    } catch {
+      // Offline fallback keeps browser update
+    }
+  };
+
+  const handleViewSavedOnMap = (place: SavedReelPlace) => {
+    if (place.regionId === "thailand") {
+      setActiveTab("thailand");
+      setReelsOpen(false);
+      return;
+    }
+    setActiveTab(place.regionId);
+    setMapRequest({ placeId: place.id, seq: Date.now() });
+    setReelsOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleToggleVisited = (spotId: string) => {
     setVisitedIds((prev) => {
@@ -92,6 +246,20 @@ export default function ItineraryApp() {
           <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
+              onClick={() => setReelsOpen(true)}
+              aria-label="Open Saved Reels and custom spots"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-2.5 text-xs font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)] sm:px-3"
+            >
+              <FiBookmark className="h-3.5 w-3.5 text-[var(--it-accent-deep)]" aria-hidden="true" />
+              <span className="hidden md:inline">Saved Reels</span>
+              {savedPlaces.length > 0 ? (
+                <span className="rounded-full bg-[var(--it-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--it-accent-deep)]">
+                  {savedPlaces.length}
+                </span>
+              ) : null}
+            </button>
+            <button
+              type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search spots and Chinese names"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
@@ -128,6 +296,8 @@ export default function ItineraryApp() {
             days={activeRegionDays}
             onOpenDetail={setDetailTarget}
             visitedIds={visitedIds}
+            savedPlaces={savedPlaces}
+            mapRequest={mapRequest}
           />
         ) : null}
 
@@ -154,6 +324,16 @@ export default function ItineraryApp() {
       <WaiterCardModal
         open={waiterOpen}
         onClose={() => setWaiterOpen(false)}
+      />
+      <SavedReelsDrawer
+        open={reelsOpen}
+        onClose={() => setReelsOpen(false)}
+        places={savedPlaces}
+        storageMode={storageMode}
+        onAddPlaces={handleAddSavedPlaces}
+        onUpdatePlaceRegion={handleUpdatePlaceRegion}
+        onDeletePlace={handleDeleteSavedPlace}
+        onViewOnMap={handleViewSavedOnMap}
       />
     </div>
   );

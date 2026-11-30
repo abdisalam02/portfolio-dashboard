@@ -1,0 +1,172 @@
+[
+  {
+    "id": "reel-1796071875943-0-361e",
+    "name": "REGULAR",
+    "chineseName": "源野",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Dayuan / South Chengdu",
+    "note": "A striking underground complex featuring sunken gardens, concrete architecture, and independent shops.",
+    "halalHint": false,
+    "coords": [
+      104.0472,
+      30.5508
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:51:15.072Z"
+  },
+  {
+    "id": "reel-1796071876249-1-4xin",
+    "name": "Dayuan Central Park",
+    "chineseName": "大源中央公园",
+    "regionId": "chengdu",
+    "category": "sight",
+    "neighborhood": "Dayuan / South Chengdu",
+    "note": "Spacious urban park home to the innovative REGULAR shopping and art complex.",
+    "halalHint": false,
+    "coords": [
+      104.0478,
+      30.5514
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:51:15.072Z"
+  },
+  {
+    "id": "reel-1796071876761-2-jqre",
+    "name": "Chengdu SKP",
+    "chineseName": "成都SKP",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "South Chengdu (SKP)",
+    "note": "Major luxury shopping destination known for its striking landscape design and bamboo features.",
+    "halalHint": false,
+    "coords": [
+      104.0715,
+      30.5698
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:51:15.072Z"
+  },
+  {
+    "id": "reel-1796071788424-0-umg3",
+    "name": "Chuan Na Fang Hai",
+    "chineseName": "川纳方海",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Jinjiang / Chengdu",
+    "note": "Popular local cafe known for creative signature dirty lattes.",
+    "halalHint": false,
+    "coords": [
+      104.0825,
+      30.6518
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:49:45.929Z"
+  },
+  {
+    "id": "reel-1796071788615-1-bgpe",
+    "name": "IIRice",
+    "chineseName": "IIRice",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Wangping St / Chengdu",
+    "note": "Trendy specialty cafe famous for its unique rice dirty coffee.",
+    "halalHint": false,
+    "coords": [
+      104.0938,
+      30.6592
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:49:45.929Z"
+  },
+  {
+    "id": "reel-1796071789656-2-v3rn",
+    "name": "Bake No Title",
+    "chineseName": "bake no title",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Lu Lake CPI / South Chengdu",
+    "note": "Hip bakery cafe offering great coffee and pastries.",
+    "halalHint": false,
+    "coords": [
+      104.0762,
+      30.4618
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:49:45.929Z"
+  },
+  {
+    "id": "reel-1796071790971-3-vd8w",
+    "name": "Nautilus Co.",
+    "chineseName": "nautilus co.",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Yulin / Chengdu",
+    "note": "Acclaimed specialty coffee spot with exceptional brews.",
+    "halalHint": false,
+    "coords": [
+      104.0562,
+      30.6295
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:49:45.929Z"
+  },
+  {
+    "id": "reel-1796071734351-0-2d2s",
+    "name": "Laochengdu Sanyang Noodles",
+    "chineseName": "老成都三样面",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "Qingyang / Guojielou St",
+    "note": "An underrated Michelin-recommended spot serving fresh and affordable authentic dan dan noodles.",
+    "halalHint": false,
+    "coords": [
+      104.0548,
+      30.6722
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DfhzmqERcFt/?hvrq=MWM5ZHdoNW5ueDN6eg==",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:48:53.232Z"
+  },
+  {
+    "id": "reel-1796071636461-0-tebf",
+    "name": "Yulin Scissors Potatoes",
+    "chineseName": "玉林剪刀土豆",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "Yulin / Chengdu",
+    "note": "Freshly fried potatoes cut with scissors, offering a hot, crispy, and flavorful street snack.",
+    "halalHint": false,
+    "coords": [
+      104.0588,
+      30.6318
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgViG4bChU6/?dmpr=d3hmb2JwdDhnbDd3",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:47:16.044Z"
+  },
+  {
+    "id": "reel-1796071638449-1-2whx",
+    "name": "Yulin Market",
+    "chineseName": "玉林菜市场",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Yulin / Chengdu",
+    "note": "A vibrant local market area in Chengdu ideal for wandering and trying street food.",
+    "halalHint": false,
+    "coords": [
+      104.0604,
+      30.6322
+    ],
+    "sourceUrl": "https://www.instagram.com/reel/DgViG4bChU6/?dmpr=d3hmb2JwdDhnbDd3",
+    "sourcePlatform": "instagram",
+    "createdAt": "2026-11-30T20:47:16.044Z"
+  }
+]

@@ -8,6 +8,8 @@ Read this before searching. Open files by line range. Never read a "Big file" wh
 | / | src/app/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/Hero.tsx (73)<br>src/components/ClientWork.tsx (320) |
 | /api/auth-pin | src/app/api/auth-pin/route.ts (21) | API handler |
 | /api/generate-pitch | src/app/api/generate-pitch/route.ts (256) | API handler |
+| /api/itinerary/extract-url | src/app/api/itinerary/extract-url/route.ts (754) | src/data/savedReelsPlaces.ts (82) |
+| /api/itinerary/saved-places | src/app/api/itinerary/saved-places/route.ts (191) | src/data/savedReelsPlaces.ts (82) |
 | /api/send-email | src/app/api/send-email/route.ts (321) | API handler |
 | /contact | src/app/contact/page.tsx (348) | src/components/Header.tsx (297)<br>src/components/Footer.tsx (128) |
 | /customizer | src/app/customizer/page.tsx (12) | src/app/library/page.tsx (778) |
@@ -16,7 +18,7 @@ Read this before searching. Open files by line range. Never read a "Big file" wh
 | /demo/nails | src/app/demo/nails/page.tsx (17) | src/components/demo/StudioKloNailsView.tsx (1168)<br>src/components/StudioPinGate.tsx (149) |
 | /estimate | src/app/estimate/page.tsx (6) | self-contained |
 | /inspo | src/app/inspo/page.tsx (618) | src/data/inspo-index.json (1432)<br>src/components/library/extracted/WeeklyAvailabilityTicker.tsx (54)<br>src/components/library/extracted/EditorialGridBooking.tsx (93) |
-| /itinerary | src/app/itinerary/page.tsx (6) | src/components/itinerary/ItineraryApp.tsx (161) |
+| /itinerary | src/app/itinerary/page.tsx (6) | src/components/itinerary/ItineraryApp.tsx (312) |
 | /library | src/app/library/page.tsx (778) | src/components/library/registry.ts (2234)<br>src/components/library/ComponentCard.tsx (152)<br>src/components/library/types.ts (62) |
 | /planner | src/app/planner/page.tsx (6) | self-contained |
 | /preview/cakes | src/app/preview/cakes/page.tsx (13) | src/components/demo/LuffyCakesView.tsx (1857)<br>src/components/StudioPinGate.tsx (149) |
@@ -27,8 +29,8 @@ Read this before searching. Open files by line range. Never read a "Big file" wh
 | /work | src/app/work/page.tsx (19) | src/components/Header.tsx (297)<br>src/components/ClientWork.tsx (320)<br>src/components/Footer.tsx (128) |
 
 ## Big files (over 500 lines: use these ranges)
-### src/data/chinaItineraryData.ts (2716 lines)
-ChinaItineraryConfig L130-174; chinaItineraryData L175-2716
+### src/data/chinaItineraryData.ts (2739 lines)
+ChinaItineraryConfig L130-174; chinaItineraryData L175-2739
 ### src/data/itineraryData.ts (2621 lines)
 WAITER_CARD L236-255; FLIGHT_LEGS L256-352; HOTEL_BOOKINGS L353-456; TRANSIT_MODES L457-479; CITY_LEGS L480-2601; PART_2_THAILAND L2602-2621
 ### src/components/library/registry.ts (2234 lines)
@@ -43,8 +45,12 @@ WADA_PALETTES L37-789; FONT_PAIRINGS L812-1050; applyPaletteOnly L1054-1089; The
 PALETTES L34-97; SERVICES L139-181; LOOKBOOK L182-245; StudioKloNailsView L285-1168
 ### src/components/library/HeroComponents.tsx (916 lines)
 HeroBigInk L18-42; HeroSplitScreen L43-80; HeroPortraitVignette L81-108; HeroNewspaperBroadside L109-148; HeroCinematicCover L149-180; HeroBrutalistWireframe L181-212; HeroSequentialLedger L213-244; HeroProductFocus L245-279; HeroAsymmetricBleed L280-306; HeroSingleInput L307-349; HeroQuadMasonry L350-387; HeroStudioDossier L388-426; HeroBusinessCard L427-456; HeroKineticHeadline L457-484; HeroTerracottaPottery L485-518; HeroVintagePatisserie L519-545; HeroZenMatchaNails L546-590; HeroCyberStreetwear L591-623; HeroNeoBrutalistY2K L624-654; HeroAceternityLampGlow L655-681; HeroFineJewelryNoir L682-714; HeroWeddingDocumentary L715-750; HeroBarberIndustrial L751-783; HeroArtisanFloralBoutique L784-815; HeroNeoMintWellness L816-844; HeroDarkBotanicalApothecary L845-880; HeroJapaneseIndigoArtisan L881-916
+### src/components/itinerary/CityMapView.tsx (906 lines)
+PinnedItem L47-75; pinColors L78-104; CityMapView L115-906
 ### src/app/library/page.tsx (778 lines)
 AESTHETIC_VIBES L46-69; UILibraryInner L70-770
+### src/app/api/itinerary/extract-url/route.ts (754 lines)
+REGION_BOUNDS L47-81; isSafePublicHttpUrl L96-119; scrapeTikTokOEmbed L171-197; scrapeHtmlMeta L198-244; scrapeViaApify L245-319; normalizeRegion L320-341; normalizeCategory L342-374; geocodePlace L388-520; extractPlacesWithFreeGemini L521-604; POST L605-754
 ### src/components/library/BookingComponents.tsx (735 lines)
 BookingDateStrip L19-63; BookingTimeMatrix L64-103; BookingBoardingPass L104-142; BookingVippsDeposit L143-180; BookingSelectorChips L181-231; BookingThreeField L232-270; BookingMobileBottomPill L271-290; BookingMonoTerminal L291-323; BookingIntakeCard L324-356; BookingInstaLauncher L357-386; BookingTerracottaWheel L387-422; BookingCakeTastingDate L423-445; BookingZenMatchaCalendar L446-467; BookingCyberGrillzImpression L468-491; BookingNeoPopStickerBooking L492-520; BookingMagicFloatingAction L521-540; BookingLuxuryJewelryPrivate L541-569; BookingWeddingContractInquiry L570-594; BookingBarberLiveQueue L595-616; BookingArtisanFridayDelivery L617-637; BookingY2KAcidSlip L638-672; BookingJapaneseSashikoPass L673-703; BookingSwissLinearBar L704-735
 ### src/components/library/GalleryComponents.tsx (685 lines)

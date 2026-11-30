@@ -27,6 +27,10 @@ import {
   REGION_MAP_PRESETS,
   STEP_COORDS,
 } from "@/data/itineraryMapCoords";
+import {
+  SAVED_CATEGORY_META,
+  SavedReelPlace,
+} from "@/data/savedReelsPlaces";
 import CopyChineseChip from "./CopyChineseChip";
 import { DetailTarget } from "./SpotDetailSheet";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
@@ -36,6 +40,8 @@ interface CityMapViewProps {
   days: ItineraryDay[];
   onOpenDetail: (target: DetailTarget) => void;
   visitedIds: string[];
+  savedPlaces?: SavedReelPlace[];
+  focusedSavedId?: string | null;
 }
 
 type PinnedItem =
@@ -59,11 +65,21 @@ type PinnedItem =
       day: ItineraryDay;
       backup: DayBackup;
       coords: [number, number];
+    }
+  | {
+      id: string;
+      kind: "saved";
+      place: SavedReelPlace;
+      coords: [number, number];
     };
 
 const FALLBACK_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 function pinColors(item: PinnedItem): { bg: string; fg: string; ring: string } {
+  if (item.kind === "saved") {
+    const c = SAVED_CATEGORY_META[item.place.category]?.color || "#0E7490";
+    return { bg: c, fg: "#FFFFFF", ring: "#FFFFFF" };
+  }
   if (item.kind === "hotel") {
     return { bg: "#C4842A", fg: "#FFFFFF", ring: "#FFFFFF" };
   }
@@ -101,6 +117,8 @@ export default function CityMapView({
   days,
   onOpenDetail,
   visitedIds,
+  savedPlaces = [],
+  focusedSavedId = null,
 }: CityMapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -109,8 +127,9 @@ export default function CityMapView({
   const [dayFilter, setDayFilter] = useState<number | "all">("all");
   const [showStays, setShowStays] = useState(true);
   const [showBackups, setShowBackups] = useState(false);
+  const [showSaved, setShowSaved] = useState(true);
   const [is3D, setIs3D] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(focusedSavedId);
   const [usingFallback, setUsingFallback] = useState(false);
   const [styleVersion, setStyleVersion] = useState(0);
 
@@ -189,15 +208,52 @@ export default function CityMapView({
     return out;
   }, [filteredDays, showBackups]);
 
+  const savedPins = useMemo<Extract<PinnedItem, { kind: "saved" }>[]>(() => {
+    if (!showSaved) return [];
+    const out: Extract<PinnedItem, { kind: "saved" }>[] = [];
+    for (const place of savedPlaces) {
+      if (
+        place.regionId !== region.id ||
+        !Array.isArray(place.coords) ||
+        place.coords.length !== 2
+      ) {
+        continue;
+      }
+      out.push({
+        id: place.id,
+        kind: "saved",
+        place,
+        coords: place.coords,
+      });
+    }
+    return out;
+  }, [savedPlaces, region.id, showSaved]);
+
   const allPins = useMemo<PinnedItem[]>(
-    () => [...stepPins, ...stayPins, ...backupPins],
-    [stepPins, stayPins, backupPins]
+    () => [...stepPins, ...stayPins, ...backupPins, ...savedPins],
+    [stepPins, stayPins, backupPins, savedPins]
   );
 
   const selectedPin = useMemo(
     () => allPins.find((p) => p.id === selectedId) || stepPins[0] || allPins[0] || null,
     [allPins, selectedId, stepPins]
   );
+
+  useEffect(() => {
+    if (!focusedSavedId) return;
+    setShowSaved(true);
+    setSelectedId(focusedSavedId);
+    const target = savedPlaces.find(
+      (p) => p.id === focusedSavedId && p.regionId === region.id
+    );
+    if (target?.coords && mapRef.current) {
+      mapRef.current.flyTo({
+        center: target.coords,
+        zoom: 13.6,
+        duration: 600,
+      });
+    }
+  }, [focusedSavedId, savedPlaces, region.id]);
 
   // Build route GeoJSON + mid-leg transit pills for filtered days
   const { routeGeoJson, midLegPills } = useMemo(() => {
@@ -317,7 +373,14 @@ export default function CityMapView({
 
     map.on("load", () => {
       addRouteLayers();
-      fitBoundsToPins(map, stepPins.length > 0 ? stepPins : allPins);
+      const focusedTarget = focusedSavedId
+        ? savedPins.find((p) => p.id === focusedSavedId)
+        : undefined;
+      if (focusedTarget) {
+        map.flyTo({ center: focusedTarget.coords, zoom: 13.6, duration: 550 });
+      } else {
+        fitBoundsToPins(map, stepPins.length > 0 ? stepPins : allPins);
+      }
     });
 
     map.on("error", (ev: { error?: { message?: string } }) => {
@@ -351,7 +414,10 @@ export default function CityMapView({
     }
 
     const activeItems = stepPins.length > 0 ? stepPins : allPins;
-    if (map.isStyleLoaded() && activeItems.length > 0) {
+    const focusedOnLoad = Boolean(
+      focusedSavedId && selectedId === focusedSavedId
+    );
+    if (map.isStyleLoaded() && activeItems.length > 0 && !focusedOnLoad) {
       fitBoundsToPins(map, activeItems);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -410,7 +476,7 @@ export default function CityMapView({
       markersRef.current.push(marker);
     }
 
-    // 2. Main stop, stay, and backup pins
+    // 2. Main stop, stay, backup, and saved Reel pins
     for (const item of allPins) {
       const { bg, fg, ring } = pinColors(item);
       const isSelected = selectedPin?.id === item.id;
@@ -424,6 +490,8 @@ export default function CityMapView({
           ? item.hotel.name
           : item.kind === "backup"
           ? item.backup.title
+          : item.kind === "saved"
+          ? item.place.name
           : `${item.order}. ${item.step.title}`
       );
 
@@ -432,13 +500,17 @@ export default function CityMapView({
           ? "H"
           : item.kind === "backup"
           ? "B"
+          : item.kind === "saved"
+          ? SAVED_CATEGORY_META[item.place.category]?.shortCode || "O"
           : String(item.order);
 
       el.textContent = labelText;
       el.style.cssText = [
         `width:${isSelected ? 34 : 28}px`,
         `height:${isSelected ? 34 : 28}px`,
-        `border-radius:${item.kind === "hotel" ? "9px" : "9999px"}`,
+        `border-radius:${
+          item.kind === "hotel" || item.kind === "saved" ? "9px" : "9999px"
+        }`,
         `background:${bg}`,
         `color:${fg}`,
         `border:2px solid ${ring}`,
@@ -524,7 +596,10 @@ export default function CityMapView({
         sub: `${s.timeSlot} (${s.duration})`,
         tip: s.winterTip,
         transit: s.transitToNext,
-        openDetail: () => onOpenDetail({ kind: "step", item: s }),
+        sourceUrl: undefined as string | undefined,
+        openDetail: (() => onOpenDetail({ kind: "step", item: s })) as
+          | (() => void)
+          | undefined,
       };
     }
     if (selectedPin.kind === "hotel") {
@@ -537,7 +612,25 @@ export default function CityMapView({
         sub: h.area,
         tip: h.notes,
         transit: undefined,
-        openDetail: () => onOpenDetail({ kind: "hotel", item: h }),
+        sourceUrl: undefined as string | undefined,
+        openDetail: (() => onOpenDetail({ kind: "hotel", item: h })) as
+          | (() => void)
+          | undefined,
+      };
+    }
+    if (selectedPin.kind === "saved") {
+      const p = selectedPin.place;
+      const cat = SAVED_CATEGORY_META[p.category] || SAVED_CATEGORY_META.other;
+      return {
+        title: p.name,
+        chineseName: p.chineseName || p.name,
+        image: p.thumbnail || region.heroImages[0],
+        badge: `${cat.label} / Saved Reel`,
+        sub: p.neighborhood,
+        tip: p.note,
+        transit: undefined,
+        sourceUrl: p.sourceUrl || undefined,
+        openDetail: undefined,
       };
     }
     const b = selectedPin.backup;
@@ -549,9 +642,12 @@ export default function CityMapView({
       sub: b.transitFromPath,
       tip: b.notes,
       transit: undefined,
-      openDetail: () => onOpenDetail({ kind: "backup", item: b }),
+      sourceUrl: undefined as string | undefined,
+      openDetail: (() => onOpenDetail({ kind: "backup", item: b })) as
+        | (() => void)
+        | undefined,
     };
-  }, [selectedPin, onOpenDetail]);
+  }, [selectedPin, onOpenDetail, region.heroImages]);
 
   const amapHref = selectedMeta
     ? `https://uri.amap.com/search?keyword=${encodeURIComponent(selectedMeta.chineseName)}`
@@ -587,6 +683,17 @@ export default function CityMapView({
           </button>
         ))}
 
+        <button
+          type="button"
+          onClick={() => setShowSaved((v) => !v)}
+          className={`min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-medium transition-colors ${
+            showSaved
+              ? "border-[var(--it-ink)] bg-[var(--it-soft)] text-[var(--it-ink)]"
+              : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-muted)]"
+          }`}
+        >
+          Saved ({savedPins.length})
+        </button>
         <button
           type="button"
           onClick={() => setShowStays((v) => !v)}
@@ -737,14 +844,27 @@ export default function CityMapView({
               <span>Amap</span>
               <FiExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
-            <button
-              type="button"
-              onClick={selectedMeta.openDetail}
-              className="ml-auto inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
-            >
-              <span>Full Details</span>
-              <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </button>
+            {selectedMeta.sourceUrl ? (
+              <a
+                href={selectedMeta.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3 text-xs font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+              >
+                <span>Source Reel</span>
+                <FiExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            ) : null}
+            {selectedMeta.openDetail ? (
+              <button
+                type="button"
+                onClick={selectedMeta.openDetail}
+                className="ml-auto inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
+              >
+                <span>Full Details</span>
+                <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
         </div>
       ) : null}
@@ -770,6 +890,10 @@ export default function CityMapView({
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-[3px] bg-[#C4842A]" />
           Stay
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#0E7490]" />
+          Saved Reel
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full border border-[#4B6366] bg-white" />

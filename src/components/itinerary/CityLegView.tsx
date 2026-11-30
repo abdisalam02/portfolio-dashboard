@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
 import {
   FiCloud,
@@ -16,6 +16,7 @@ import {
   RegionInfo,
   TimelineStep,
 } from "@/data/chinaItineraryData";
+import { SavedReelPlace } from "@/data/savedReelsPlaces";
 import ItineraryImage from "./ItineraryImage";
 import PhotoCard from "./PhotoCard";
 import CopyChineseChip from "./CopyChineseChip";
@@ -38,6 +39,8 @@ interface CityLegViewProps {
   days: ItineraryDay[];
   onOpenDetail: (target: DetailTarget) => void;
   visitedIds: string[];
+  savedPlaces?: SavedReelPlace[];
+  mapRequest?: { placeId: string; seq: number } | null;
 }
 
 type CitySectionTab = "days" | "map" | "stays" | "alerts";
@@ -52,11 +55,24 @@ export default function CityLegView({
   days,
   onOpenDetail,
   visitedIds,
+  savedPlaces = [],
+  mapRequest,
 }: CityLegViewProps) {
   const [heroIdx, setHeroIdx] = useState(0);
   const [packingOpen, setPackingOpen] = useState(false);
-  const [sectionTab, setSectionTab] = useState<CitySectionTab>("days");
+  const [sectionTab, setSectionTab] = useState<CitySectionTab>(
+    mapRequest ? "map" : "days"
+  );
   const [focusedDayNum, setFocusedDayNum] = useState<number | "all">("all");
+  const [focusedSavedId, setFocusedSavedId] = useState<string | null>(
+    mapRequest?.placeId || null
+  );
+
+  useEffect(() => {
+    if (!mapRequest) return;
+    setSectionTab("map");
+    setFocusedSavedId(mapRequest.placeId);
+  }, [mapRequest]);
 
   const heroPhotos = region.heroImages;
   const safeHeroIdx = Math.min(heroIdx, heroPhotos.length - 1);
@@ -228,6 +244,8 @@ export default function CityLegView({
           days={days}
           onOpenDetail={onOpenDetail}
           visitedIds={visitedIds}
+          savedPlaces={savedPlaces}
+          focusedSavedId={focusedSavedId}
         />
       ) : null}
 
