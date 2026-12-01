@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { FiBookmark, FiMessageSquare, FiSearch } from "react-icons/fi";
+import { FiBookmark, FiMessageSquare, FiPlus, FiSearch } from "react-icons/fi";
 import { chinaItineraryData, TabId } from "@/data/chinaItineraryData";
 import {
   INITIAL_SAVED_PLACES,
@@ -15,32 +15,32 @@ import OverviewHub from "./OverviewHub";
 import CityLegView from "./CityLegView";
 import ThailandPlaceholderView from "./ThailandPlaceholderView";
 import BookingsPageView from "./BookingsPageView";
+import SavedPlacesPageView from "./SavedPlacesPageView";
 import SpotDetailSheet, { DetailTarget } from "./SpotDetailSheet";
 import WaiterCardModal from "./WaiterCardModal";
 import SearchModal from "./SearchModal";
-import SavedReelsDrawer from "./SavedReelsDrawer";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import MorphTabs from "./skiper/MorphTabs";
 
 const VISITED_KEY = "ag_china_visited_v1";
 
+type StorageMode = "supabase" | "local-repo" | "upstash" | "browser-only";
+
 /**
  * Standalone Peacock Teal & Coral (Wada #247) travel app shell at /itinerary.
- * Top sticky navigation only (floating bottom nav dock removed).
+ * Top sticky navigation bar with dedicated Places tab and compact floating bottom-right actions.
  */
 export default function ItineraryApp() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [detailTarget, setDetailTarget] = useState<DetailTarget>(null);
   const [waiterOpen, setWaiterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [reelsOpen, setReelsOpen] = useState(false);
+  const [autoOpenImport, setAutoOpenImport] = useState(false);
   const [visitedIds, setVisitedIds] = useState<string[]>([]);
   const [savedPlaces, setSavedPlaces] = useState<SavedReelPlace[]>(
     INITIAL_SAVED_PLACES
   );
-  const [storageMode, setStorageMode] = useState<
-    "local-repo" | "upstash" | "browser-only"
-  >("browser-only");
+  const [storageMode, setStorageMode] = useState<StorageMode>("browser-only");
   const [mapRequest, setMapRequest] = useState<{
     placeId: string;
     seq: number;
@@ -67,23 +67,33 @@ export default function ItineraryApp() {
 
     fetch("/api/itinerary/saved-places")
       .then((res) => res.json())
-      .then((data: { ok?: boolean; storageMode?: "local-repo" | "upstash" | "browser-only"; places?: SavedReelPlace[] }) => {
-        if (!data?.ok) return;
-        if (data.storageMode) setStorageMode(data.storageMode);
-        if (Array.isArray(data.places)) {
-          try {
-            const localRaw = localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
-            const deletedRaw = localStorage.getItem(SAVED_PLACES_DELETED_KEY);
-            const localList: SavedReelPlace[] = localRaw ? JSON.parse(localRaw) : [];
-            const deletedIds: string[] = deletedRaw ? JSON.parse(deletedRaw) : [];
-            setSavedPlaces(
-              mergeSavedPlaces(data.places, localList, deletedIds)
-            );
-          } catch {
-            setSavedPlaces(data.places);
+      .then(
+        (data: {
+          ok?: boolean;
+          storageMode?: StorageMode;
+          places?: SavedReelPlace[];
+        }) => {
+          if (!data?.ok) return;
+          if (data.storageMode) setStorageMode(data.storageMode);
+          if (Array.isArray(data.places)) {
+            try {
+              const localRaw = localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
+              const deletedRaw = localStorage.getItem(SAVED_PLACES_DELETED_KEY);
+              const localList: SavedReelPlace[] = localRaw
+                ? JSON.parse(localRaw)
+                : [];
+              const deletedIds: string[] = deletedRaw
+                ? JSON.parse(deletedRaw)
+                : [];
+              setSavedPlaces(
+                mergeSavedPlaces(data.places, localList, deletedIds)
+              );
+            } catch {
+              setSavedPlaces(data.places);
+            }
           }
         }
-      })
+      )
       .catch(() => {
         // Offline fallback keeps localStorage + INITIAL_SAVED_PLACES
       });
@@ -121,7 +131,7 @@ export default function ItineraryApp() {
       });
       const data = (await res.json()) as {
         ok?: boolean;
-        storageMode?: "local-repo" | "upstash" | "browser-only";
+        storageMode?: StorageMode;
       };
       if (data?.storageMode) setStorageMode(data.storageMode);
     } catch {
@@ -162,6 +172,11 @@ export default function ItineraryApp() {
     const next = savedPlaces.map((p) => (p.id === id ? updated : p));
     setSavedPlaces(next);
     persistLocalSaved(next);
+    setDetailTarget((cur) =>
+      cur?.kind === "saved" && cur.item.id === id
+        ? { kind: "saved", item: updated }
+        : cur
+    );
 
     try {
       const res = await fetch("/api/itinerary/saved-places", {
@@ -171,7 +186,7 @@ export default function ItineraryApp() {
       });
       const data = (await res.json()) as {
         ok?: boolean;
-        storageMode?: "local-repo" | "upstash" | "browser-only";
+        storageMode?: StorageMode;
       };
       if (data?.storageMode) setStorageMode(data.storageMode);
     } catch {
@@ -180,14 +195,13 @@ export default function ItineraryApp() {
   };
 
   const handleViewSavedOnMap = (place: SavedReelPlace) => {
+    setDetailTarget(null);
     if (place.regionId === "thailand") {
       setActiveTab("thailand");
-      setReelsOpen(false);
       return;
     }
     setActiveTab(place.regionId);
     setMapRequest({ placeId: place.id, seq: Date.now() });
-    setReelsOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -210,11 +224,18 @@ export default function ItineraryApp() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleOpenPlacesImport = () => {
+    setAutoOpenImport(true);
+    setActiveTab("places");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const navItems: { id: TabId; label: string }[] = [
     { id: "overview", label: "Explore" },
     { id: "chengdu", label: "Chengdu (3n)" },
     { id: "chongqing", label: "Chongqing (3n)" },
     { id: "yunnan", label: "Yunnan (4n)" },
+    { id: "places", label: `Places (${savedPlaces.length})` },
     { id: "bookings", label: "Bookings" },
     { id: "thailand", label: "Thailand" },
   ];
@@ -227,8 +248,8 @@ export default function ItineraryApp() {
     : [];
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] pb-14 text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
-      {/* Single Clean Sticky Top Navigation (No Bottom Dock) */}
+    <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] pb-24 text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
+      {/* Uncluttered Sticky Top Navigation */}
       <header className="sticky top-0 z-30 border-b border-[var(--it-border)] bg-[var(--it-bg)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5 lg:px-6">
           <div className="min-w-0 flex-1">
@@ -243,40 +264,14 @@ export default function ItineraryApp() {
             </FadeScrollTrack>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setReelsOpen(true)}
-              aria-label="Open Saved Reels and custom spots"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-2.5 text-xs font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)] sm:px-3"
-            >
-              <FiBookmark className="h-3.5 w-3.5 text-[var(--it-accent-deep)]" aria-hidden="true" />
-              <span className="hidden md:inline">Saved Reels</span>
-              {savedPlaces.length > 0 ? (
-                <span className="rounded-full bg-[var(--it-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--it-accent-deep)]">
-                  {savedPlaces.length}
-                </span>
-              ) : null}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search spots and Chinese names"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
-            >
-              <FiSearch className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setWaiterOpen(true)}
-              aria-label="Open No-Pork Waiter Card"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
-            >
-              <FiMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Waiter Card</span>
-              <span className="sm:hidden">清真</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search spots and Chinese names"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+          >
+            <FiSearch className="h-4 w-4" />
+          </button>
         </div>
       </header>
 
@@ -301,10 +296,54 @@ export default function ItineraryApp() {
           />
         ) : null}
 
+        {activeTab === "places" ? (
+          <SavedPlacesPageView
+            places={savedPlaces}
+            storageMode={storageMode}
+            autoOpenImport={autoOpenImport}
+            onImportConsumed={() => setAutoOpenImport(false)}
+            onAddPlaces={handleAddSavedPlaces}
+            onOpenDetail={setDetailTarget}
+          />
+        ) : null}
+
         {activeTab === "bookings" ? <BookingsPageView /> : null}
 
         {activeTab === "thailand" ? <ThailandPlaceholderView /> : null}
       </main>
+
+      {/* Compact Floating Bottom-Right Actions (Save Link & No-Pork Waiter Card) */}
+      <div className="fixed bottom-4 right-3 z-40 flex items-center gap-2 sm:right-5">
+        <button
+          type="button"
+          onClick={handleOpenPlacesImport}
+          aria-label="Add TikTok or Instagram spot link"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[var(--it-ink)] px-3.5 text-xs font-semibold text-white shadow-sm hover:opacity-95"
+        >
+          {activeTab === "places" ? (
+            <FiPlus className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <FiBookmark className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>Save Link</span>
+          {savedPlaces.length > 0 ? (
+            <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px]">
+              {savedPlaces.length}
+            </span>
+          ) : null}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setWaiterOpen(true)}
+          aria-label="Open No-Pork Waiter Card"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-semibold text-[var(--it-accent-fg)] shadow-sm hover:opacity-95"
+        >
+          <FiMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">Waiter Card</span>
+          <span className="sm:hidden">清真</span>
+        </button>
+      </div>
 
       <SpotDetailSheet
         target={detailTarget}
@@ -315,6 +354,9 @@ export default function ItineraryApp() {
             : false
         }
         onToggleVisited={handleToggleVisited}
+        onViewSavedOnMap={handleViewSavedOnMap}
+        onUpdateSavedRegion={handleUpdatePlaceRegion}
+        onDeleteSavedPlace={handleDeleteSavedPlace}
       />
       <SearchModal
         open={searchOpen}
@@ -324,16 +366,6 @@ export default function ItineraryApp() {
       <WaiterCardModal
         open={waiterOpen}
         onClose={() => setWaiterOpen(false)}
-      />
-      <SavedReelsDrawer
-        open={reelsOpen}
-        onClose={() => setReelsOpen(false)}
-        places={savedPlaces}
-        storageMode={storageMode}
-        onAddPlaces={handleAddSavedPlaces}
-        onUpdatePlaceRegion={handleUpdatePlaceRegion}
-        onDeletePlace={handleDeleteSavedPlace}
-        onViewOnMap={handleViewSavedOnMap}
       />
     </div>
   );

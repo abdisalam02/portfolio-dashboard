@@ -24,8 +24,13 @@ export interface SavedReelPlace {
   category: SavedPlaceCategory;
   neighborhood: string;
   note: string;
+  bestTime?: string;
+  estCost?: string;
+  transitTip?: string;
   halalHint: boolean;
   coords?: [number, number];
+  image?: string;
+  images?: string[];
   sourceUrl: string;
   sourcePlatform: SavedSourcePlatform;
   sourceAuthor?: string;
@@ -52,6 +57,93 @@ export const SAVED_REGION_LABELS: Record<SavedPlaceRegion, string> = {
   thailand: "Thailand",
 };
 
+/**
+ * Returns local licensed Wikimedia Commons photos matched to region + category
+ * so saved spots never depend on expiring social CDN hotlinks.
+ */
+export function getFallbackImagesForSavedPlace(
+  regionId: SavedPlaceRegion,
+  category: SavedPlaceCategory
+): string[] {
+  if (category === "cafe") {
+    return [
+      "/itinerary/images/saved-cafe-1.jpg",
+      "/itinerary/images/saved-cafe-2.jpg",
+      "/itinerary/images/saved-bakery-1.jpg",
+    ];
+  }
+  if (category === "food") {
+    if (regionId === "chongqing") {
+      return [
+        "/itinerary/images/chongqing-hotpot.jpg",
+        "/itinerary/images/saved-noodles-1.jpg",
+        "/itinerary/images/chongqing-hotpot-2.jpg",
+      ];
+    }
+    if (regionId === "yunnan") {
+      return [
+        "/itinerary/images/yunnan-mushroom-hotpot.jpg",
+        "/itinerary/images/yunnan-food-2.jpg",
+        "/itinerary/images/saved-noodles-1.jpg",
+      ];
+    }
+    return [
+      "/itinerary/images/saved-noodles-1.jpg",
+      "/itinerary/images/saved-potato-1.jpg",
+      "/itinerary/images/chengdu-sichuan-food-2.jpg",
+    ];
+  }
+  if (category === "shopping") {
+    if (regionId === "chengdu") {
+      return [
+        "/itinerary/images/chengdu-taikooli.jpg",
+        "/itinerary/images/saved-market-1.jpg",
+        "/itinerary/images/chengdu-skp-2.jpg",
+      ];
+    }
+    return [
+      "/itinerary/images/saved-market-1.jpg",
+      "/itinerary/images/chengdu-taikooli-2.jpg",
+    ];
+  }
+  if (regionId === "chongqing") {
+    return [
+      "/itinerary/images/chongqing-hongyadong.jpg",
+      "/itinerary/images/chongqing-skyline-view.jpg",
+      "/itinerary/images/chongqing-jiefangbei.jpg",
+    ];
+  }
+  if (regionId === "yunnan") {
+    return [
+      "/itinerary/images/yunnan-lijiang-oldtown.jpg",
+      "/itinerary/images/yunnan-blue-moon.jpg",
+      "/itinerary/images/yunnan-shuhe.jpg",
+    ];
+  }
+  if (regionId === "thailand") {
+    return [
+      "/itinerary/images/thailand-hero.jpg",
+      "/itinerary/images/thailand-2.jpg",
+      "/itinerary/images/thailand-3.jpg",
+    ];
+  }
+  return [
+    "/itinerary/images/saved-park-1.jpg",
+    "/itinerary/images/chengdu-taikooli.jpg",
+    "/itinerary/images/chengdu-kuanzhai.jpg",
+  ];
+}
+
+export function resolveSavedPlaceImages(place: SavedReelPlace): string[] {
+  if (Array.isArray(place.images) && place.images.length > 0) {
+    return place.images.filter((src) => src.startsWith("/itinerary/"));
+  }
+  if (place.image && place.image.startsWith("/itinerary/")) {
+    return [place.image];
+  }
+  return getFallbackImagesForSavedPlace(place.regionId, place.category);
+}
+
 export const INITIAL_SAVED_PLACES: SavedReelPlace[] = Array.isArray(rawSavedPlaces)
   ? (rawSavedPlaces as SavedReelPlace[])
   : [];
@@ -61,6 +153,7 @@ export const SAVED_PLACES_DELETED_KEY = "ag_itinerary_saved_deleted_v1";
 
 /**
  * Merges repo/server saved places with client-added places while respecting deleted IDs.
+ * Base/repo entries win when IDs collide so corrected coordinates propagate cleanly.
  */
 export function mergeSavedPlaces(
   baseList: SavedReelPlace[],

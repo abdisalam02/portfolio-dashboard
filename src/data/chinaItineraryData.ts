@@ -5,6 +5,7 @@ export type TabId =
   | "chengdu"
   | "chongqing"
   | "yunnan"
+  | "places"
   | "bookings"
   | "thailand";
 

@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import type {
-  SavedPlaceCategory,
-  SavedPlaceRegion,
-  SavedReelPlace,
-  SavedSourcePlatform,
+import {
+  getFallbackImagesForSavedPlace,
+  type SavedPlaceCategory,
+  type SavedPlaceRegion,
+  type SavedReelPlace,
+  type SavedSourcePlatform,
 } from "@/data/savedReelsPlaces";
 
 interface ExtractRequestBody {
@@ -29,6 +30,9 @@ interface GeminiPlaceDraft {
   category?: string;
   neighborhood?: string;
   note?: string;
+  bestTime?: string;
+  estCost?: string;
+  transitTip?: string;
   halalHint?: boolean;
   approxLng?: number;
   approxLat?: number;
@@ -565,7 +569,10 @@ Return JSON with this exact shape:
       "regionId": "chengdu | chongqing | yunnan | thailand",
       "category": "cafe | food | activity | sight | shopping | other",
       "neighborhood": "District or area name",
-      "note": "One crisp practical sentence (max 18 words) on what makes it worth visiting",
+      "note": "One crisp practical sentence (max 22 words) on what makes it worth visiting",
+      "bestTime": "Short suggested visit window e.g. 14:00-17:30",
+      "estCost": "Rough estimate e.g. ~¥35-60 or Free",
+      "transitTip": "Closest metro station or DiDi note",
       "halalHint": false,
       "approxLng": 104.07,
       "approxLat": 30.65
@@ -762,16 +769,27 @@ export async function POST(req: NextRequest) {
         draft.approxLat
       );
 
+      const resolvedCategory = normalizeCategory(draft.category);
+      const localImages = getFallbackImagesForSavedPlace(
+        resolvedRegion,
+        resolvedCategory
+      );
+
       places.push({
         id: `reel-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
         name,
         chineseName,
         regionId: resolvedRegion,
-        category: normalizeCategory(draft.category),
+        category: resolvedCategory,
         neighborhood,
         note: (draft.note || "Saved from Reel / TikTok link.").trim(),
+        bestTime: draft.bestTime?.trim() || undefined,
+        estCost: draft.estCost?.trim() || undefined,
+        transitTip: draft.transitTip?.trim() || undefined,
         halalHint: Boolean(draft.halalHint),
         coords,
+        image: localImages[0],
+        images: localImages,
         sourceUrl: validUrl ? validUrl.toString() : "",
         sourcePlatform: platform,
         sourceAuthor: scraped?.author,

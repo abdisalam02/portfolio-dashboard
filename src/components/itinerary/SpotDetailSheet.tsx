@@ -18,6 +18,12 @@ import {
   HotelPick,
   TimelineStep,
 } from "@/data/chinaItineraryData";
+import {
+  resolveSavedPlaceImages,
+  SAVED_CATEGORY_META,
+  SavedPlaceRegion,
+  SavedReelPlace,
+} from "@/data/savedReelsPlaces";
 import CopyChineseChip from "./CopyChineseChip";
 import SwipePhotoDeck from "./skiper/SwipePhotoDeck";
 
@@ -25,6 +31,7 @@ export type DetailTarget =
   | { kind: "step"; item: TimelineStep }
   | { kind: "hotel"; item: HotelPick }
   | { kind: "backup"; item: DayBackup }
+  | { kind: "saved"; item: SavedReelPlace }
   | null;
 
 interface SpotDetailSheetProps {
@@ -32,6 +39,9 @@ interface SpotDetailSheetProps {
   onClose: () => void;
   visited?: boolean;
   onToggleVisited?: (id: string) => void;
+  onViewSavedOnMap?: (place: SavedReelPlace) => void;
+  onUpdateSavedRegion?: (id: string, region: SavedPlaceRegion) => void;
+  onDeleteSavedPlace?: (id: string) => void;
 }
 
 /**
@@ -43,6 +53,9 @@ export default function SpotDetailSheet({
   onClose,
   visited = false,
   onToggleVisited,
+  onViewSavedOnMap,
+  onUpdateSavedRegion,
+  onDeleteSavedPlace,
 }: SpotDetailSheetProps) {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -53,7 +66,13 @@ export default function SpotDetailSheet({
     setLightboxOpen(false);
   }, [target]);
 
-  const imagesLength = target?.item.images?.length || 1;
+  const resolvedSavedImages =
+    target?.kind === "saved" ? resolveSavedPlaceImages(target.item) : [];
+
+  const imagesLength =
+    target?.kind === "saved"
+      ? resolvedSavedImages.length || 1
+      : target?.item.images?.length || 1;
 
   useEffect(() => {
     if (!target) return;
@@ -74,13 +93,17 @@ export default function SpotDetailSheet({
   if (!target) return null;
 
   const images =
-    target.item.images && target.item.images.length > 0
+    target.kind === "saved"
+      ? resolvedSavedImages
+      : target.item.images && target.item.images.length > 0
       ? target.item.images
       : [target.item.image];
   const safeIdx = Math.min(photoIdx, images.length - 1);
   const title =
-    target.kind === "hotel" ? target.item.name : target.item.title;
-  const chineseName = target.item.chineseName;
+    target.kind === "hotel" || target.kind === "saved"
+      ? target.item.name
+      : target.item.title;
+  const chineseName = target.item.chineseName || title;
 
   const prevPhoto = () =>
     setPhotoIdx((i) => (i - 1 + images.length) % images.length);
@@ -148,6 +171,17 @@ export default function SpotDetailSheet({
                       {target.item.estNokPerPersonNight} pp
                     </span>
                   ) : null}
+                  {target.kind === "saved" ? (
+                    <span
+                      className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+                      style={{
+                        backgroundColor:
+                          SAVED_CATEGORY_META[target.item.category]?.color || "#0E7490",
+                      }}
+                    >
+                      {SAVED_CATEGORY_META[target.item.category]?.label || "Saved"}
+                    </span>
+                  ) : null}
                 </div>
               }
               bottomOverlay={
@@ -155,6 +189,10 @@ export default function SpotDetailSheet({
                   {target.kind === "step" ? (
                     <p className="text-xs font-medium text-white/85">
                       {target.item.timeSlot} ({target.item.duration})
+                    </p>
+                  ) : target.kind === "saved" ? (
+                    <p className="text-xs font-medium text-white/85">
+                      {target.item.neighborhood}
                     </p>
                   ) : null}
                   <h2 className="mt-0.5 text-2xl font-semibold leading-tight text-white">
@@ -269,6 +307,96 @@ export default function SpotDetailSheet({
                   <p className="leading-relaxed text-[var(--it-ink)]">
                     {target.item.notes}
                   </p>
+                </div>
+              </>
+            ) : target.kind === "saved" ? (
+              <>
+                <div className="grid gap-2 rounded-[14px] bg-[var(--it-bg)] p-3.5 text-xs sm:grid-cols-2">
+                  <div className="flex items-start gap-2">
+                    <FiClock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--it-accent-deep)]" aria-hidden="true" />
+                    <div>
+                      <p className="text-[11px] text-[var(--it-muted)]">Best Time &amp; Est. Cost</p>
+                      <p className="font-medium text-[var(--it-ink)]">
+                        {target.item.bestTime || "Anytime"} / {target.item.estCost || "Varies"}
+                      </p>
+                    </div>
+                  </div>
+                  {target.item.transitTip ? (
+                    <div className="flex items-start gap-2">
+                      <FiNavigation className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--it-accent-deep)]" aria-hidden="true" />
+                      <div>
+                        <p className="text-[11px] text-[var(--it-muted)]">Getting There</p>
+                        <p className="font-medium text-[var(--it-ink)]">
+                          {target.item.transitTip}
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+
+                <div className="rounded-[14px] bg-[var(--it-soft)] p-3.5 text-xs leading-relaxed text-[var(--it-ink)]">
+                  <p className="flex items-center gap-1.5 font-semibold text-[var(--it-accent-deep)]">
+                    <FiInfo className="h-3.5 w-3.5" aria-hidden="true" />
+                    Spot Summary {target.item.halalHint ? "(Halal / No-Pork Friendly)" : ""}
+                  </p>
+                  <p className="mt-1">{target.item.note}</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[var(--it-border)] pt-3">
+                  {target.item.sourceUrl ? (
+                    <a
+                      href={target.item.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3.5 text-xs font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+                    >
+                      <span>Open Source Reel</span>
+                      <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+
+                  {onUpdateSavedRegion ? (
+                    <select
+                      value={target.item.regionId}
+                      onChange={(e) =>
+                        onUpdateSavedRegion(
+                          target.item.id,
+                          e.target.value as SavedPlaceRegion
+                        )
+                      }
+                      aria-label="Move spot to another city"
+                      className="min-h-[36px] rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3 text-xs font-medium text-[var(--it-ink)]"
+                    >
+                      <option value="chengdu">Chengdu</option>
+                      <option value="chongqing">Chongqing</option>
+                      <option value="yunnan">Yunnan</option>
+                      <option value="thailand">Thailand</option>
+                    </select>
+                  ) : null}
+
+                  {onDeleteSavedPlace ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onDeleteSavedPlace(target.item.id);
+                        onClose();
+                      }}
+                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#B94122]/30 bg-[#FCEEE8] px-3 text-xs font-medium text-[#B94122]"
+                    >
+                      Remove
+                    </button>
+                  ) : null}
+
+                  {onViewSavedOnMap && target.item.regionId !== "thailand" ? (
+                    <button
+                      type="button"
+                      onClick={() => onViewSavedOnMap(target.item)}
+                      className="ml-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-4 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
+                    >
+                      <FiMapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Show on Map</span>
+                    </button>
+                  ) : null}
                 </div>
               </>
             ) : (

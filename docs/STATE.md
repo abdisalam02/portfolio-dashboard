@@ -3,8 +3,8 @@
 Updated: 2026-11-29
 
 ## Now
-- Task: Fixed all 10 Chengdu spots in `savedReelsPlaces.json` (moved from `chongqing` to `chengdu` with verified WGS-84 coords, removed hotlinked IG thumbnails), updated `normalizeRegion` + merge priority, and added 1-tap city `<select>` in `SavedReelsDrawer`.
-- Uncommitted changes: `src/data/savedReelsPlaces.*`, `src/app/api/itinerary/*`, `SavedReelsDrawer.tsx`, `CityMapView.tsx`, `CityLegView.tsx`, `ItineraryApp.tsx`, `docs/*`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Upgraded `/itinerary` with taller mobile map + photo-thumbnail pins + in-map popup (`More` → `SpotDetailSheet`), dedicated `Places` page (`SavedPlacesPageView.tsx`), floating bottom-right Save/Waiter dock, 7 new Wikimedia `saved-*.jpg` photos, and `supabase/itinerary_saved_places.sql` + PostgREST sync.
+- Uncommitted changes: `SavedPlacesPageView.tsx`, `CityMapView.tsx`, `SpotDetailSheet.tsx`, `ItineraryApp.tsx`, `savedReelsPlaces.*`, `extract-url/route.ts`, `saved-places/route.ts`, `supabase/`, `public/itinerary/images/saved-*.jpg`, `docs/*`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
