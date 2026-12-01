@@ -12,12 +12,12 @@
     "transitTip": "Metro Line 5 to Dayuan Station (大源), Exit D, ~6m walk into Dayuan Central Park B1.",
     "halalHint": false,
     "coords": [104.0472, 30.5508],
-    "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+    "image": "/itinerary/images/spot-regular-2.jpg",
     "images": [
-      "/itinerary/images/chengdu-taikooli-2.jpg",
-      "/itinerary/images/saved-park-1.jpg",
-      "/itinerary/images/saved-cafe-2.jpg"
+      "/itinerary/images/spot-regular-2.jpg",
+      "/itinerary/images/spot-regular-1.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:51:15.072Z"
@@ -35,11 +35,12 @@
     "transitTip": "Pair right before or after Chengdu SKP (~12m DiDi, ¥15–20).",
     "halalHint": false,
     "coords": [104.0478, 30.5514],
-    "image": "/itinerary/images/saved-park-1.jpg",
+    "image": "/itinerary/images/spot-dayuan-park-1.jpg",
     "images": [
-      "/itinerary/images/saved-park-1.jpg",
-      "/itinerary/images/chengdu-heming-2.jpg"
+      "/itinerary/images/spot-dayuan-park-1.jpg",
+      "/itinerary/images/spot-dayuan-park-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:51:15.072Z"
@@ -57,12 +58,12 @@
     "transitTip": "Metro Line 18 (Jinxing/Jincheng Plaza E/F corridor) directly connected.",
     "halalHint": false,
     "coords": [104.0715, 30.5698],
-    "image": "/itinerary/images/chengdu-hero.jpg",
+    "image": "/itinerary/images/spot-chengdu-skp-1.jpg",
     "images": [
-      "/itinerary/images/chengdu-hero.jpg",
-      "/itinerary/images/chengdu-skp-2.jpg",
-      "/itinerary/images/chengdu-taikooli.jpg"
+      "/itinerary/images/spot-chengdu-skp-1.jpg",
+      "/itinerary/images/spot-chengdu-skp-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgYG5SVDPIs/?knvt=MTdwN21hbWE0NXpyMQ==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:51:15.072Z"
@@ -80,11 +81,12 @@
     "transitTip": "Short 10m DiDi from Chunxi Road / Taikoo Li (~¥12).",
     "halalHint": true,
     "coords": [104.0825, 30.6518],
-    "image": "/itinerary/images/saved-cafe-1.jpg",
+    "image": "/itinerary/images/spot-chuan-na-1.jpg",
     "images": [
-      "/itinerary/images/saved-cafe-1.jpg",
-      "/itinerary/images/saved-cafe-2.jpg"
+      "/itinerary/images/spot-chuan-na-1.jpg",
+      "/itinerary/images/spot-chuan-na-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:49:45.929Z"
@@ -102,11 +104,12 @@
     "transitTip": "12m walk across Dongmen Bridge from Taikoo Li, or Metro Line 4 Shierqiao / Yushuang Rd.",
     "halalHint": true,
     "coords": [104.0938, 30.6592],
-    "image": "/itinerary/images/saved-cafe-2.jpg",
+    "image": "/itinerary/images/spot-iirice-1.jpg",
     "images": [
-      "/itinerary/images/saved-cafe-2.jpg",
-      "/itinerary/images/saved-cafe-1.jpg"
+      "/itinerary/images/spot-iirice-1.jpg",
+      "/itinerary/images/spot-iirice-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:49:45.929Z"
@@ -124,12 +127,12 @@
     "transitTip": "Metro Line 1 to Hongshi Park (红石公园), then ~10m walk/DiDi into Luxelakes CPI.",
     "halalHint": false,
     "coords": [104.0762, 30.4618],
-    "image": "/itinerary/images/saved-bakery-1.jpg",
+    "image": "/itinerary/images/spot-bake-no-title-1.jpg",
     "images": [
-      "/itinerary/images/saved-bakery-1.jpg",
-      "/itinerary/images/saved-cafe-1.jpg",
-      "/itinerary/images/saved-cafe-2.jpg"
+      "/itinerary/images/spot-bake-no-title-1.jpg",
+      "/itinerary/images/spot-bake-no-title-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:49:45.929Z"
@@ -147,11 +150,12 @@
     "transitTip": "Easy walk from Yulin Market & Yulin Scissors Potatoes (~5m).",
     "halalHint": true,
     "coords": [104.0562, 30.6295],
-    "image": "/itinerary/images/saved-cafe-1.jpg",
+    "image": "/itinerary/images/spot-nautilus-1.jpg",
     "images": [
-      "/itinerary/images/saved-cafe-1.jpg",
-      "/itinerary/images/saved-bakery-1.jpg"
+      "/itinerary/images/spot-nautilus-1.jpg",
+      "/itinerary/images/spot-nautilus-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:49:45.929Z"
@@ -169,11 +173,12 @@
     "transitTip": "8m walk north of People's Park / Kuanzhai Alley.",
     "halalHint": false,
     "coords": [104.0548, 30.6722],
-    "image": "/itinerary/images/saved-noodles-1.jpg",
+    "image": "/itinerary/images/spot-sanyang-noodles-1.jpg",
     "images": [
-      "/itinerary/images/saved-noodles-1.jpg",
-      "/itinerary/images/chengdu-sichuan-food-3.jpg"
+      "/itinerary/images/spot-sanyang-noodles-1.jpg",
+      "/itinerary/images/spot-sanyang-noodles-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DfhzmqERcFt/?hvrq=MWM5ZHdoNW5ueDN6eg==",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:48:53.232Z"
@@ -191,11 +196,12 @@
     "transitTip": "2m walk from Yulin Market; pair with Nautilus Co. coffee.",
     "halalHint": false,
     "coords": [104.0588, 30.6318],
-    "image": "/itinerary/images/saved-potato-1.jpg",
+    "image": "/itinerary/images/spot-yulin-potatoes-1.jpg",
     "images": [
-      "/itinerary/images/saved-potato-1.jpg",
-      "/itinerary/images/saved-market-1.jpg"
+      "/itinerary/images/spot-yulin-potatoes-1.jpg",
+      "/itinerary/images/spot-yulin-potatoes-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgViG4bChU6/?dmpr=d3hmb2JwdDhnbDd3",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:47:16.044Z"
@@ -213,11 +219,12 @@
     "transitTip": "Metro Line 1 or 8 to Nijiaqiao (倪家桥), ~8m walk.",
     "halalHint": false,
     "coords": [104.0604, 30.6322],
-    "image": "/itinerary/images/saved-market-1.jpg",
+    "image": "/itinerary/images/spot-yulin-market-1.jpg",
     "images": [
-      "/itinerary/images/saved-market-1.jpg",
-      "/itinerary/images/chengdu-kuanzhai-2.jpg"
+      "/itinerary/images/spot-yulin-market-1.jpg",
+      "/itinerary/images/spot-yulin-market-2.jpg"
     ],
+    "imageStatus": "seeded",
     "sourceUrl": "https://www.instagram.com/reel/DgViG4bChU6/?dmpr=d3hmb2JwdDhnbDd3",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:47:16.044Z"

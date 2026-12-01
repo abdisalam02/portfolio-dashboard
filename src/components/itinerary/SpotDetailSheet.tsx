@@ -19,6 +19,7 @@ import {
   TimelineStep,
 } from "@/data/chinaItineraryData";
 import {
+  isPlaceholderSavedPlace,
   resolveSavedPlaceImages,
   SAVED_CATEGORY_META,
   SavedPlaceRegion,
@@ -172,15 +173,22 @@ export default function SpotDetailSheet({
                     </span>
                   ) : null}
                   {target.kind === "saved" ? (
-                    <span
-                      className="rounded-full px-3 py-1 text-xs font-semibold text-white"
-                      style={{
-                        backgroundColor:
-                          SAVED_CATEGORY_META[target.item.category]?.color || "#0E7490",
-                      }}
-                    >
-                      {SAVED_CATEGORY_META[target.item.category]?.label || "Saved"}
-                    </span>
+                    <>
+                      {isPlaceholderSavedPlace(target.item) ? (
+                        <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
+                          Placeholder img
+                        </span>
+                      ) : null}
+                      <span
+                        className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+                        style={{
+                          backgroundColor:
+                            SAVED_CATEGORY_META[target.item.category]?.color || "#0E7490",
+                        }}
+                      >
+                        {SAVED_CATEGORY_META[target.item.category]?.label || "Saved"}
+                      </span>
+                    </>
                   ) : null}
                 </div>
               }

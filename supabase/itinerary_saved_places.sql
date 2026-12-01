@@ -16,11 +16,15 @@ CREATE TABLE IF NOT EXISTS public.itinerary_saved_places (
   coords jsonb,
   image text,
   images jsonb,
+  image_status text NOT NULL DEFAULT 'placeholder' CHECK (image_status IN ('placeholder', 'seeded')),
   source_url text NOT NULL DEFAULT '',
   source_platform text NOT NULL DEFAULT 'manual',
   source_author text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.itinerary_saved_places
+  ADD COLUMN IF NOT EXISTS image_status text NOT NULL DEFAULT 'placeholder';
 
 CREATE INDEX IF NOT EXISTS itinerary_saved_places_region_idx
   ON public.itinerary_saved_places (region_id, created_at DESC);

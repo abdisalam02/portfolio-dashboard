@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
-import { INITIAL_SAVED_PLACES, SavedReelPlace } from "@/data/savedReelsPlaces";
+import {
+  INITIAL_SAVED_PLACES,
+  SavedImageStatus,
+  SavedReelPlace,
+} from "@/data/savedReelsPlaces";
 
 const DATA_FILE_PATH = path.join(
   process.cwd(),
@@ -68,6 +72,7 @@ interface SupabaseRow {
   coords?: [number, number] | null;
   image?: string | null;
   images?: string[] | null;
+  image_status?: SavedImageStatus | null;
   source_url?: string | null;
   source_platform?: SavedReelPlace["sourcePlatform"] | null;
   source_author?: string | null;
@@ -90,6 +95,7 @@ function rowToPlace(r: SupabaseRow): SavedReelPlace {
     coords: Array.isArray(r.coords) && r.coords.length === 2 ? r.coords : undefined,
     image: r.image || undefined,
     images: Array.isArray(r.images) ? r.images : undefined,
+    imageStatus: r.image_status === "seeded" ? "seeded" : "placeholder",
     sourceUrl: r.source_url || "",
     sourcePlatform: r.source_platform || "manual",
     sourceAuthor: r.source_author || undefined,
@@ -113,6 +119,7 @@ function placeToRow(p: SavedReelPlace): SupabaseRow {
     coords: p.coords || null,
     image: p.image || null,
     images: p.images || null,
+    image_status: p.imageStatus === "seeded" ? "seeded" : "placeholder",
     source_url: p.sourceUrl || "",
     source_platform: p.sourcePlatform || "manual",
     source_author: p.sourceAuthor || null,

@@ -16,6 +16,8 @@ export type SavedPlaceRegion =
 
 export type SavedSourcePlatform = "tiktok" | "instagram" | "web" | "manual";
 
+export type SavedImageStatus = "placeholder" | "seeded";
+
 export interface SavedReelPlace {
   id: string;
   name: string;
@@ -31,11 +33,16 @@ export interface SavedReelPlace {
   coords?: [number, number];
   image?: string;
   images?: string[];
+  imageStatus?: SavedImageStatus;
   sourceUrl: string;
   sourcePlatform: SavedSourcePlatform;
   sourceAuthor?: string;
   thumbnail?: string;
   createdAt: string;
+}
+
+export function isPlaceholderSavedPlace(place: SavedReelPlace): boolean {
+  return place.imageStatus !== "seeded";
 }
 
 export const SAVED_CATEGORY_META: Record<

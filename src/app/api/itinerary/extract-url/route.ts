@@ -173,12 +173,95 @@ async function fetchWithTimeout(
   }
 }
 
+const DESKTOP_CHROME_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+
+function isShortlinkUrl(u: URL): boolean {
+  const h = u.hostname.toLowerCase();
+  return (
+    h === "vm.tiktok.com" ||
+    h === "vt.tiktok.com" ||
+    h === "t.tiktok.com" ||
+    h === "m.tiktok.com" ||
+    u.pathname.startsWith("/t/")
+  );
+}
+
+async function resolveRedirectUrl(inputUrl: URL): Promise<URL> {
+  if (!isShortlinkUrl(inputUrl)) return inputUrl;
+  try {
+    const res = await fetchWithTimeout(
+      inputUrl.toString(),
+      {
+        headers: {
+          "User-Agent": DESKTOP_CHROME_UA,
+          "Accept-Language": "en-US,en;q=0.9",
+        },
+        redirect: "follow",
+      },
+      6000
+    );
+    if (res.url) {
+      const checked = isSafePublicHttpUrl(res.url);
+      if (checked) return checked;
+    }
+  } catch {
+    // Keep original URL on redirect timeout
+  }
+  return inputUrl;
+}
+
+function normalizeTikTokOEmbedUrl(raw: string): string {
+  return raw.replace(/\/photo\/(\d+)/i, "/video/$1");
+}
+
+function cleanWebVttText(vtt: string): string {
+  const lines = vtt
+    .replace(/\r/g, "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => {
+      if (!line) return false;
+      if (line === "WEBVTT" || /^NOTE\b/i.test(line)) return false;
+      if (/^\d+$/.test(line)) return false;
+      if (/^\d{2}:\d{2}[:.]\d{2,3}\s*-->/.test(line)) return false;
+      return true;
+    })
+    .map((line) => line.replace(/<[^>]+>/g, "").trim())
+    .filter(Boolean);
+
+  const unique: string[] = [];
+  for (const line of lines) {
+    if (unique[unique.length - 1] !== line) unique.push(line);
+  }
+  return unique.join(" ").slice(0, 1200);
+}
+
+interface TikTokItemStruct {
+  desc?: string;
+  locationCreated?: string;
+  suggestedWords?: string[];
+  author?: { uniqueId?: string; nickname?: string };
+  poi?: { name?: string; address?: string; city?: string; country?: string };
+  contents?: Array<{ desc?: string }>;
+  imagePost?: { title?: string };
+  stickersOnItem?: Array<{ stickerText?: string[] }>;
+  video?: {
+    subtitleInfos?: Array<{
+      LanguageCodeName?: string;
+      Format?: string;
+      Url?: string;
+    }>;
+  };
+}
+
 async function scrapeTikTokOEmbed(
   targetUrl: string
 ): Promise<Partial<ScrapedSocialContext> | null> {
   try {
+    const normalized = normalizeTikTokOEmbedUrl(targetUrl);
     const res = await fetchWithTimeout(
-      `https://www.tiktok.com/oembed?url=${encodeURIComponent(targetUrl)}`,
+      `https://www.tiktok.com/oembed?url=${encodeURIComponent(normalized)}`,
       { headers: { Accept: "application/json" } },
       6000
     );
@@ -200,6 +283,126 @@ async function scrapeTikTokOEmbed(
   }
 }
 
+async function scrapeTikTokUniversalData(
+  targetUrl: string
+): Promise<Partial<ScrapedSocialContext> | null> {
+  try {
+    const res = await fetchWithTimeout(
+      targetUrl,
+      {
+        headers: {
+          "User-Agent": DESKTOP_CHROME_UA,
+          Accept: "text/html,application/xhtml+xml",
+          "Accept-Language": "en-US,en;q=0.9",
+        },
+        redirect: "follow",
+      },
+      8000
+    );
+    if (!res.ok) return null;
+    const html = await res.text();
+    const match = html.match(
+      /<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/
+    );
+    if (!match?.[1]) return null;
+
+    const parsed = JSON.parse(match[1]) as {
+      __DEFAULT_SCOPE__?: Record<
+        string,
+        { itemInfo?: { itemStruct?: TikTokItemStruct } }
+      >;
+    };
+    const scope = parsed.__DEFAULT_SCOPE__ || {};
+    const detail =
+      scope["webapp.video-detail"] || scope["webapp.reflow.video.detail"];
+    const item = detail?.itemInfo?.itemStruct;
+    if (!item) return null;
+
+    const chunks: string[] = [];
+    const seen = new Set<string>();
+    const pushUnique = (val?: string, prefix = "") => {
+      const cleaned = (val || "").trim();
+      if (!cleaned || seen.has(cleaned)) return;
+      seen.add(cleaned);
+      chunks.push(prefix ? `${prefix}${cleaned}` : cleaned);
+    };
+
+    pushUnique(item.desc);
+    pushUnique(item.imagePost?.title, "Carousel title: ");
+    if (Array.isArray(item.contents)) {
+      for (const c of item.contents) {
+        pushUnique(c?.desc);
+      }
+    }
+
+    if (item.poi?.name || item.poi?.address || item.poi?.city) {
+      const poiParts = [
+        item.poi.name,
+        item.poi.address,
+        item.poi.city,
+        item.poi.country,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      pushUnique(poiParts, "POI Location: ");
+    }
+
+    if (Array.isArray(item.stickersOnItem)) {
+      const stickerLines: string[] = [];
+      for (const st of item.stickersOnItem) {
+        if (Array.isArray(st?.stickerText)) {
+          for (const t of st.stickerText) {
+            if (typeof t === "string" && t.trim()) stickerLines.push(t.trim());
+          }
+        }
+      }
+      if (stickerLines.length > 0) {
+        pushUnique(stickerLines.join(" | "), "On-screen text: ");
+      }
+    }
+
+    if (Array.isArray(item.suggestedWords) && item.suggestedWords.length > 0) {
+      pushUnique(item.suggestedWords.slice(0, 8).join(", "), "Keywords: ");
+    }
+
+    const subs = Array.isArray(item.video?.subtitleInfos)
+      ? item.video.subtitleInfos
+      : [];
+    const preferredSub =
+      subs.find((s) => s.Url && /^en/i.test(s.LanguageCodeName || "")) ||
+      subs.find((s) => s.Url && /cmn|zh/i.test(s.LanguageCodeName || "")) ||
+      subs.find((s) => Boolean(s.Url));
+
+    if (preferredSub?.Url && isSafePublicHttpUrl(preferredSub.Url)) {
+      try {
+        const subRes = await fetchWithTimeout(
+          preferredSub.Url,
+          { headers: { "User-Agent": DESKTOP_CHROME_UA } },
+          4500
+        );
+        if (subRes.ok) {
+          const vtt = await subRes.text();
+          const transcript = cleanWebVttText(vtt);
+          if (transcript) pushUnique(transcript, "Spoken transcript: ");
+        }
+      } catch {
+        // Subtitle fetch is best-effort
+      }
+    }
+
+    const combined = chunks.join("\n").trim();
+    if (!combined) return null;
+
+    return {
+      text: combined.slice(0, 3500),
+      author: item.author?.uniqueId?.trim() || item.author?.nickname?.trim(),
+      scrapeSource: "tiktok-page-data-free",
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function scrapeHtmlMeta(
   targetUrl: string
 ): Promise<Partial<ScrapedSocialContext> | null> {
@@ -208,8 +411,7 @@ async function scrapeHtmlMeta(
       targetUrl,
       {
         headers: {
-          "User-Agent":
-            "Mozilla/5.0 (compatible; TravelPlannerBot/1.0; +https://agure.space)",
+          "User-Agent": DESKTOP_CHROME_UA,
           Accept: "text/html,application/xhtml+xml",
         },
         redirect: "follow",
@@ -233,7 +435,12 @@ async function scrapeHtmlMeta(
       .filter((v, idx, arr) => arr.indexOf(v) === idx)
       .join(" | ");
 
-    if (!combined || /login|sign up|create an account/i.test(combined)) {
+    if (
+      !combined ||
+      /login|sign up|create an account|make your day|^tiktok\s*[-–—|]|^instagram$/i.test(
+        combined
+      )
+    ) {
       return null;
     }
 
@@ -686,31 +893,57 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const platform = detectPlatform(validUrl);
+  const workingUrl = validUrl ? await resolveRedirectUrl(validUrl) : null;
+  const platform = detectPlatform(workingUrl || validUrl);
+  const targetUrlStr = (workingUrl || validUrl)?.toString() || "";
   let scraped: Partial<ScrapedSocialContext> | null = null;
 
-  if (validUrl) {
+  if (targetUrlStr) {
     if (platform === "tiktok") {
-      scraped = await scrapeTikTokOEmbed(validUrl.toString());
+      const [pageData, oembed] = await Promise.all([
+        scrapeTikTokUniversalData(targetUrlStr),
+        scrapeTikTokOEmbed(targetUrlStr),
+      ]);
+      if (pageData && oembed) {
+        const mergedText = [pageData.text || "", oembed.text || ""]
+          .filter(Boolean)
+          .filter((v, idx, arr) => arr.indexOf(v) === idx)
+          .join("\n")
+          .slice(0, 3500);
+        scraped = {
+          ...oembed,
+          ...pageData,
+          text: mergedText,
+          author: pageData.author || oembed.author,
+          scrapeSource: "tiktok-page-data-free",
+        };
+      } else {
+        scraped = pageData || oembed;
+      }
     }
+
     if (!scraped || (scraped.text || "").length < 25) {
-      const metaFallback = await scrapeHtmlMeta(validUrl.toString());
-      if (metaFallback?.text && (!scraped?.text || metaFallback.text.length > scraped.text.length)) {
+      const metaFallback = await scrapeHtmlMeta(targetUrlStr);
+      if (
+        metaFallback?.text &&
+        (!scraped?.text || metaFallback.text.length > scraped.text.length)
+      ) {
         scraped = { ...scraped, ...metaFallback };
       }
     }
+
     if (
       process.env.APIFY_API_TOKEN &&
       (deepScrape || !scraped?.text || scraped.text.length < 25)
     ) {
-      const apifyResult = await scrapeViaApify(platform, validUrl.toString());
+      const apifyResult = await scrapeViaApify(platform, targetUrlStr);
       if (apifyResult?.text) {
         scraped = apifyResult;
       }
     }
   }
 
-  const combinedText = [scraped?.text || "", captionHint]
+  let combinedText = [scraped?.text || "", captionHint]
     .filter(Boolean)
     .join("\n")
     .trim();
@@ -721,25 +954,50 @@ export async function POST(req: NextRequest) {
         ok: false,
         needsCaption: true,
         error:
-          "Could not read text from this link directly. Paste the Reel caption or spot names in the notes box and try again.",
+          "Could not read text from this link directly. Paste the Reel or TikTok caption in the notes box and try again.",
       },
       { status: 422 }
     );
   }
 
   try {
-    const { modelUsed, drafts } = await extractPlacesWithFreeGemini(
+    let { modelUsed, drafts } = await extractPlacesWithFreeGemini(
       combinedText,
       regionHint
     );
 
+    if (
+      drafts.length === 0 &&
+      targetUrlStr &&
+      process.env.APIFY_API_TOKEN &&
+      !scraped?.scrapeSource?.startsWith("apify-")
+    ) {
+      const apifyRetry = await scrapeViaApify(platform, targetUrlStr);
+      if (apifyRetry?.text) {
+        scraped = apifyRetry;
+        combinedText = [apifyRetry.text, captionHint]
+          .filter(Boolean)
+          .join("\n")
+          .trim();
+        const retryResult = await extractPlacesWithFreeGemini(
+          combinedText,
+          regionHint
+        );
+        modelUsed = retryResult.modelUsed;
+        drafts = retryResult.drafts;
+      }
+    }
+
     if (drafts.length === 0) {
+      const tikTokMsg =
+        platform === "tiktok"
+          ? "No concrete place names were found in the TikTok caption, POI tag, or auto-captions (this video may show place names only inside burned-in video frames). Paste the spot name in the optional caption box and retry."
+          : "No concrete place names were found in the text. Add the spot name in the caption box and retry.";
       return NextResponse.json(
         {
           ok: false,
           needsCaption: true,
-          error:
-            "No concrete place names were found in the text. Add the spot name in the caption box and retry.",
+          error: tikTokMsg,
         },
         { status: 422 }
       );
@@ -790,7 +1048,8 @@ export async function POST(req: NextRequest) {
         coords,
         image: localImages[0],
         images: localImages,
-        sourceUrl: validUrl ? validUrl.toString() : "",
+        imageStatus: "placeholder",
+        sourceUrl: targetUrlStr,
         sourcePlatform: platform,
         sourceAuthor: scraped?.author,
         thumbnail: undefined,

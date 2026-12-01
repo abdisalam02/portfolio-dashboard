@@ -11,6 +11,7 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import {
+  isPlaceholderSavedPlace,
   resolveSavedPlaceImages,
   SAVED_CATEGORY_META,
   SAVED_REGION_LABELS,
@@ -54,6 +55,7 @@ export default function SavedPlacesPageView({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [regionFilter, setRegionFilter] = useState<SavedPlaceRegion | "all">("all");
   const [catFilter, setCatFilter] = useState<SavedPlaceCategory | "all">("all");
+  const [onlyPlaceholders, setOnlyPlaceholders] = useState(false);
   const [copiedJson, setCopiedJson] = useState(false);
 
   useEffect(() => {
@@ -63,13 +65,19 @@ export default function SavedPlacesPageView({
     }
   }, [autoOpenImport, onImportConsumed]);
 
+  const placeholderCount = useMemo(
+    () => places.filter(isPlaceholderSavedPlace).length,
+    [places]
+  );
+
   const filteredPlaces = useMemo(() => {
     return places.filter((p) => {
       if (regionFilter !== "all" && p.regionId !== regionFilter) return false;
       if (catFilter !== "all" && p.category !== catFilter) return false;
+      if (onlyPlaceholders && !isPlaceholderSavedPlace(p)) return false;
       return true;
     });
-  }, [places, regionFilter, catFilter]);
+  }, [places, regionFilter, catFilter, onlyPlaceholders]);
 
   const handleExtract = async () => {
     setErrorMsg(null);
@@ -171,7 +179,7 @@ export default function SavedPlacesPageView({
       <section className="rounded-[20px] bg-[var(--it-ink)] p-3 text-white sm:p-5">
         <div className="relative overflow-hidden rounded-[20px] bg-black/25">
           <ItineraryImage
-            src="/itinerary/images/saved-cafe-1.jpg"
+            src="/itinerary/images/spot-chuan-na-1.jpg"
             alt="Saved Cafes and Spots from Reels"
             aspectClass="aspect-[16/9] sm:aspect-[21/6]"
             radiusClass="rounded-[20px]"
@@ -365,6 +373,19 @@ export default function SavedPlacesPageView({
               {c === "all" ? "All Types" : SAVED_CATEGORY_META[c].label}
             </button>
           ))}
+          {placeholderCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setOnlyPlaceholders((v) => !v)}
+              className={`min-h-[32px] shrink-0 rounded-full px-3 text-xs font-medium transition-colors ${
+                onlyPlaceholders
+                  ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                  : "border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)]"
+              }`}
+            >
+              Needs Photos ({placeholderCount})
+            </button>
+          ) : null}
         </FadeScrollTrack>
       </div>
 
@@ -378,6 +399,10 @@ export default function SavedPlacesPageView({
           {filteredPlaces.map((place) => {
             const cat = SAVED_CATEGORY_META[place.category] || SAVED_CATEGORY_META.other;
             const gallery = resolveSavedPlaceImages(place);
+            const isPlaceholder = isPlaceholderSavedPlace(place);
+            const badgeParts = [cat.label];
+            if (place.halalHint) badgeParts.push("Halal");
+            if (isPlaceholder) badgeParts.push("Placeholder");
             return (
               <PhotoCard
                 key={place.id}
@@ -385,7 +410,7 @@ export default function SavedPlacesPageView({
                 subtitle={`${SAVED_REGION_LABELS[place.regionId]} / ${place.neighborhood}`}
                 chineseName={place.chineseName || place.name}
                 images={gallery}
-                badgeText={place.halalHint ? `${cat.label} / Halal` : cat.label}
+                badgeText={badgeParts.join(" / ")}
                 badgeVariant={place.halalHint ? "lime" : "dark"}
                 aspectClass="aspect-[4/5]"
                 onClick={() => onOpenDetail({ kind: "saved", item: place })}

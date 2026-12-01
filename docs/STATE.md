@@ -1,10 +1,10 @@
 # STATE.md: resume point (read first, keep under 30 lines)
 
-Updated: 2026-11-29
+Updated: 2026-12-01
 
 ## Now
-- Task: Upgraded `/itinerary` with taller mobile map + photo-thumbnail pins + in-map popup (`More` → `SpotDetailSheet`), dedicated `Places` page (`SavedPlacesPageView.tsx`), floating bottom-right Save/Waiter dock, 7 new Wikimedia `saved-*.jpg` photos, and `supabase/itinerary_saved_places.sql` + PostgREST sync.
-- Uncommitted changes: `SavedPlacesPageView.tsx`, `CityMapView.tsx`, `SpotDetailSheet.tsx`, `ItineraryApp.tsx`, `savedReelsPlaces.*`, `extract-url/route.ts`, `saved-places/route.ts`, `supabase/`, `public/itinerary/images/saved-*.jpg`, `docs/*`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Fixed TikTok extraction (shortlink redirects, `/photo/` normalize, `__UNIVERSAL_DATA_FOR_REHYDRATION__` caption/POI/stickers/WebVTT captions, Apify retry), added `imageStatus: "placeholder" | "seeded"` + `Needs Photos` filter, and seeded 20 distinct CC-licensed `spot-*.jpg` photos for all 10 saved Chengdu spots.
+- Uncommitted changes: `extract-url/route.ts`, `saved-places/route.ts`, `savedReelsPlaces.*`, `SavedPlacesPageView.tsx`, `SpotDetailSheet.tsx`, `supabase/itinerary_saved_places.sql`, `public/itinerary/images/spot-*.jpg`, `docs/ASSETS.md`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
