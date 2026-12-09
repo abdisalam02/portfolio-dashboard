@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { FiCalendar, FiCheckCircle, FiArrowUpRight } from "react-icons/fi";
+import { FiCalendar, FiCheckCircle, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { chinaItineraryData } from "@/data/chinaItineraryData";
 import ItineraryImage from "./ItineraryImage";
 
 /**
- * Clean Part 2 Thailand placeholder in Wada #077 Citron Lime & Charcoal
- * displaying anchor transition dates and booked Phuket (HKT) -> Oslo (OSL) return.
+ * Part 2 Thailand view displaying confirmed Krabi Town + Koh Ngai hotels,
+ * pending Ao Nang / Phuket finale, transit tips, and Phuket to Oslo return flight.
  */
 export default function ThailandPlaceholderView() {
   const { part2ThailandPlaceholder } = chinaItineraryData;
   const [idx, setIdx] = useState(0);
   const photos = part2ThailandPlaceholder.heroImages;
   const safeIdx = Math.min(idx, photos.length - 1);
+  const stays = part2ThailandPlaceholder.stays || [];
 
   return (
     <div className="space-y-5">
@@ -37,7 +38,7 @@ export default function ThailandPlaceholderView() {
 
           <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between">
             <span className="rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-semibold text-[var(--it-accent-fg)]">
-              Planning in Progress
+              Krabi Town &amp; Koh Ngai Booked
             </span>
             <button
               type="button"
@@ -77,7 +78,7 @@ export default function ThailandPlaceholderView() {
         <div className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-5">
           <div className="flex items-center gap-2 text-xs font-semibold text-[var(--it-ink)]">
             <FiCalendar className="h-4 w-4 text-[var(--it-accent-deep)]" aria-hidden="true" />
-            <span>Inbound Transition</span>
+            <span>Inbound Transition (Sat Jan 23)</span>
           </div>
           <p className="mt-2 text-sm font-medium text-[var(--it-ink)]">
             {part2ThailandPlaceholder.inboundTarget}
@@ -87,6 +88,61 @@ export default function ThailandPlaceholderView() {
           </p>
         </div>
       </div>
+
+      {stays.length > 0 ? (
+        <section aria-label="Thailand Stays" className="space-y-2.5">
+          <h2 className="text-lg font-semibold text-[var(--it-ink)]">
+            Confirmed &amp; Pending Stays
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {stays.map((stay) => (
+              <article
+                key={stay.id}
+                className="flex flex-col justify-between rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-[var(--it-muted)]">
+                      {stay.dateRange} ({stay.nights})
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                        stay.status === "booked"
+                          ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                          : "bg-[var(--it-soft)] text-[var(--it-accent-deep)]"
+                      }`}
+                    >
+                      {stay.status === "booked" ? "Booked" : "Pending"}
+                    </span>
+                  </div>
+
+                  <div>
+                    <p className="flex items-center gap-1 text-xs font-medium text-[var(--it-accent-deep)]">
+                      <FiMapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{stay.location}</span>
+                    </p>
+                    <h3 className="mt-0.5 text-base font-semibold text-[var(--it-ink)]">
+                      {stay.hotelName}
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--it-muted)]">
+                      {stay.address}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-3 space-y-2 border-t border-[var(--it-border)] pt-3 text-xs">
+                  <p className="font-medium text-[var(--it-ink)]">
+                    Next hop: {stay.transitNote}
+                  </p>
+                  <p className="rounded-[12px] bg-[var(--it-bg)] p-2.5 leading-relaxed text-[var(--it-muted)]">
+                    {stay.tip}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

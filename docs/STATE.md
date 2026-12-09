@@ -1,10 +1,10 @@
 # STATE.md: resume point (read first, keep under 30 lines)
 
-Updated: 2026-12-01
+Updated: 2026-12-09
 
 ## Now
-- Task: Fixed TikTok extraction (shortlink redirects, `/photo/` normalize, `__UNIVERSAL_DATA_FOR_REHYDRATION__` caption/POI/stickers/WebVTT captions, Apify retry), added `imageStatus: "placeholder" | "seeded"` + `Needs Photos` filter, and seeded 20 distinct CC-licensed `spot-*.jpg` photos for all 10 saved Chengdu spots.
-- Uncommitted changes: `extract-url/route.ts`, `saved-places/route.ts`, `savedReelsPlaces.*`, `SavedPlacesPageView.tsx`, `SpotDetailSheet.tsx`, `supabase/itinerary_saved_places.sql`, `public/itinerary/images/spot-*.jpg`, `docs/ASSETS.md`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Updated `/itinerary` to Jan 12–23 China (11n) & Jan 23–Feb 1 Thailand (9n) with confirmed hotels (Kaiman 51F, S·island 43F, Jijing Xilu TLG, Atour X Kunming, The Brown Hotel Krabi, Koh Hai Fantasy), TBD Shuhe hotel flag, and critical 240h TWOV vs 30d visa check alert.
+- Uncommitted changes: `chinaItineraryData.ts`, `itineraryMapCoords.ts`, `ItineraryApp.tsx`, `OverviewHub.tsx`, `BookingsPageView.tsx`, `ThailandPlaceholderView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

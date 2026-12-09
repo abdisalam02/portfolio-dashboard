@@ -234,7 +234,7 @@ export default function ItineraryApp() {
     { id: "overview", label: "Explore" },
     { id: "chengdu", label: "Chengdu (3n)" },
     { id: "chongqing", label: "Chongqing (3n)" },
-    { id: "yunnan", label: "Yunnan (4n)" },
+    { id: "yunnan", label: "Yunnan (5n)" },
     { id: "places", label: `Places (${savedPlaces.length})` },
     { id: "bookings", label: "Bookings" },
     { id: "thailand", label: "Thailand" },

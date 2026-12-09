@@ -50,14 +50,14 @@ const PREP_ITEMS = [
   {
     id: "onward-ticket",
     icon: "file",
-    title: "Printed Jan 22 KMG to Krabi (FD 583 / FD 3215) ticket",
-    note: "Mandatory proof at Chengdu TFU 240h TWOV immigration desk.",
+    title: "Verify 30d visa / L-visa & Jan 23 KMG to Krabi ticket",
+    note: "Jan 12 to Jan 23 is 11 nights (exceeds Jan 22 23:59 240h TWOV cap).",
   },
   {
     id: "hotel-pdfs",
     icon: "home",
-    title: "Offline PDFs of all 5 China hotel stays",
-    note: "Keep Chinese hotel names and street addresses accessible offline.",
+    title: "Replace Shuhe duplicate CQ stay & save all hotel PDFs",
+    note: "Kaiman 51F, S·island 43F, Jijing Xilu, Atour X, Brown Hotel & Koh Hai booked.",
   },
   {
     id: "maps-esim",
@@ -68,14 +68,14 @@ const PREP_ITEMS = [
   {
     id: "rail-alarms",
     icon: "train",
-    title: "Calendar alarms for Jan 1–7 CRH rail",
-    note: "Wulong Sunday return & Lijiang to Kunming C456 sell out at 15d release.",
+    title: "Trip.com auto-book Lijiang to Kunming BEFORE Jan 8",
+    note: "Jan 22 train falls on Chunyun Day 1; Wulong Sunday return opens Jan 2.",
   },
   {
     id: "spruce-alarm",
     icon: "pin",
-    title: "Jan 12 21:00 CST Spruce Meadow alarm",
-    note: "Set phone alarm for your first night in Chengdu (exact 7d release).",
+    title: "Wed Jan 13 21:00 CST Spruce Meadow alarm",
+    note: "Set alarm for Day 2 night in Chengdu (7d release for Wed Jan 20).",
   },
 ];
 
@@ -215,6 +215,7 @@ export default function BookingsPageView() {
   const bookedCount = bookByDeadlines.filter(
     (d) => (edits[d.id]?.status || d.status) === "booked"
   ).length;
+  const hotelCount = bookByDeadlines.filter((d) => d.category === "hotel").length;
 
   const rmbVal = Math.max(0, Number.parseFloat(rmbInput) || 0);
   const nokTotal = Math.round(rmbVal * meta.fxRateCnyToNok);
@@ -281,7 +282,7 @@ export default function BookingsPageView() {
               [
                 { id: "all", label: "All" },
                 { id: "alarm-required", label: "Alarms" },
-                { id: "hotel", label: "Hotels (5)" },
+                { id: "hotel", label: `Hotels (${hotelCount})` },
                 { id: "flight", label: "Flights" },
                 { id: "train", label: "Trains" },
                 { id: "ticket", label: "Tickets" },
@@ -423,8 +424,8 @@ export default function BookingsPageView() {
                   {twovTracker.entryPort} to {twovTracker.exitPort}
                 </h2>
               </div>
-              <span className="rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-semibold text-[var(--it-accent-fg)]">
-                10h 29m exit margin
+              <span className="rounded-full bg-[#FCEEE8] px-3 py-1 text-xs font-semibold text-[#B94122]">
+                11n / Verify 30d Visa
               </span>
             </div>
 

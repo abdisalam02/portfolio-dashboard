@@ -93,44 +93,46 @@ export const STEP_COORDS: Record<string, [number, number]> = {
   "d6-s6": [107.752, 29.326],
   "d6-s7": [106.5762, 29.5562],
 
-  // Yunnan Day 7 (Lijiang & Shuhe)
-  "d7-s1": [100.246, 26.6792],
-  "d7-s2": [100.2055, 26.9218],
-  "d7-s3": [100.2068, 26.921],
-  "d7-s4": [100.2042, 26.9228],
-  "d7-s5": [100.2335, 26.8722],
+  // Yunnan Day 7 (Chongqing to Lijiang & Shuhe late arrival)
+  "d7-s1": [106.5772, 29.5572],
+  "d7-s2": [100.246, 26.6792],
+  "d7-s3": [100.2055, 26.9218],
 
-  // Yunnan Day 8 (Jade Dragon)
-  "d8-s1": [100.2528, 27.0985],
-  "d8-s2": [100.2545, 27.1025],
-  "d8-s3": [100.2368, 27.1362],
-  "d8-s4": [100.2425, 27.129],
-  "d8-s5": [100.2512, 27.0972],
-  "d8-s6": [100.2492, 27.0998],
-  "d8-s7": [100.205, 26.9212],
-  "d8-s8": [100.2285, 26.881],
+  // Yunnan Day 8 (Shuhe & Lijiang Old Town)
+  "d8-s1": [100.2055, 26.9218],
+  "d8-s2": [100.2068, 26.921],
+  "d8-s3": [100.2042, 26.9228],
+  "d8-s4": [100.2335, 26.8722],
 
-  // Yunnan Day 9 (Tiger Leaping Gorge)
-  "d9-s1": [100.118, 27.188],
-  "d9-s2": [100.1142, 27.1935],
-  "d9-s3": [100.1395, 27.2248],
-  "d9-s4": [100.1412, 27.2255],
-  "d9-s5": [100.1402, 27.2242],
-  "d9-s6": [100.139, 27.2245],
+  // Yunnan Day 9 (Jade Dragon Snow Mountain & Blue Moon)
+  "d9-s1": [100.2528, 27.0985],
+  "d9-s2": [100.2545, 27.1025],
+  "d9-s3": [100.2368, 27.1362],
+  "d9-s4": [100.2425, 27.129],
+  "d9-s5": [100.2512, 27.0972],
+  "d9-s6": [100.2492, 27.0998],
+  "d9-s7": [100.205, 26.9212],
+  "d9-s8": [100.2285, 26.881],
 
-  // Yunnan Day 10 (Kunming)
-  "d10-s1": [100.14, 27.225],
-  "d10-s2": [100.2248, 26.8095],
-  "d10-s3": [100.2255, 26.8088],
-  "d10-s4": [102.723, 25.015],
-  "d10-s5": [102.7192, 25.039],
-  "d10-s6": [102.7072, 25.0368],
+  // Yunnan Day 10 (Tiger Leaping Gorge Tea Horse/Halfway to Middle Gorge)
+  "d10-s1": [100.125, 27.211],
+  "d10-s2": [100.145, 27.229],
+  "d10-s3": [100.1438, 27.2268],
+  "d10-s4": [100.1412, 27.2255],
+  "d10-s5": [100.1432, 27.2262],
+  "d10-s6": [100.1436, 27.2265],
 
-  // Yunnan Day 11 (Kunming departure; d11-s5 omitted as Thailand domestic DMK-KBV)
-  "d11-s1": [102.7032, 25.0495],
-  "d11-s2": [102.7075, 25.0372],
-  "d11-s3": [102.928, 25.1012],
-  "d11-s4": [102.9295, 25.1022],
+  // Yunnan Day 11 (Cliff Sunrise, Lijiang to Kunming Train & Atour X Wuyi Rd)
+  "d11-s1": [100.1438, 27.2268],
+  "d11-s2": [100.2248, 26.8095],
+  "d11-s3": [102.723, 25.015],
+  "d11-s4": [102.7078, 25.0398],
+  "d11-s5": [102.7072, 25.0368],
+
+  // Yunnan Day 12 (Green Lake, KMG Departure; d12-s4 omitted as Krabi Thailand)
+  "d12-s1": [102.7032, 25.0495],
+  "d12-s2": [102.928, 25.1012],
+  "d12-s3": [102.9295, 25.1022],
 };
 
 export const BACKUP_COORDS: Record<string, [number, number]> = {
@@ -147,23 +149,19 @@ export const BACKUP_COORDS: Record<string, [number, number]> = {
   "d5-b1": [106.5762, 29.5618],
   "d5-b2": [106.5838, 29.5588],
   "d6-b1": [106.574, 29.5535],
-  "d7-b1": [100.2145, 26.9598],
-  "d7-b2": [100.2338, 26.883],
-  "d8-b1": [100.215, 26.9602],
-  "d9-b1": [100.1485, 27.2312],
-  "d9-b2": [100.228, 25.685],
-  "d10-b2": [102.7128, 25.0355],
-  "d11-b1": [102.7102, 25.0418],
+  "d7-b1": [100.2055, 26.9218],
+  "d8-b1": [100.2338, 26.883],
+  "d9-b1": [100.215, 26.9602],
+  "d10-b1": [100.1485, 27.2312],
+  "d11-b1": [102.7128, 25.0355],
+  "d12-b1": [102.7078, 25.0398],
 };
 
 export const HOTEL_COORDS: Record<string, [number, number]> = {
-  "ISEYA Panoramic Hotel (Taikoo Li)": [104.0824, 30.6534],
-  "Atour Hotel Chunxi Road": [104.0772, 30.6562],
-  "Tianfu Square / People's Park Area (Alt Zone)": [104.0658, 30.6578],
-  "ISEYA Panoramic Hotel (Jiefangbei Flagship / Raffles)": [106.5842, 29.5655],
-  "ASPERA High-Altitude Garden Panoramic Hotel": [106.5752, 29.5568],
-  "SSAW Boutique Hotel (Jiefangbei Hongyadong)": [106.5788, 29.5612],
-  "Shuhe Ancient Town Naxi Courtyard Boutique (2n: Jan 18–20)": [100.2056, 26.9216],
-  "MoYe Snow Mountain Cliff Hotel / Halfway Guesthouse (1n: Jan 20–21)": [100.1396, 27.2248],
-  "Kunming Central: Dongfeng Sq / Tangzixiang (1n: Jan 21–22)": [102.7192, 25.039],
+  "Kaiman Top Floor High Altitude Hotel (Taikoo Li Branch)": [104.0835, 30.6542],
+  "Tianfu Square / People's Park Area (Backup Zone)": [104.0658, 30.6578],
+  "S·island High Altitude River View Hotel": [106.5775, 29.5572],
+  "Shuhe Ancient Town Hotel (TBD / Replace Duplicate Chongqing)": [100.2056, 26.9216],
+  "Jijing Xilu Bieyuan (Starry Canyon Homestay)": [100.1438, 27.2268],
+  "Atour X Hotel Kunming Old Street Wuyi Road": [102.7078, 25.0398],
 };

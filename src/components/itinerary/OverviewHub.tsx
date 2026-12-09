@@ -54,7 +54,7 @@ export default function OverviewHub({
         regionId: "yunnan" as RegionId,
         label: "Yunnan",
         zh: "云南",
-        sub: "4 Nights / Snow Peaks & TLG Cliff",
+        sub: "5 Nights / Snow Peaks & TLG Gorge",
         src: regions[2].heroImages[0],
       },
     ],
@@ -91,7 +91,7 @@ export default function OverviewHub({
       id: "thailand",
       title: "Thailand Part 2",
       subtitle: part2ThailandPlaceholder.dateRange,
-      badgeText: "Coming Soon",
+      badgeText: `${part2ThailandPlaceholder.nights} Nights / 2 Booked`,
       image: part2ThailandPlaceholder.heroImages[0],
       onClick: () => onSelectTab("thailand"),
     },
@@ -141,7 +141,7 @@ export default function OverviewHub({
           <div className="absolute left-3.5 top-3.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
               <span className="h-2 w-2 rounded-full bg-[var(--it-accent)] ring-1 ring-white/50" />
-              {meta.totalChinaNights} Nights / 240h TWOV Safe
+              {meta.totalChinaNights} Nights / Verify 30d Visa
             </span>
           </div>
 
@@ -259,10 +259,10 @@ export default function OverviewHub({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full bg-[var(--it-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--it-ink)]">
-                240h TWOV Entry to Exit
+                China Entry to Exit ({meta.totalChinaNights}n)
               </span>
               <span className="text-xs font-medium text-[var(--it-accent-deep)]">
-                18 Deadlines
+                {chinaItineraryData.bookByDeadlines.length} Deadlines
               </span>
             </div>
 
@@ -282,7 +282,7 @@ export default function OverviewHub({
 
             <div className="mt-3 flex items-center justify-between text-xs text-[var(--it-muted)]">
               <span>In: Jan 12, 13:55</span>
-              <span>Out: Jan 22, 13:30 (FD 583)</span>
+              <span>Out: Jan 23, ~13:00 (KBV)</span>
             </div>
           </button>
 
@@ -374,7 +374,7 @@ export default function OverviewHub({
                 title="Thailand Part 2"
                 subtitle={part2ThailandPlaceholder.dateRange}
                 images={part2ThailandPlaceholder.heroImages}
-                badgeText="Coming Soon"
+                badgeText={`${part2ThailandPlaceholder.nights} Nights / 2 Booked`}
                 badgeVariant="default"
                 aspectClass="aspect-[4/5]"
                 onClick={() => onSelectTab("thailand")}
