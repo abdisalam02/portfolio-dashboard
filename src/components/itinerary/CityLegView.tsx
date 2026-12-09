@@ -17,6 +17,7 @@ import {
   TimelineStep,
 } from "@/data/chinaItineraryData";
 import { SavedReelPlace } from "@/data/savedReelsPlaces";
+import { isUtilityStep } from "@/lib/formatTransit";
 import ItineraryImage from "./ItineraryImage";
 import PhotoCard from "./PhotoCard";
 import CopyChineseChip from "./CopyChineseChip";
@@ -41,6 +42,8 @@ interface CityLegViewProps {
   visitedIds: string[];
   savedPlaces?: SavedReelPlace[];
   mapRequest?: { placeId: string; seq: number } | null;
+  onFullscreenMapChange?: (open: boolean) => void;
+  onOpenWaiter?: () => void;
 }
 
 type CitySectionTab = "days" | "map" | "stays" | "alerts";
@@ -57,6 +60,8 @@ export default function CityLegView({
   visitedIds,
   savedPlaces = [],
   mapRequest,
+  onFullscreenMapChange,
+  onOpenWaiter,
 }: CityLegViewProps) {
   const [heroIdx, setHeroIdx] = useState(0);
   const [packingOpen, setPackingOpen] = useState(false);
@@ -67,6 +72,10 @@ export default function CityLegView({
   const [focusedSavedId, setFocusedSavedId] = useState<string | null>(
     mapRequest?.placeId || null
   );
+
+  useEffect(() => {
+    onFullscreenMapChange?.(sectionTab === "map");
+  }, [sectionTab, onFullscreenMapChange]);
 
   useEffect(() => {
     if (!mapRequest) return;
@@ -237,7 +246,7 @@ export default function CityLegView({
         ) : null}
       </div>
 
-      {/* SECTION MAP: INTERACTIVE CITY MAP */}
+      {/* SECTION MAP: FULL-SCREEN INTERACTIVE CITY MAP */}
       {sectionTab === "map" ? (
         <CityMapView
           region={region}
@@ -246,6 +255,9 @@ export default function CityLegView({
           visitedIds={visitedIds}
           savedPlaces={savedPlaces}
           focusedSavedId={focusedSavedId}
+          fullScreen
+          onClose={() => setSectionTab("days")}
+          onOpenWaiter={onOpenWaiter}
         />
       ) : null}
 
@@ -287,7 +299,7 @@ export default function CityLegView({
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
                   {day.steps
-                    .filter((s) => s.stepType !== "hotel")
+                    .filter((s) => s.stepType !== "hotel" && !isUtilityStep(s))
                     .map((step) => (
                       <PhotoCard
                         key={step.id}

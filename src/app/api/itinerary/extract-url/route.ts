@@ -407,11 +407,14 @@ async function scrapeHtmlMeta(
   targetUrl: string
 ): Promise<Partial<ScrapedSocialContext> | null> {
   try {
+    const isInstagram = /instagram\.com|instagr\.am/i.test(targetUrl);
     const res = await fetchWithTimeout(
       targetUrl,
       {
         headers: {
-          "User-Agent": DESKTOP_CHROME_UA,
+          "User-Agent": isInstagram
+            ? "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
+            : DESKTOP_CHROME_UA,
           Accept: "text/html,application/xhtml+xml",
         },
         redirect: "follow",

@@ -2,6 +2,7 @@ export type RegionId = "chengdu" | "chongqing" | "yunnan";
 
 export type TabId =
   | "overview"
+  | "map"
   | "chengdu"
   | "chongqing"
   | "yunnan"
@@ -32,6 +33,7 @@ export interface TransitHop {
   routeDetail: string;
   estMinutes: number;
   estRmb: string;
+  shortInstruction?: string;
 }
 
 export interface TimelineStep {
@@ -48,6 +50,7 @@ export interface TimelineStep {
   image: string;
   images: string[];
   isOptional?: boolean;
+  visualMode?: "photo" | "icon";
 }
 
 export interface DayBackup {
@@ -232,7 +235,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       heroImages: [
         "/itinerary/images/chengdu-hero.jpg",
         "/itinerary/images/chengdu-taikooli-2.jpg",
-        "/itinerary/images/chengdu-skp-2.jpg",
+        "/itinerary/images/spot-chengdu-skp-1.jpg",
         "/itinerary/images/chengdu-jinli.jpg",
       ],
       weather: {
@@ -253,11 +256,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Confirmed stay right beside Taikoo Li, Chunxi Rd, and Dongmen Bridge. Reception is on the 51st floor of a high-rise apartment building; check Trip.com messages for the exact elevator bank before arriving.",
           status: "booked",
-          image: "/itinerary/images/chengdu-taikooli.jpg",
+          image: "/itinerary/images/gen-kaiman-51f.jpg",
           images: [
+            "/itinerary/images/gen-kaiman-51f.jpg",
             "/itinerary/images/chengdu-taikooli.jpg",
             "/itinerary/images/chengdu-taikooli-2.jpg",
-            "/itinerary/images/chengdu-hotel-1.jpg",
           ],
         },
         {
@@ -312,11 +315,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Confirmed stay in the dead center of Jiefangbei, walkable to Shibati and Hongya Cave, ~35–45m to Chongqing Jiangbei Airport (CKG) for the Mon Jan 18 flight. Lobby is on the 43rd floor of Xinhua International.",
           status: "booked",
-          image: "/itinerary/images/chongqing-skyline-view.jpg",
+          image: "/itinerary/images/gen-sisland-43f.jpg",
           images: [
+            "/itinerary/images/gen-sisland-43f.jpg",
             "/itinerary/images/chongqing-skyline-view.jpg",
             "/itinerary/images/chongqing-skyline-2.jpg",
-            "/itinerary/images/chongqing-skyline-3.jpg",
           ],
         },
       ],
@@ -393,11 +396,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Confirmed 24-hour check-in with free guest laundry (great reset before Thailand), 15m from Kunming Railway Station, and steps from Shuncheng Halal Street. Entrance sits on the side of a commercial building.",
           status: "booked",
-          image: "/itinerary/images/yunnan-lijiang-2.jpg",
+          image: "/itinerary/images/fix-kunming-oldstreet.jpg",
           images: [
+            "/itinerary/images/fix-kunming-oldstreet.jpg",
             "/itinerary/images/yunnan-lijiang-2.jpg",
-            "/itinerary/images/yunnan-dali-erhai-3.jpg",
-            "/itinerary/images/yunnan-hero.jpg",
+            "/itinerary/images/fix-kunming-greenlake.jpg",
           ],
         },
       ],
@@ -428,6 +431,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "TFU to Chunxi Rd (or Metro Line 18 Express to Line 1 to Line 2, ~1h 10m, ¥11–18)",
             estMinutes: 60,
             estRmb: "¥160–200 (DiDi) / ¥11–18 (Metro)",
+            shortInstruction: "Take DiDi (~1h) or Metro Line 18 to Kaiman 51F",
           },
           winterTip:
             "Queue at the 240h Visa-Free Transit counter with your printed Jan 22 Kunming to Thailand ticket and hotel bookings ready.",
@@ -452,12 +456,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "Line 2 to Line 1 (or Line 18 via Chengdu South) to Jincheng Plaza East Exit B (or DiDi ~30m, ¥40)",
             estMinutes: 35,
             estRmb: "¥5",
+            shortInstruction: "Take Metro (~35 min) south to Chengdu SKP",
           },
           winterTip:
             "Reception sits on 51F of Langyu Building Unit 1 (check Trip.com messages for the exact elevator bank). Leave at 17:20 to catch SKP lights-on.",
-          image: "/itinerary/images/chengdu-hotel-1.jpg",
+          image: "/itinerary/images/gen-kaiman-51f.jpg",
           images: [
-            "/itinerary/images/chengdu-hotel-1.jpg",
+            "/itinerary/images/gen-kaiman-51f.jpg",
             "/itinerary/images/chengdu-taikooli.jpg",
             "/itinerary/images/chengdu-taikooli-2.jpg",
           ],
@@ -478,11 +483,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Nov–Mar winter light show begins at 18:00 (runs every 10–12m until 22:00). Shoot the 18:15 blue-hour cycle from ground plaza & 2F east terrace.",
-          image: "/itinerary/images/chengdu-skp-2.jpg",
+          image: "/itinerary/images/spot-chengdu-skp-1.jpg",
           images: [
-            "/itinerary/images/chengdu-skp-2.jpg",
-            "/itinerary/images/chengdu-global-2.jpg",
-            "/itinerary/images/chengdu-global-centre.jpg",
+            "/itinerary/images/spot-chengdu-skp-1.jpg",
+            "/itinerary/images/spot-chengdu-skp-2.jpg",
+            "/itinerary/images/fix-chengdu-global.jpg",
           ],
         },
         {
@@ -502,11 +507,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Decompress from the long flight; skip the 18:30 Hong Ding Yan slot because it collides directly with SKP lights-on.",
-          image: "/itinerary/images/chengdu-taikooli-3.jpg",
+          image: "/itinerary/images/spot-chengdu-skp-2.jpg",
           images: [
+            "/itinerary/images/spot-chengdu-skp-2.jpg",
+            "/itinerary/images/spot-chengdu-skp-1.jpg",
             "/itinerary/images/chengdu-taikooli-3.jpg",
-            "/itinerary/images/chengdu-skp-2.jpg",
-            "/itinerary/images/chengdu-hotel-1.jpg",
           ],
         },
         {
@@ -526,10 +531,10 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Night Banquet admits at 20:50, show runs 21:00–22:40. Men welcome; pick beef/seafood/mushroom dishes (no pork/lard). If jet-lagged, eat relaxed Sichuan beef back at Taikoo Li.",
-          image: "/itinerary/images/chengdu-jinli-2.jpg",
+          image: "/itinerary/images/gen-hongdingyan.jpg",
           images: [
+            "/itinerary/images/gen-hongdingyan.jpg",
             "/itinerary/images/chengdu-jinli-2.jpg",
-            "/itinerary/images/chengdu-jinli-3.jpg",
             "/itinerary/images/chengdu-sichuan-food-2.jpg",
           ],
         },
@@ -542,10 +547,10 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           transitFromPath: "8m walk / 1 metro stop from SKP",
           notes:
             "Quick 25-min walkthrough of the massive indoor atrium if you arrive early before 18:00.",
-          image: "/itinerary/images/chengdu-global-centre.jpg",
+          image: "/itinerary/images/fix-chengdu-global.jpg",
           images: [
+            "/itinerary/images/fix-chengdu-global.jpg",
             "/itinerary/images/chengdu-global-centre.jpg",
-            "/itinerary/images/chengdu-global-2.jpg",
           ],
         },
         {
@@ -554,8 +559,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           chineseName: "天府双塔 / 交子之环",
           transitFromPath: "10m DiDi (¥15) from SKP",
           notes: "Free skyscraper LED light show (best 19:30–21:00).",
-          image: "/itinerary/images/chengdu-skp-2.jpg",
-          images: ["/itinerary/images/chengdu-skp-2.jpg"],
+          image: "/itinerary/images/spot-chengdu-skp-1.jpg",
+          images: [
+            "/itinerary/images/spot-chengdu-skp-1.jpg",
+            "/itinerary/images/spot-chengdu-skp-2.jpg",
+          ],
         },
         {
           id: "d1-b3",
@@ -870,6 +878,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           chineseName: "酒店休息",
           stepType: "free-time",
           halalStatus: "n/a",
+          visualMode: "icon",
           transitToNext: {
             mode: "DiDi",
             routeDetail: "Chunxi Rd to Wuhou Shrine / Jinli",
@@ -1030,8 +1039,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Lobby is on 43F of Xinhua International (No. 27 Minquan Rd). Drop bags and grab halal spicy Chongqing xiaomian at Yu Xiao Mu (No. 78-1 Xinhua Rd).",
-          image: "/itinerary/images/chongqing-hotpot-3.jpg",
+          image: "/itinerary/images/gen-sisland-43f.jpg",
           images: [
+            "/itinerary/images/gen-sisland-43f.jpg",
             "/itinerary/images/chongqing-hotpot-3.jpg",
             "/itinerary/images/chongqing-jiefangbei.jpg",
           ],
@@ -1075,8 +1085,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Dry-ice mist runs every 20–30m by the far-left window overlooking temple roofs (~¥40/drink). Backup 1 floor down: 4F DeDe Cafe.",
-          image: "/itinerary/images/chongqing-luohan-2.jpg",
+          image: "/itinerary/images/gen-wadingding-cafe.jpg",
           images: [
+            "/itinerary/images/gen-wadingding-cafe.jpg",
             "/itinerary/images/chongqing-luohan-2.jpg",
             "/itinerary/images/chongqing-luohan.jpg",
           ],
@@ -1101,8 +1112,8 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           image: "/itinerary/images/chongqing-chopsticks.jpg",
           images: [
             "/itinerary/images/chongqing-chopsticks.jpg",
-            "/itinerary/images/chongqing-chopsticks-2.jpg",
             "/itinerary/images/chongqing-jiefangbei-2.jpg",
+            "/itinerary/images/chongqing-jiefangbei.jpg",
           ],
         },
         {
@@ -1224,8 +1235,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Grab beef noodles or skewers near Ciqikou and reach the 1949 lobby by 13:30 for the English audio headset.",
-          image: "/itinerary/images/chongqing-shibati-2.jpg",
+          image: "/itinerary/images/fix-ciqikou-oldtown.jpg",
           images: [
+            "/itinerary/images/fix-ciqikou-oldtown.jpg",
             "/itinerary/images/chongqing-shibati-2.jpg",
             "/itinerary/images/chongqing-hotpot-3.jpg",
           ],
@@ -1247,9 +1259,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Book the 14:00 matinee (not 16:00) to fit Cloud Eye sunset + Deyi World + 20:30 Drone Show. Latecomers barred from rotating seats.",
-          image: "/itinerary/images/chongqing-chopsticks-2.jpg",
+          image: "/itinerary/images/gen-1949-theatre.jpg",
           images: [
-            "/itinerary/images/chongqing-chopsticks-2.jpg",
+            "/itinerary/images/gen-1949-theatre.jpg",
             "/itinerary/images/chongqing-shibati-2.jpg",
           ],
         },
@@ -1261,6 +1273,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           chineseName: "李子坝轻轨站",
           stepType: "transit",
           halalStatus: "n/a",
+          visualMode: "photo",
           transitToNext: {
             mode: "Metro",
             routeDetail: "Stay on Line 2 to Linjiangmen (~12m, ¥2) + 6m walk",
@@ -1292,8 +1305,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Walk off a flat street plaza straight onto what turns out to be a 22nd-floor rooftop. Free.",
-          image: "/itinerary/images/chongqing-jiefangbei.jpg",
+          image: "/itinerary/images/fix-kuixinglou.jpg",
           images: [
+            "/itinerary/images/fix-kuixinglou.jpg",
             "/itinerary/images/chongqing-jiefangbei.jpg",
             "/itinerary/images/chongqing-jiefangbei-2.jpg",
           ],
@@ -1338,8 +1352,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Shoot Deyi World BEFORE the drone show; winter neon facades switch off around 21:30.",
-          image: "/itinerary/images/chongqing-hero.jpg",
+          image: "/itinerary/images/gen-deyi-world.jpg",
           images: [
+            "/itinerary/images/gen-deyi-world.jpg",
             "/itinerary/images/chongqing-hero.jpg",
             "/itinerary/images/chongqing-hongyadong-3.jpg",
           ],
@@ -1559,11 +1574,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Reward tired legs right beside Jiefangbei with grilled squid, halal beef skewers, iced jelly (冰粉), and brown sugar rice cakes (红糖糍粑).",
-          image: "/itinerary/images/chongqing-hotpot-3.jpg",
+          image: "/itinerary/images/fix-bayi-street.jpg",
           images: [
+            "/itinerary/images/fix-bayi-street.jpg",
             "/itinerary/images/chongqing-hotpot-3.jpg",
             "/itinerary/images/chongqing-hotpot.jpg",
-            "/itinerary/images/chongqing-jiefangbei-2.jpg",
           ],
         },
       ],
@@ -1935,6 +1950,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           chineseName: "束河休息",
           stepType: "free-time",
           halalStatus: "n/a",
+          visualMode: "icon",
           transitToNext: {
             mode: "Walk",
             routeDetail: "Walk to dinner in Shuhe",
@@ -2202,8 +2218,11 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "No. 96 Dongfeng West Rd (200m to Wuyi Rd Metro Exit C; entrance sits on the side of a commercial building). Use the 24h desk and free guest laundry before Thailand.",
-          image: "/itinerary/images/yunnan-lijiang-2.jpg",
-          images: ["/itinerary/images/yunnan-lijiang-2.jpg"],
+          image: "/itinerary/images/fix-kunming-oldstreet.jpg",
+          images: [
+            "/itinerary/images/fix-kunming-oldstreet.jpg",
+            "/itinerary/images/yunnan-lijiang-2.jpg",
+          ],
         },
         {
           id: "d11-s5",
@@ -2260,10 +2279,10 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Siberian red-billed gulls winter on Green Lake right near Wuhua; finish packing summer clothes in carry-on before checkout.",
-          image: "/itinerary/images/yunnan-dali-erhai-3.jpg",
+          image: "/itinerary/images/fix-kunming-greenlake.jpg",
           images: [
-            "/itinerary/images/yunnan-dali-erhai-3.jpg",
-            "/itinerary/images/yunnan-hero.jpg",
+            "/itinerary/images/fix-kunming-greenlake.jpg",
+            "/itinerary/images/fix-kunming-oldstreet.jpg",
           ],
         },
         {
@@ -2317,8 +2336,9 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           halalStatus: "halal-bonus",
           winterTip:
             "24-hour front desk (check-in runs past 23:00). Steps from Saturday Walking Street Night Market (open until 22:00). Grab cash at an ATM and snacks at 7-Eleven here before Koh Ngai.",
-          image: "/itinerary/images/thailand-hero.jpg",
+          image: "/itinerary/images/fix-krabi-market.jpg",
           images: [
+            "/itinerary/images/fix-krabi-market.jpg",
             "/itinerary/images/thailand-hero.jpg",
             "/itinerary/images/thailand-3.jpg",
           ],
@@ -2395,7 +2415,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "booked",
       criticalNote:
         "51F, Unit 1, Langyu Building, No. 3 Dacisi Rd (270m to Taikoo Li). Check Trip.com messages for elevator bank before arriving.",
-      coverImage: "/itinerary/images/chengdu-taikooli.jpg",
+      coverImage: "/itinerary/images/gen-kaiman-51f.jpg",
     },
     {
       id: "bk-htl-2",
@@ -2409,7 +2429,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "booked",
       criticalNote:
         "43F, Xinhua International, No. 27 Minquan Rd, Jiefangbei (170m to Jiefangbei, 560m to Shibati). Lobby sits on 43F.",
-      coverImage: "/itinerary/images/chongqing-skyline-view.jpg",
+      coverImage: "/itinerary/images/gen-sisland-43f.jpg",
     },
     {
       id: "bk-htl-3",
@@ -2451,7 +2471,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "booked",
       criticalNote:
         "No. 96 Dongfeng West Rd (200m to Wuyi Rd Metro Exit C, steps to Old St & Shuncheng Halal St). 24h desk + free laundry; entrance on building side.",
-      coverImage: "/itinerary/images/yunnan-lijiang-2.jpg",
+      coverImage: "/itinerary/images/fix-kunming-oldstreet.jpg",
     },
     {
       id: "bk-htl-6",
@@ -2465,7 +2485,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "booked",
       criticalNote:
         "50–52 Maharaj 10 Rd (next to Saturday Walking Street, ~10m to Klong Jilad Pier). Grab ATM cash + 7-Eleven snacks here before Koh Ngai.",
-      coverImage: "/itinerary/images/thailand-hero.jpg",
+      coverImage: "/itinerary/images/fix-krabi-market.jpg",
     },
     {
       id: "bk-htl-7",
@@ -2479,7 +2499,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "booked",
       criticalNote:
         "5 Moo 4, Main East Beach, Koh Ngai. Wear shorts and sandals Sunday morning for the shallow-water beach landing.",
-      coverImage: "/itinerary/images/thailand-3.jpg",
+      coverImage: "/itinerary/images/fix-koh-ngai.jpg",
     },
     {
       id: "bk-htl-8",
@@ -2567,7 +2587,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "per-person",
       criticalNote:
         "Requires secondary seat confirmation via chat/WeChat after booking; cancel usually free up to 24–48h.",
-      coverImage: "/itinerary/images/chengdu-jinli-2.jpg",
+      coverImage: "/itinerary/images/gen-hongdingyan.jpg",
     },
     {
       id: "bk-tkt-2",
@@ -2595,7 +2615,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       costBasis: "per-person",
       criticalNote:
         "Strictly non-refundable & non-changeable. Double-check Saturday 14:00 slot before paying.",
-      coverImage: "/itinerary/images/chongqing-chopsticks-2.jpg",
+      coverImage: "/itinerary/images/gen-1949-theatre.jpg",
     },
     {
       id: "bk-tkt-4",

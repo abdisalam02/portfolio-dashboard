@@ -11,9 +11,13 @@
     "estCost": "Free entry (coffee/browsing ~¥40–150)",
     "transitTip": "Metro Line 5 to Dayuan Station (大源), Exit D, ~6m walk into Dayuan Central Park B1.",
     "halalHint": false,
-    "coords": [104.0472, 30.5508],
-    "image": "/itinerary/images/spot-regular-2.jpg",
+    "coords": [
+      104.0472,
+      30.5508
+    ],
+    "image": "/itinerary/images/gen-regular-courtyard.jpg",
     "images": [
+      "/itinerary/images/gen-regular-courtyard.jpg",
       "/itinerary/images/spot-regular-2.jpg",
       "/itinerary/images/spot-regular-1.jpg"
     ],
@@ -34,7 +38,10 @@
     "estCost": "Free",
     "transitTip": "Pair right before or after Chengdu SKP (~12m DiDi, ¥15–20).",
     "halalHint": false,
-    "coords": [104.0478, 30.5514],
+    "coords": [
+      104.0478,
+      30.5514
+    ],
     "image": "/itinerary/images/spot-dayuan-park-1.jpg",
     "images": [
       "/itinerary/images/spot-dayuan-park-1.jpg",
@@ -57,7 +64,10 @@
     "estCost": "Free to walk",
     "transitTip": "Metro Line 18 (Jinxing/Jincheng Plaza E/F corridor) directly connected.",
     "halalHint": false,
-    "coords": [104.0715, 30.5698],
+    "coords": [
+      104.0715,
+      30.5698
+    ],
     "image": "/itinerary/images/spot-chengdu-skp-1.jpg",
     "images": [
       "/itinerary/images/spot-chengdu-skp-1.jpg",
@@ -80,7 +90,10 @@
     "estCost": "~¥30–45",
     "transitTip": "Short 10m DiDi from Chunxi Road / Taikoo Li (~¥12).",
     "halalHint": true,
-    "coords": [104.0825, 30.6518],
+    "coords": [
+      104.0825,
+      30.6518
+    ],
     "image": "/itinerary/images/spot-chuan-na-1.jpg",
     "images": [
       "/itinerary/images/spot-chuan-na-1.jpg",
@@ -103,7 +116,10 @@
     "estCost": "~¥32–48",
     "transitTip": "12m walk across Dongmen Bridge from Taikoo Li, or Metro Line 4 Shierqiao / Yushuang Rd.",
     "halalHint": true,
-    "coords": [104.0938, 30.6592],
+    "coords": [
+      104.0938,
+      30.6592
+    ],
     "image": "/itinerary/images/spot-iirice-1.jpg",
     "images": [
       "/itinerary/images/spot-iirice-1.jpg",
@@ -126,7 +142,10 @@
     "estCost": "~¥45–80",
     "transitTip": "Metro Line 1 to Hongshi Park (红石公园), then ~10m walk/DiDi into Luxelakes CPI.",
     "halalHint": false,
-    "coords": [104.0762, 30.4618],
+    "coords": [
+      104.0762,
+      30.4618
+    ],
     "image": "/itinerary/images/spot-bake-no-title-1.jpg",
     "images": [
       "/itinerary/images/spot-bake-no-title-1.jpg",
@@ -149,7 +168,10 @@
     "estCost": "~¥30–45",
     "transitTip": "Easy walk from Yulin Market & Yulin Scissors Potatoes (~5m).",
     "halalHint": true,
-    "coords": [104.0562, 30.6295],
+    "coords": [
+      104.0562,
+      30.6295
+    ],
     "image": "/itinerary/images/spot-nautilus-1.jpg",
     "images": [
       "/itinerary/images/spot-nautilus-1.jpg",
@@ -172,7 +194,10 @@
     "estCost": "~¥20–32",
     "transitTip": "8m walk north of People's Park / Kuanzhai Alley.",
     "halalHint": false,
-    "coords": [104.0548, 30.6722],
+    "coords": [
+      104.0548,
+      30.6722
+    ],
     "image": "/itinerary/images/spot-sanyang-noodles-1.jpg",
     "images": [
       "/itinerary/images/spot-sanyang-noodles-1.jpg",
@@ -195,7 +220,10 @@
     "estCost": "~¥10–15",
     "transitTip": "2m walk from Yulin Market; pair with Nautilus Co. coffee.",
     "halalHint": false,
-    "coords": [104.0588, 30.6318],
+    "coords": [
+      104.0588,
+      30.6318
+    ],
     "image": "/itinerary/images/spot-yulin-potatoes-1.jpg",
     "images": [
       "/itinerary/images/spot-yulin-potatoes-1.jpg",
@@ -218,7 +246,10 @@
     "estCost": "Free browse",
     "transitTip": "Metro Line 1 or 8 to Nijiaqiao (倪家桥), ~8m walk.",
     "halalHint": false,
-    "coords": [104.0604, 30.6322],
+    "coords": [
+      104.0604,
+      30.6322
+    ],
     "image": "/itinerary/images/spot-yulin-market-1.jpg",
     "images": [
       "/itinerary/images/spot-yulin-market-1.jpg",

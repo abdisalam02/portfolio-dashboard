@@ -8,14 +8,20 @@ import {
   FiTruck,
   FiArrowUpRight,
   FiCheck,
+  FiHome,
 } from "react-icons/fi";
-import { MdFlight, MdTrain, MdDirectionsWalk } from "react-icons/md";
+import { MdFlight, MdTrain, MdDirectionsWalk, MdDirectionsSubway } from "react-icons/md";
 import {
   DayBackup,
   ItineraryDay,
   TimelineStep,
   TransitMode,
 } from "@/data/chinaItineraryData";
+import {
+  formatTransitHuman,
+  getTransitModeColor,
+  isUtilityStep,
+} from "@/lib/formatTransit";
 import ItineraryImage from "../ItineraryImage";
 import PhotoCard from "../PhotoCard";
 
@@ -29,10 +35,31 @@ interface SnakeDayTimelineProps {
 function HopIcon({ mode }: { mode: TransitMode }) {
   if (mode === "Flight") return <MdFlight className="h-3.5 w-3.5" aria-hidden="true" />;
   if (mode === "Bullet Train") return <MdTrain className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (mode === "Metro") return <MdDirectionsSubway className="h-3.5 w-3.5" aria-hidden="true" />;
   if (mode === "Walk") return <MdDirectionsWalk className="h-3.5 w-3.5" aria-hidden="true" />;
   if (mode === "Private Car" || mode === "Park Shuttle" || mode === "DiDi")
     return <FiTruck className="h-3.5 w-3.5" aria-hidden="true" />;
   return <FiNavigation className="h-3.5 w-3.5" aria-hidden="true" />;
+}
+
+function StepUtilityIcon({ step }: { step: TimelineStep }) {
+  const t = step.title.toLowerCase();
+  if (t.includes("flight") || t.includes("land") || t.includes("airport") || t.includes("kmg") || t.includes("tfu")) {
+    return <MdFlight className="h-5 w-5" aria-hidden="true" />;
+  }
+  if (t.includes("train") || t.includes("dujiangyan station") || t.includes("xipu")) {
+    return <MdTrain className="h-5 w-5" aria-hidden="true" />;
+  }
+  if (t.includes("metro")) {
+    return <MdDirectionsSubway className="h-5 w-5" aria-hidden="true" />;
+  }
+  if (step.stepType === "hotel" || t.includes("rest") || t.includes("recovery")) {
+    return <FiHome className="h-5 w-5" aria-hidden="true" />;
+  }
+  if (t.includes("didi") || t.includes("car") || t.includes("shuttle") || t.includes("transfer")) {
+    return <FiTruck className="h-5 w-5" aria-hidden="true" />;
+  }
+  return <FiNavigation className="h-5 w-5" aria-hidden="true" />;
 }
 
 const STEP_PILL: Record<
@@ -145,87 +172,130 @@ export default function SnakeDayTimeline({
             const isLeft = idx % 2 === 0;
             const visited = visitedIds.includes(step.id);
             const pill = STEP_PILL[step.stepType];
+            const utility = isUtilityStep(step);
+            const nextStep = day.steps[idx + 1];
 
             return (
               <div key={step.id} className="space-y-4">
                 <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2 md:gap-14">
                   {/* Card Column (alternates left/right on desktop) */}
                   <div className={isLeft ? "md:col-start-1" : "md:col-start-2"}>
-                    <article
-                      onClick={() => onSelectStep(step)}
-                      className="group relative cursor-pointer overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
-                    >
-                      <ItineraryImage
-                        src={step.image}
-                        alt={step.title}
-                        chineseLabel={step.chineseName}
-                        aspectClass="aspect-[16/10]"
-                        radiusClass="rounded-[20px]"
-                        className="transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.18) 50%, rgba(16,16,16,0.14) 100%)",
-                        }}
-                      />
-
-                      {/* Top Badges */}
-                      <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
-                            {step.timeSlot}
-                          </span>
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${pill.classes}`}
-                          >
-                            {step.stepType === "free-time" ? (
-                              <FiCoffee className="h-3 w-3" aria-hidden="true" />
-                            ) : null}
-                            {step.halalStatus === "halal-bonus"
-                              ? "Halal 清真"
-                              : pill.label}
-                          </span>
+                    {utility ? (
+                      <article
+                        onClick={() => onSelectStep(step)}
+                        className="group flex cursor-pointer items-center gap-3 rounded-[16px] border border-[var(--it-border)] bg-[var(--it-surface)] p-3.5 transition-colors hover:border-[var(--it-ink)]"
+                      >
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--it-soft)] text-[var(--it-accent-deep)]">
+                          <StepUtilityIcon step={step} />
                         </div>
-
-                        <div className="flex items-center gap-1.5">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[var(--it-muted)]">
+                            <span>{step.timeSlot}</span>
+                            <span>/</span>
+                            <span>{step.duration}</span>
+                            <span className={`rounded-full px-2 py-0.5 text-[10px] ${pill.classes}`}>
+                              {pill.label}
+                            </span>
+                          </div>
+                          <h3 className="mt-0.5 line-clamp-1 text-sm font-semibold text-[var(--it-ink)] sm:text-base">
+                            {step.title}
+                          </h3>
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[var(--it-muted)]">
+                            {step.winterTip}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-1">
                           {visited ? (
                             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
                               <FiCheck className="h-3.5 w-3.5" aria-hidden="true" />
                             </span>
                           ) : null}
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-soft)] text-[var(--it-ink)] group-hover:bg-[var(--it-accent)] group-hover:text-[var(--it-accent-fg)]">
                             <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                         </div>
-                      </div>
+                      </article>
+                    ) : (
+                      <article
+                        onClick={() => onSelectStep(step)}
+                        className="group relative cursor-pointer overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
+                      >
+                        <ItineraryImage
+                          src={step.image}
+                          alt={step.title}
+                          chineseLabel={step.chineseName}
+                          aspectClass="aspect-[16/10]"
+                          radiusClass="rounded-[20px]"
+                          className="transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0"
+                          style={{
+                            background:
+                              "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.18) 50%, rgba(16,16,16,0.14) 100%)",
+                          }}
+                        />
 
-                      {/* Bottom Title */}
-                      <div className="absolute bottom-3 left-3.5 right-3.5">
-                        <p className="text-[11px] font-medium text-white/80">
-                          {step.duration}
-                          {step.isOptional ? " / Optional" : ""}
-                        </p>
-                        <h3 className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-white sm:text-lg">
-                          {step.title}
-                        </h3>
-                      </div>
-                    </article>
+                        {/* Top Badges */}
+                        <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
+                              {step.timeSlot}
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${pill.classes}`}
+                            >
+                              {step.stepType === "free-time" ? (
+                                <FiCoffee className="h-3 w-3" aria-hidden="true" />
+                              ) : null}
+                              {step.halalStatus === "halal-bonus"
+                                ? "Halal 清真"
+                                : pill.label}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5">
+                            {visited ? (
+                              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                                <FiCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                            ) : null}
+                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                              <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Bottom Title */}
+                        <div className="absolute bottom-3 left-3.5 right-3.5">
+                          <p className="text-[11px] font-medium text-white/80">
+                            {step.duration}
+                            {step.isOptional ? " / Optional" : ""}
+                          </p>
+                          <h3 className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-white sm:text-lg">
+                            {step.title}
+                          </h3>
+                        </div>
+                      </article>
+                    )}
                   </div>
                 </div>
 
-                {/* Transit Connector Pill Riding the Snake */}
+                {/* Human-Readable Transit Connector Pill Riding the Snake */}
                 {step.transitToNext ? (
                   <div className="flex justify-start md:justify-center">
-                    <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-3.5 py-1.5 text-xs text-[var(--it-ink)]">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                    <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-3 py-1.5 text-xs text-[var(--it-ink)]">
+                      <span
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
+                        style={{
+                          backgroundColor: getTransitModeColor(step.transitToNext.mode),
+                        }}
+                      >
                         <HopIcon mode={step.transitToNext.mode} />
                       </span>
                       <span className="truncate font-medium">
-                        {step.transitToNext.mode} / {step.transitToNext.estMinutes}m /{" "}
-                        {step.transitToNext.estRmb}
+                        {formatTransitHuman(step.transitToNext, nextStep?.title)}
                       </span>
                     </div>
                   </div>

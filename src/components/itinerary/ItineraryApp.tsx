@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { FiBookmark, FiMessageSquare, FiPlus, FiSearch } from "react-icons/fi";
-import { chinaItineraryData, TabId } from "@/data/chinaItineraryData";
+import { chinaItineraryData, RegionId, TabId } from "@/data/chinaItineraryData";
 import {
   INITIAL_SAVED_PLACES,
   mergeSavedPlaces,
@@ -22,16 +23,27 @@ import SearchModal from "./SearchModal";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import MorphTabs from "./skiper/MorphTabs";
 
+const CityMapView = dynamic(() => import("./CityMapView"), {
+  ssr: false,
+  loading: () => (
+    <div className="fixed inset-0 z-40 flex h-dvh items-center justify-center bg-[var(--it-bg)] text-xs font-medium text-[var(--it-muted)]">
+      Loading interactive map...
+    </div>
+  ),
+});
+
 const VISITED_KEY = "ag_china_visited_v1";
 
 type StorageMode = "supabase" | "local-repo" | "upstash" | "browser-only";
 
 /**
  * Standalone Peacock Teal & Coral (Wada #247) travel app shell at /itinerary.
- * Top sticky navigation bar with dedicated Places tab and compact floating bottom-right actions.
+ * Top sticky navigation bar with Explore, Map, City tabs, Places, Bookings, Thailand.
  */
 export default function ItineraryApp() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [mapRegionId, setMapRegionId] = useState<RegionId>("chengdu");
+  const [fullscreenCityMap, setFullscreenCityMap] = useState(false);
   const [detailTarget, setDetailTarget] = useState<DetailTarget>(null);
   const [waiterOpen, setWaiterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -200,8 +212,9 @@ export default function ItineraryApp() {
       setActiveTab("thailand");
       return;
     }
-    setActiveTab(place.regionId);
+    setMapRegionId(place.regionId);
     setMapRequest({ placeId: place.id, seq: Date.now() });
+    setActiveTab("map");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -220,6 +233,12 @@ export default function ItineraryApp() {
   };
 
   const handleTabSelect = (tab: TabId) => {
+    if (tab === "chengdu" || tab === "chongqing" || tab === "yunnan") {
+      setMapRegionId(tab);
+    }
+    if (tab !== "chengdu" && tab !== "chongqing" && tab !== "yunnan") {
+      setFullscreenCityMap(false);
+    }
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -232,6 +251,7 @@ export default function ItineraryApp() {
 
   const navItems: { id: TabId; label: string }[] = [
     { id: "overview", label: "Explore" },
+    { id: "map", label: "Map" },
     { id: "chengdu", label: "Chengdu (3n)" },
     { id: "chongqing", label: "Chongqing (3n)" },
     { id: "yunnan", label: "Yunnan (5n)" },
@@ -246,6 +266,14 @@ export default function ItineraryApp() {
   const activeRegionDays = activeRegion
     ? chinaItineraryData.days.filter((d) => d.regionId === activeRegion.id)
     : [];
+
+  const mapRegion =
+    chinaItineraryData.regions.find((r) => r.id === mapRegionId) ||
+    chinaItineraryData.regions[0];
+  const mapRegionDays = chinaItineraryData.days.filter(
+    (d) => d.regionId === mapRegion.id
+  );
+  const hideFloatingDock = activeTab === "map" || fullscreenCityMap;
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] pb-24 text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
@@ -284,6 +312,24 @@ export default function ItineraryApp() {
           />
         ) : null}
 
+        {activeTab === "map" ? (
+          <CityMapView
+            region={mapRegion}
+            days={mapRegionDays}
+            onOpenDetail={setDetailTarget}
+            visitedIds={visitedIds}
+            savedPlaces={savedPlaces}
+            focusedSavedId={mapRequest?.placeId || null}
+            fullScreen
+            onClose={() => setActiveTab("overview")}
+            onSwitchRegion={(nextReg) => {
+              setMapRegionId(nextReg);
+              setMapRequest(null);
+            }}
+            onOpenWaiter={() => setWaiterOpen(true)}
+          />
+        ) : null}
+
         {activeRegion ? (
           <CityLegView
             key={activeRegion.id}
@@ -293,6 +339,8 @@ export default function ItineraryApp() {
             visitedIds={visitedIds}
             savedPlaces={savedPlaces}
             mapRequest={mapRequest}
+            onFullscreenMapChange={setFullscreenCityMap}
+            onOpenWaiter={() => setWaiterOpen(true)}
           />
         ) : null}
 
@@ -312,8 +360,9 @@ export default function ItineraryApp() {
         {activeTab === "thailand" ? <ThailandPlaceholderView /> : null}
       </main>
 
-      {/* Compact Floating Bottom-Right Actions (Save Link & No-Pork Waiter Card) */}
-      <div className="fixed bottom-4 right-3 z-40 flex items-center gap-2 sm:right-5">
+      {/* Compact Floating Bottom-Right Actions (hidden during full-screen map) */}
+      {!hideFloatingDock ? (
+        <div className="fixed bottom-4 right-3 z-40 flex items-center gap-2 sm:right-5">
         <button
           type="button"
           onClick={handleOpenPlacesImport}
@@ -343,7 +392,8 @@ export default function ItineraryApp() {
           <span className="hidden sm:inline">Waiter Card</span>
           <span className="sm:hidden">清真</span>
         </button>
-      </div>
+        </div>
+      ) : null}
 
       <SpotDetailSheet
         target={detailTarget}

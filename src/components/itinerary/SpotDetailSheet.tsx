@@ -12,12 +12,16 @@ import {
   FiCheck,
   FiExternalLink,
   FiInfo,
+  FiHome,
+  FiTruck,
 } from "react-icons/fi";
+import { MdFlight, MdTrain, MdDirectionsSubway } from "react-icons/md";
 import {
   DayBackup,
   HotelPick,
   TimelineStep,
 } from "@/data/chinaItineraryData";
+import { formatTransitHuman, isUtilityStep } from "@/lib/formatTransit";
 import {
   isPlaceholderSavedPlace,
   resolveSavedPlaceImages,
@@ -141,74 +145,115 @@ export default function SpotDetailSheet({
           onClick={(e) => e.stopPropagation()}
         >
           <div className="p-2.5 pb-0">
-            <SwipePhotoDeck
-              images={images}
-              activeIdx={safeIdx}
-              onChangeIdx={setPhotoIdx}
-              title={title}
-              chineseLabel={chineseName}
-              onOpenLightbox={() => setLightboxOpen(true)}
-              topLeftSlot={
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close details"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-black/75 text-white hover:bg-black"
-                >
-                  <FiX className="h-5 w-5" />
-                </button>
-              }
-              topRightSlot={
-                <div className="flex items-center gap-1.5">
-                  {target.kind === "step" &&
-                  target.item.halalStatus === "halal-bonus" ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-medium text-[var(--it-accent-fg)]">
-                      <FiShield className="h-3 w-3" aria-hidden="true" />
-                      Halal 清真
-                    </span>
-                  ) : null}
-                  {target.kind === "hotel" ? (
-                    <span className="rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white">
-                      {target.item.estNokPerPersonNight} pp
-                    </span>
-                  ) : null}
-                  {target.kind === "saved" ? (
-                    <>
-                      {isPlaceholderSavedPlace(target.item) ? (
-                        <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
-                          Placeholder img
-                        </span>
-                      ) : null}
-                      <span
-                        className="rounded-full px-3 py-1 text-xs font-semibold text-white"
-                        style={{
-                          backgroundColor:
-                            SAVED_CATEGORY_META[target.item.category]?.color || "#0E7490",
-                        }}
-                      >
-                        {SAVED_CATEGORY_META[target.item.category]?.label || "Saved"}
+            {target.kind === "step" && isUtilityStep(target.item) ? (
+              <div className="relative rounded-[18px] bg-[var(--it-ink)] p-4 text-white sm:p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                      {target.item.title.toLowerCase().includes("flight") ||
+                      target.item.title.toLowerCase().includes("land") ||
+                      target.item.title.toLowerCase().includes("airport") ? (
+                        <MdFlight className="h-6 w-6" aria-hidden="true" />
+                      ) : target.item.title.toLowerCase().includes("train") ? (
+                        <MdTrain className="h-6 w-6" aria-hidden="true" />
+                      ) : target.item.title.toLowerCase().includes("metro") ? (
+                        <MdDirectionsSubway className="h-6 w-6" aria-hidden="true" />
+                      ) : target.item.title.toLowerCase().includes("rest") ||
+                        target.item.title.toLowerCase().includes("recovery") ? (
+                        <FiHome className="h-6 w-6" aria-hidden="true" />
+                      ) : (
+                        <FiTruck className="h-6 w-6" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-white/75">
+                        {target.item.timeSlot} ({target.item.duration})
+                      </p>
+                      <h2 className="mt-0.5 text-xl font-semibold leading-tight text-white">
+                        {title}
+                      </h2>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close details"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+                  >
+                    <FiX className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <SwipePhotoDeck
+                images={images}
+                activeIdx={safeIdx}
+                onChangeIdx={setPhotoIdx}
+                title={title}
+                chineseLabel={chineseName}
+                onOpenLightbox={() => setLightboxOpen(true)}
+                topLeftSlot={
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close details"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-black/75 text-white hover:bg-black"
+                  >
+                    <FiX className="h-5 w-5" />
+                  </button>
+                }
+                topRightSlot={
+                  <div className="flex items-center gap-1.5">
+                    {target.kind === "step" &&
+                    target.item.halalStatus === "halal-bonus" ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-medium text-[var(--it-accent-fg)]">
+                        <FiShield className="h-3 w-3" aria-hidden="true" />
+                        Halal 清真
                       </span>
-                    </>
-                  ) : null}
-                </div>
-              }
-              bottomOverlay={
-                <div>
-                  {target.kind === "step" ? (
-                    <p className="text-xs font-medium text-white/85">
-                      {target.item.timeSlot} ({target.item.duration})
-                    </p>
-                  ) : target.kind === "saved" ? (
-                    <p className="text-xs font-medium text-white/85">
-                      {target.item.neighborhood}
-                    </p>
-                  ) : null}
-                  <h2 className="mt-0.5 text-2xl font-semibold leading-tight text-white">
-                    {title}
-                  </h2>
-                </div>
-              }
-            />
+                    ) : null}
+                    {target.kind === "hotel" ? (
+                      <span className="rounded-full bg-black/75 px-3 py-1 text-xs font-medium text-white">
+                        {target.item.estNokPerPersonNight} pp
+                      </span>
+                    ) : null}
+                    {target.kind === "saved" ? (
+                      <>
+                        {isPlaceholderSavedPlace(target.item) ? (
+                          <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
+                            Placeholder img
+                          </span>
+                        ) : null}
+                        <span
+                          className="rounded-full px-3 py-1 text-xs font-semibold text-white"
+                          style={{
+                            backgroundColor:
+                              SAVED_CATEGORY_META[target.item.category]?.color || "#0E7490",
+                          }}
+                        >
+                          {SAVED_CATEGORY_META[target.item.category]?.label || "Saved"}
+                        </span>
+                      </>
+                    ) : null}
+                  </div>
+                }
+                bottomOverlay={
+                  <div>
+                    {target.kind === "step" ? (
+                      <p className="text-xs font-medium text-white/85">
+                        {target.item.timeSlot} ({target.item.duration})
+                      </p>
+                    ) : target.kind === "saved" ? (
+                      <p className="text-xs font-medium text-white/85">
+                        {target.item.neighborhood}
+                      </p>
+                    ) : null}
+                    <h2 className="mt-0.5 text-2xl font-semibold leading-tight text-white">
+                      {title}
+                    </h2>
+                  </div>
+                }
+              />
+            )}
           </div>
 
           <div className="space-y-3.5 p-4 sm:p-5">
@@ -273,7 +318,10 @@ export default function SpotDetailSheet({
                           Next Hop ({target.item.transitToNext.mode})
                         </p>
                         <p className="font-medium text-[var(--it-ink)]">
-                          {target.item.transitToNext.routeDetail}
+                          {formatTransitHuman(target.item.transitToNext)}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[var(--it-muted)]">
+                          {target.item.transitToNext.routeDetail} ({target.item.transitToNext.estRmb})
                         </p>
                       </div>
                     </div>

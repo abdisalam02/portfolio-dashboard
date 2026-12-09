@@ -3,8 +3,8 @@
 Updated: 2026-12-09
 
 ## Now
-- Task: Updated `/itinerary` to Jan 12–23 China (11n) & Jan 23–Feb 1 Thailand (9n) with confirmed hotels (Kaiman 51F, S·island 43F, Jijing Xilu TLG, Atour X Kunming, The Brown Hotel Krabi, Koh Hai Fantasy), TBD Shuhe hotel flag, and critical 240h TWOV vs 30d visa check alert.
-- Uncommitted changes: `chinaItineraryData.ts`, `itineraryMapCoords.ts`, `ItineraryApp.tsx`, `OverviewHub.tsx`, `BookingsPageView.tsx`, `ThailandPlaceholderView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Built Map-first `/itinerary` view (top `Map` tab, full-screen `CityMapView`, day/category filters, mode-styled GeoJSON legs, bottom horizontal Snake Trail), utility SVG cards (`isUtilityStep`), human transit copy (`formatTransit.ts`), and replaced 15+ mismatched visuals (`fix-*.jpg`, `gen-*.jpg`).
+- Uncommitted changes: `src/lib/formatTransit.ts`, `src/data/{chinaItineraryData.ts,savedReelsPlaces.json}`, `src/components/itinerary/*`, `public/itinerary/images/{fix-*,gen-*}.jpg`, `docs/{ASSETS.md,STATE.md}`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
