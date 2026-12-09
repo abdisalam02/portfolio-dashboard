@@ -1,22 +1,22 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import dynamic from "next/dynamic";
+import { useState, useMemo } from "react";
 import {
   FiCloud,
   FiChevronDown,
   FiChevronUp,
   FiArrowUpRight,
   FiAlertTriangle,
+  FiMapPin,
 } from "react-icons/fi";
 import {
   chinaItineraryData,
   DayBackup,
   ItineraryDay,
+  RegionId,
   RegionInfo,
   TimelineStep,
 } from "@/data/chinaItineraryData";
-import { SavedReelPlace } from "@/data/savedReelsPlaces";
 import { isUtilityStep } from "@/lib/formatTransit";
 import ItineraryImage from "./ItineraryImage";
 import PhotoCard from "./PhotoCard";
@@ -26,24 +26,12 @@ import MorphTabs from "./skiper/MorphTabs";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import SnakeDayTimeline from "./skiper/SnakeDayTimeline";
 
-const CityMapView = dynamic(() => import("./CityMapView"), {
-  ssr: false,
-  loading: () => (
-    <div className="flex h-[54dvh] min-h-[340px] items-center justify-center rounded-[20px] border border-[var(--it-border)] bg-[var(--it-soft)] text-xs font-medium text-[var(--it-muted)]">
-      Loading interactive city map...
-    </div>
-  ),
-});
-
 interface CityLegViewProps {
   region: RegionInfo;
   days: ItineraryDay[];
   onOpenDetail: (target: DetailTarget) => void;
   visitedIds: string[];
-  savedPlaces?: SavedReelPlace[];
-  mapRequest?: { placeId: string; seq: number } | null;
-  onFullscreenMapChange?: (open: boolean) => void;
-  onOpenWaiter?: () => void;
+  onOpenMap: (regionId: RegionId, dayNumber?: number | "all") => void;
 }
 
 type CitySectionTab = "days" | "map" | "stays" | "alerts";
@@ -58,30 +46,12 @@ export default function CityLegView({
   days,
   onOpenDetail,
   visitedIds,
-  savedPlaces = [],
-  mapRequest,
-  onFullscreenMapChange,
-  onOpenWaiter,
+  onOpenMap,
 }: CityLegViewProps) {
   const [heroIdx, setHeroIdx] = useState(0);
   const [packingOpen, setPackingOpen] = useState(false);
-  const [sectionTab, setSectionTab] = useState<CitySectionTab>(
-    mapRequest ? "map" : "days"
-  );
+  const [sectionTab, setSectionTab] = useState<CitySectionTab>("days");
   const [focusedDayNum, setFocusedDayNum] = useState<number | "all">("all");
-  const [focusedSavedId, setFocusedSavedId] = useState<string | null>(
-    mapRequest?.placeId || null
-  );
-
-  useEffect(() => {
-    onFullscreenMapChange?.(sectionTab === "map");
-  }, [sectionTab, onFullscreenMapChange]);
-
-  useEffect(() => {
-    if (!mapRequest) return;
-    setSectionTab("map");
-    setFocusedSavedId(mapRequest.placeId);
-  }, [mapRequest]);
 
   const heroPhotos = region.heroImages;
   const safeHeroIdx = Math.min(heroIdx, heroPhotos.length - 1);
@@ -204,7 +174,13 @@ export default function CityLegView({
             <MorphTabs
               layoutId={`city-tabs-${region.id}`}
               activeId={sectionTab}
-              onChange={setSectionTab}
+              onChange={(nextTab) => {
+                if (nextTab === "map") {
+                  onOpenMap(region.id, focusedDayNum);
+                  return;
+                }
+                setSectionTab(nextTab);
+              }}
               items={[
                 { id: "days", label: "Days" },
                 { id: "map", label: "Map" },
@@ -246,21 +222,6 @@ export default function CityLegView({
         ) : null}
       </div>
 
-      {/* SECTION MAP: FULL-SCREEN INTERACTIVE CITY MAP */}
-      {sectionTab === "map" ? (
-        <CityMapView
-          region={region}
-          days={days}
-          onOpenDetail={onOpenDetail}
-          visitedIds={visitedIds}
-          savedPlaces={savedPlaces}
-          focusedSavedId={focusedSavedId}
-          fullScreen
-          onClose={() => setSectionTab("days")}
-          onOpenWaiter={onOpenWaiter}
-        />
-      ) : null}
-
       {/* SECTION 1: DAYS */}
       {sectionTab === "days" ? (
         selectedDay ? (
@@ -288,13 +249,23 @@ export default function CityLegView({
                     </h2>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setFocusedDayNum(day.dayNumber)}
-                    className="rounded-full bg-[var(--it-accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
-                  >
-                    Open Snake Path
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onOpenMap(region.id, day.dayNumber)}
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+                    >
+                      <FiMapPin className="h-3 w-3" aria-hidden="true" />
+                      <span>Map</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFocusedDayNum(day.dayNumber)}
+                      className="rounded-full bg-[var(--it-accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
+                    >
+                      Open Snake Path
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">

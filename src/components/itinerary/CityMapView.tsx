@@ -6,14 +6,21 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import {
   FiArrowLeft,
   FiArrowUpRight,
+  FiBookmark,
+  FiCamera,
+  FiChevronDown,
   FiChevronLeft,
   FiChevronRight,
+  FiChevronUp,
+  FiCoffee,
   FiCompass,
   FiExternalLink,
+  FiGitBranch,
   FiLayers,
   FiMapPin,
   FiMessageSquare,
   FiNavigation,
+  FiShoppingBag,
   FiTruck,
   FiX,
 } from "react-icons/fi";
@@ -21,6 +28,9 @@ import {
   MdDirectionsSubway,
   MdDirectionsWalk,
   MdFlight,
+  MdHotel,
+  MdLocalActivity,
+  MdRestaurant,
   MdTrain,
 } from "react-icons/md";
 import {
@@ -61,6 +71,7 @@ interface CityMapViewProps {
   visitedIds: string[];
   savedPlaces?: SavedReelPlace[];
   focusedSavedId?: string | null;
+  dayRequest?: { dayNumber: number | "all"; seq: number } | null;
   fullScreen?: boolean;
   onClose?: () => void;
   onSwitchRegion?: (regionId: RegionId) => void;
@@ -138,6 +149,38 @@ function modeSvgString(mode: TransitMode): string {
   return `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>`;
 }
 
+function CategoryReactIcon({ id }: { id: MapCategoryFilter }) {
+  if (id === "food") return <MdRestaurant className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "cafe") return <FiCoffee className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "sight") return <FiCamera className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "shopping") return <FiShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "activity") return <MdLocalActivity className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "stay") return <MdHotel className="h-3.5 w-3.5" aria-hidden="true" />;
+  if (id === "saved") return <FiBookmark className="h-3.5 w-3.5" aria-hidden="true" />;
+  return null;
+}
+
+const HOTEL_BED_SVG =
+  '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>';
+
+const FOOD_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>';
+
+const CAFE_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>';
+
+const SIGHT_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>';
+
+const SHOPPING_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></svg>';
+
+const ACTIVITY_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 5.9 6.4.6-4.8 4.2 1.4 6.3L12 15.8 6.4 19l1.4-6.3L3 8.5l6.4-.6z"/></svg>';
+
+const BACKUP_SVG =
+  '<svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>';
+
 function utilityPinSvg(step: TimelineStep): string {
   const t = step.title.toLowerCase();
   if (t.includes("flight") || t.includes("land") || t.includes("airport") || t.includes("kmg") || t.includes("tfu")) {
@@ -147,7 +190,7 @@ function utilityPinSvg(step: TimelineStep): string {
     return modeSvgString("Bullet Train");
   }
   if (t.includes("rest") || t.includes("recovery") || step.stepType === "hotel") {
-    return `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`;
+    return HOTEL_BED_SVG;
   }
   return modeSvgString("DiDi");
 }
@@ -168,16 +211,65 @@ function pinColors(item: PinnedItem): { bg: string; fg: string } {
     const c = SAVED_CATEGORY_META[item.place.category]?.color || "#0E7490";
     return { bg: c, fg: "#FFFFFF" };
   }
-  if (item.kind === "hotel") return { bg: "#C4842A", fg: "#FFFFFF" };
+  if (item.kind === "hotel") {
+    return item.hotel.status === "booked"
+      ? { bg: "#D97706", fg: "#FFFFFF" }
+      : { bg: "#64748B", fg: "#FFFFFF" };
+  }
   if (item.kind === "backup") return { bg: "#4B6366", fg: "#FFFFFF" };
   const st = item.step.stepType;
+  if (st === "hotel") return { bg: "#D97706", fg: "#FFFFFF" };
   if (st === "food" || item.step.halalStatus === "halal-bonus") {
     return { bg: "#DF6A53", fg: "#FFFFFF" };
   }
   if (st === "free-time") return { bg: "#1D6F5A", fg: "#FFFFFF" };
   if (st === "transit") return { bg: "#2B5054", fg: "#FFFFFF" };
-  if (st === "hotel") return { bg: "#C4842A", fg: "#FFFFFF" };
   return { bg: "#10282A", fg: "#FFFFFF" };
+}
+
+function pinCategoryIconSvg(item: PinnedItem): string {
+  if (item.kind === "hotel") return HOTEL_BED_SVG;
+  if (item.kind === "backup") return BACKUP_SVG;
+  if (item.kind === "saved") {
+    const c = item.place.category;
+    if (c === "food") return FOOD_SVG;
+    if (c === "cafe") return CAFE_SVG;
+    if (c === "sight") return SIGHT_SVG;
+    if (c === "shopping") return SHOPPING_SVG;
+    return ACTIVITY_SVG;
+  }
+  const s = item.step;
+  if (s.stepType === "hotel") return HOTEL_BED_SVG;
+  if (s.stepType === "transit") return utilityPinSvg(s);
+  const t = `${s.title} ${s.winterTip}`.toLowerCase();
+  if (t.includes("cafe") || t.includes("coffee") || t.includes("tea") || t.includes("bakery")) {
+    return CAFE_SVG;
+  }
+  if (s.stepType === "food" || s.halalStatus === "halal-bonus") return FOOD_SVG;
+  if (
+    t.includes("skp") ||
+    t.includes("taikoo li") ||
+    t.includes("mall") ||
+    t.includes("market") ||
+    t.includes("bookstore") ||
+    t.includes("shopping")
+  ) {
+    return SHOPPING_SVG;
+  }
+  if (s.stepType === "sight") return SIGHT_SVG;
+  return ACTIVITY_SVG;
+}
+
+function isHotelPin(item: PinnedItem): boolean {
+  return (
+    item.kind === "hotel" ||
+    (item.kind === "step" && item.step.stepType === "hotel")
+  );
+}
+
+function isBookedHotelPin(item: PinnedItem): boolean {
+  if (item.kind === "hotel") return item.hotel.status === "booked";
+  return item.kind === "step" && item.step.stepType === "hotel";
 }
 
 function pinThumbUrl(item: PinnedItem, fallbackImg: string): string {
@@ -192,15 +284,6 @@ function pinTitle(item: PinnedItem): string {
   if (item.kind === "hotel") return item.hotel.name;
   if (item.kind === "backup") return item.backup.title;
   return item.place.name;
-}
-
-function pinShortBadge(item: PinnedItem): string {
-  if (item.kind === "hotel") return "H";
-  if (item.kind === "backup") return "B";
-  if (item.kind === "saved") {
-    return SAVED_CATEGORY_META[item.place.category]?.shortCode || "O";
-  }
-  return String(item.order);
 }
 
 function approxMetersApart(a: [number, number], b: [number, number]): number {
@@ -267,6 +350,7 @@ export default function CityMapView({
   visitedIds,
   savedPlaces = [],
   focusedSavedId = null,
+  dayRequest = null,
   fullScreen = false,
   onClose,
   onSwitchRegion,
@@ -277,22 +361,39 @@ export default function CityMapView({
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const snakeTrackRef = useRef<HTMLDivElement | null>(null);
 
-  const [dayFilter, setDayFilter] = useState<number | "all">("all");
+  const [dayFilter, setDayFilter] = useState<number | "all">(
+    dayRequest ? dayRequest.dayNumber : "all"
+  );
   const [catFilter, setCatFilter] = useState<MapCategoryFilter>("all");
+  const [showLines, setShowLines] = useState(true);
   const [showBackups, setShowBackups] = useState(false);
+  const [trailMinimized, setTrailMinimized] = useState(false);
   const [is3D, setIs3D] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(focusedSavedId);
   const [usingFallback, setUsingFallback] = useState(false);
   const [styleVersion, setStyleVersion] = useState(0);
 
-  // Reset day/selection cleanly when switching region inside top Map tab
+  // Sync incoming dayRequest cleanly from CityLegView or top bar
   useEffect(() => {
-    setDayFilter("all");
+    if (!dayRequest) return;
+    setDayFilter(dayRequest.dayNumber);
     setCatFilter("all");
+    setTrailMinimized(false);
     if (!focusedSavedId) {
       setSelectedId(null);
     }
-  }, [region.id, focusedSavedId]);
+  }, [dayRequest, focusedSavedId]);
+
+  // Reset day/selection cleanly when switching region without an explicit dayRequest
+  useEffect(() => {
+    if (!dayRequest) {
+      setDayFilter("all");
+      setCatFilter("all");
+    }
+    if (!focusedSavedId) {
+      setSelectedId(null);
+    }
+  }, [region.id, focusedSavedId, dayRequest]);
 
   const maptilerKey =
     process.env.NEXT_PUBLIC_MAPTILER_KEY ||
@@ -359,9 +460,14 @@ export default function CityMapView({
   }, [filteredDays, catFilter]);
 
   const stayPins = useMemo<Extract<PinnedItem, { kind: "hotel" }>[]>(() => {
+    // On single-day views, day stops already include check-in/hotel steps; keep extra stays isolated unless Stays filter is active.
+    if (dayFilter !== "all" && catFilter !== "stay") return [];
     if (catFilter !== "all" && catFilter !== "stay") return [];
     const out: Extract<PinnedItem, { kind: "hotel" }>[] = [];
     for (const hotel of region.hotels) {
+      if (hotel.status !== "booked" && catFilter !== "stay" && !showBackups) {
+        continue;
+      }
       const coords = HOTEL_COORDS[hotel.name];
       if (!coords) continue;
       out.push({
@@ -372,7 +478,7 @@ export default function CityMapView({
       });
     }
     return out;
-  }, [region.hotels, catFilter]);
+  }, [region.hotels, catFilter, dayFilter, showBackups]);
 
   const backupPins = useMemo<Extract<PinnedItem, { kind: "backup" }>[]>(() => {
     if (!showBackups) return [];
@@ -405,6 +511,8 @@ export default function CityMapView({
   );
 
   const savedPins = useMemo<Extract<PinnedItem, { kind: "saved" }>[]>(() => {
+    // Day views isolate that day's itinerary steps unless the user explicitly switches to Saved.
+    if (dayFilter !== "all" && catFilter !== "saved") return [];
     const out: Extract<PinnedItem, { kind: "saved" }>[] = [];
     for (const place of savedPlaces) {
       if (
@@ -423,7 +531,7 @@ export default function CityMapView({
       });
     }
     return out;
-  }, [savedPlaces, region.id, catFilter]);
+  }, [savedPlaces, region.id, catFilter, dayFilter]);
 
   const allPins = useMemo<PinnedItem[]>(
     () => [...stepPins, ...stayPins, ...backupPins, ...savedPins],
@@ -451,7 +559,12 @@ export default function CityMapView({
     }
   }, [focusedSavedId, savedPlaces, region.id]);
 
-  // Build per-leg mode-styled GeoJSON segments + SVG mid-leg pills
+  // Build filter-aware GeoJSON segments only between visible stops (zero leftover lines)
+  const visibleStepIdSet = useMemo(
+    () => new Set(stepPins.map((p) => p.id)),
+    [stepPins]
+  );
+
   const { routeGeoJson, midLegPills } = useMemo(() => {
     const features: {
       type: "Feature";
@@ -473,10 +586,23 @@ export default function CityMapView({
       color: string;
     }[] = [];
 
+    if (!showLines || catFilter === "stay" || catFilter === "saved") {
+      return {
+        routeGeoJson: {
+          type: "FeatureCollection" as const,
+          features,
+        },
+        midLegPills: pills,
+      };
+    }
+
     for (const day of filteredDays) {
       for (let i = 0; i + 1 < day.steps.length; i++) {
         const s1 = day.steps[i];
         const s2 = day.steps[i + 1];
+        if (!visibleStepIdSet.has(s1.id) || !visibleStepIdSet.has(s2.id)) {
+          continue;
+        }
         const c1 = STEP_COORDS[s1.id];
         const c2 = STEP_COORDS[s2.id];
         if (!c1 || !c2) continue;
@@ -512,7 +638,7 @@ export default function CityMapView({
       },
       midLegPills: pills,
     };
-  }, [filteredDays, dayFilter]);
+  }, [filteredDays, dayFilter, catFilter, showLines, visibleStepIdSet]);
 
   const fitBoundsToPins = (map: maplibregl.Map, items: PinnedItem[]) => {
     if (items.length === 0) return;
@@ -630,23 +756,47 @@ export default function CityMapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [region.id, styleUrl]);
 
-  // Update GeoJSON routes & fit bounds when dayFilter / catFilter changes
+  // Keep route source data and visibility in strict lockstep with filters
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    const src = map.getSource("itinerary-routes") as maplibregl.GeoJSONSource | undefined;
-    if (src) {
-      src.setData(routeGeoJson);
-    }
+    const syncRoutes = () => {
+      const src = map.getSource("itinerary-routes") as maplibregl.GeoJSONSource | undefined;
+      if (src) {
+        src.setData(routeGeoJson);
+      }
+      const vis = showLines && routeGeoJson.features.length > 0 ? "visible" : "none";
+      for (const layerId of [
+        "itinerary-routes-casing",
+        "itinerary-routes-solid",
+        "itinerary-routes-dashed",
+      ]) {
+        if (map.getLayer(layerId)) {
+          map.setLayoutProperty(layerId, "visibility", vis);
+        }
+      }
+    };
 
-    const activeItems = stepPins.length > 0 ? stepPins : allPins;
+    if (map.getSource("itinerary-routes")) {
+      syncRoutes();
+    } else {
+      map.once("idle", syncRoutes);
+    }
+  }, [routeGeoJson, showLines, styleVersion]);
+
+  // Fit bounds when region, day filter, or category filter changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const activeItems =
+      allPins.length > 0 ? (stepPins.length > 0 && catFilter === "all" && dayFilter !== "all" ? stepPins : allPins) : [];
     const focusedOnLoad = Boolean(focusedSavedId && selectedId === focusedSavedId);
     if (map.isStyleLoaded() && activeItems.length > 0 && !focusedOnLoad) {
       fitBoundsToPins(map, activeItems);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayFilter, catFilter, styleVersion]);
+  }, [dayFilter, catFilter, region.id, styleVersion]);
 
   // Keep 3D pitch smooth
   useEffect(() => {
@@ -716,7 +866,7 @@ export default function CityMapView({
       markersRef.current.push(marker);
     }
 
-    // 2. Detailed markers (circular photo OR clean SVG icon for transit/utility stops)
+    // 2. Detailed markers: confirmed hotels stand out in Amber Gold + Bed icon; icons replace cryptic letters
     const fallbackHero = region.heroImages[0] || "/itinerary/images/chengdu-hero.jpg";
 
     for (const item of allPins) {
@@ -724,7 +874,15 @@ export default function CityMapView({
       const isSelected = selectedPin?.id === item.id;
       const isVisited = item.kind === "step" && visitedIds.includes(item.step.id);
       const utility = item.kind === "step" && isUtilityStep(item.step);
-      const size = isSelected ? 42 : utility ? 30 : 35;
+      const hotel = isHotelPin(item);
+      const bookedHotel = isBookedHotelPin(item);
+      const size = isSelected
+        ? 44
+        : bookedHotel
+        ? 39
+        : utility
+        ? 30
+        : 35;
 
       const wrapper = document.createElement("button");
       wrapper.type = "button";
@@ -737,15 +895,26 @@ export default function CityMapView({
         "border:none",
         "background:transparent",
         "cursor:pointer",
-        isSelected ? "z-index:25" : utility ? "z-index:4" : "z-index:7",
+        isSelected
+          ? "z-index:25"
+          : bookedHotel
+          ? "z-index:16"
+          : utility
+          ? "z-index:4"
+          : "z-index:8",
       ].join(";");
+
+      const borderCss =
+        hotel && bookedHotel === false
+          ? "border:2px dashed #64748B"
+          : `border:2.5px solid ${isSelected ? "#DF6A53" : utility ? "#FFFFFF" : bg}`;
 
       const frame = document.createElement("div");
       frame.style.cssText = [
         "width:100%",
         "height:100%",
-        `border-radius:${item.kind === "hotel" || item.kind === "saved" ? "11px" : "9999px"}`,
-        `border:2.5px solid ${isSelected ? "#DF6A53" : utility ? "#FFFFFF" : bg}`,
+        `border-radius:${hotel || item.kind === "saved" ? "12px" : "9999px"}`,
+        borderCss,
         `background:${utility ? bg : "#FFFFFF"}`,
         "color:#FFFFFF",
         "overflow:hidden",
@@ -753,6 +922,8 @@ export default function CityMapView({
         utility ? "display:flex;align-items:center;justify-content:center;" : "",
         isSelected
           ? "box-shadow:0 0 0 4px rgba(223,106,83,0.34), 0 6px 14px rgba(16,40,42,0.32);"
+          : bookedHotel
+          ? "box-shadow:0 0 0 3px rgba(217,119,6,0.30), 0 4px 10px rgba(16,40,42,0.28);"
           : "box-shadow:0 3px 8px rgba(16,40,42,0.28);",
       ].join(";");
 
@@ -769,19 +940,24 @@ export default function CityMapView({
       wrapper.appendChild(frame);
 
       const badge = document.createElement("span");
-      badge.textContent = pinShortBadge(item);
+      const showStepNumber = dayFilter !== "all" && item.kind === "step";
+      if (showStepNumber) {
+        badge.textContent = String(item.order);
+      } else {
+        badge.innerHTML = pinCategoryIconSvg(item);
+      }
       badge.style.cssText = [
         "position:absolute",
         "top:-5px",
         "left:-5px",
-        "min-width:17px",
-        "height:17px",
+        "min-width:19px",
+        "height:19px",
         "padding:0 4px",
         "border-radius:9999px",
         `background:${bg}`,
         `color:${fg}`,
         "border:1.5px solid #FFFFFF",
-        "font-size:9px",
+        "font-size:10px",
         "font-weight:700",
         "display:flex",
         "align-items:center",
@@ -789,6 +965,27 @@ export default function CityMapView({
         "line-height:1",
       ].join(";");
       wrapper.appendChild(badge);
+
+      // On single-day view, also add an unmistakable gold bed corner pill on hotel steps
+      if (showStepNumber && hotel) {
+        const hotelCorner = document.createElement("span");
+        hotelCorner.innerHTML = HOTEL_BED_SVG;
+        hotelCorner.style.cssText = [
+          "position:absolute",
+          "top:-5px",
+          "right:-5px",
+          "width:18px",
+          "height:18px",
+          "border-radius:9999px",
+          "background:#D97706",
+          "color:#FFFFFF",
+          "border:1.5px solid #FFFFFF",
+          "display:flex",
+          "align-items:center",
+          "justify-content:center",
+        ].join(";");
+        wrapper.appendChild(hotelCorner);
+      }
 
       if (isVisited) {
         const dot = document.createElement("span");
@@ -1021,7 +1218,12 @@ export default function CityMapView({
                 <button
                   key={d.dayNumber}
                   type="button"
-                  onClick={() => setDayFilter(d.dayNumber)}
+                  onClick={() => {
+                    setDayFilter(d.dayNumber);
+                    if (catFilter === "saved" || catFilter === "stay") {
+                      setCatFilter("all");
+                    }
+                  }}
                   className={`min-h-[34px] shrink-0 rounded-full border px-3 text-xs font-semibold shadow-sm transition-colors ${
                     dayFilter === d.dayNumber
                       ? "border-[var(--it-accent)] bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
@@ -1033,6 +1235,20 @@ export default function CityMapView({
               ))}
             </FadeScrollTrack>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowLines((v) => !v)}
+            aria-label={showLines ? "Hide route lines" : "Show route lines"}
+            className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold shadow-sm transition-colors ${
+              showLines
+                ? "border-[var(--it-accent-deep)] bg-[var(--it-soft)] text-[var(--it-accent-deep)]"
+                : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-muted)]"
+            }`}
+          >
+            <FiGitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{showLines ? "Lines" : "No Lines"}</span>
+          </button>
 
           <button
             type="button"
@@ -1061,7 +1277,7 @@ export default function CityMapView({
           ) : null}
         </div>
 
-        {/* Category Filters + Zone Jumps */}
+        {/* Category Filters (icon pills) + Backups + Zone Jumps */}
         <div className="pointer-events-auto">
           <FadeScrollTrack showIndicator={false} className="gap-1.5">
             {CATEGORY_PILLS.map((pill) => {
@@ -1072,13 +1288,14 @@ export default function CityMapView({
                   key={pill.id}
                   type="button"
                   onClick={() => setCatFilter(pill.id)}
-                  className={`min-h-[30px] shrink-0 rounded-full border px-2.5 text-[11px] font-medium shadow-sm transition-colors ${
+                  className={`inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium shadow-sm transition-colors ${
                     catFilter === pill.id
                       ? "border-[var(--it-ink)] bg-[var(--it-ink)] text-white"
                       : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)]"
                   }`}
                 >
-                  {label}
+                  <CategoryReactIcon id={pill.id} />
+                  <span>{label}</span>
                 </button>
               );
             })}
@@ -1228,105 +1445,148 @@ export default function CityMapView({
 
         {/* Horizontal Bottom Snake Trail (shown when a specific Day is focused) */}
         {dayFilter !== "all" && dayTrailSteps.length > 0 ? (
-          <div className="pointer-events-auto relative rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-2 shadow-sm">
-            {/* Subtle horizontal S-curve accent snake track behind stop nodes */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 800 32"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-x-4 top-5 h-7 w-[calc(100%-2rem)] opacity-35"
-            >
-              <path
-                d="M 0 16 Q 100 2 200 16 T 400 16 T 600 16 T 800 16"
-                fill="none"
-                stroke="var(--it-accent)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
-
-            <div
-              ref={snakeTrackRef}
-              className="itinerary-scroll-hide relative z-10 flex items-center gap-1.5 overflow-x-auto pb-0.5"
-            >
-              {dayTrailSteps.map((item, idx) => {
-                const isSelected = selectedId === item.id;
-                const utility = isUtilityStep(item.step);
-                const hop = item.step.transitToNext;
-                const modeColor = hop ? getTransitModeColor(hop.mode) : "#10282A";
-                const startTime = item.step.timeSlot.split(/[–-]/)[0]?.trim() || "";
-
-                return (
-                  <div key={item.id} className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      data-trail-id={item.id}
-                      onClick={() => focusTrailItem(item)}
-                      className={`flex items-center gap-2 rounded-[14px] border px-2 py-1.5 text-left transition-colors ${
-                        isSelected
-                          ? "border-[var(--it-ink)] bg-[var(--it-ink)] text-white"
-                          : "border-[var(--it-border)] bg-[var(--it-bg)] text-[var(--it-ink)] hover:border-[var(--it-ink)]"
-                      }`}
-                    >
-                      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[var(--it-soft)] text-[var(--it-accent-deep)]">
-                        {utility ? (
-                          <span className="text-[11px] font-bold">
-                            {item.step.title.toLowerCase().includes("flight") ||
-                            item.step.title.toLowerCase().includes("land") ? (
-                              <MdFlight className="h-4 w-4" aria-hidden="true" />
-                            ) : item.step.title.toLowerCase().includes("train") ? (
-                              <MdTrain className="h-4 w-4" aria-hidden="true" />
-                            ) : (
-                              <FiTruck className="h-4 w-4" aria-hidden="true" />
-                            )}
-                          </span>
-                        ) : (
-                          <img
-                            src={item.step.image}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        )}
-                        <span
-                          className={`absolute left-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold ${
-                            isSelected
-                              ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
-                              : "bg-[var(--it-ink)] text-white"
-                          }`}
-                        >
-                          {item.order}
-                        </span>
-                      </span>
-
-                      <div className="min-w-0 max-w-28">
-                        <p
-                          className={`text-[10px] font-medium ${
-                            isSelected ? "text-white/75" : "text-[var(--it-muted)]"
-                          }`}
-                        >
-                          {startTime}
-                        </p>
-                        <p className="truncate text-[11px] font-semibold">
-                          {compactStopTitle(item.step.title)}
-                        </p>
-                      </div>
-                    </button>
-
-                    {hop && idx + 1 < dayTrailSteps.length ? (
-                      <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-2 py-1 text-[10px] font-semibold text-[var(--it-ink)]">
-                        <span
-                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white"
-                          style={{ backgroundColor: modeColor }}
-                        >
-                          <ModeReactIcon mode={hop.mode} />
-                        </span>
-                        <span className="whitespace-nowrap">{formatTransitPill(hop)}</span>
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
+          <div className="pointer-events-auto rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-2 shadow-sm">
+            <div className="mb-1 flex items-center justify-between gap-2 px-1">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--it-accent)]" />
+                <span className="text-[11px] font-semibold text-[var(--it-ink)]">
+                  Day {dayFilter} Trail ({dayTrailSteps.length} stops)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTrailMinimized((v) => !v)}
+                aria-label={trailMinimized ? "Expand day trail" : "Minimize day trail"}
+                className="inline-flex h-6 items-center gap-1 rounded-full bg-[var(--it-soft)] px-2 text-[10px] font-semibold text-[var(--it-ink)]"
+              >
+                <span>{trailMinimized ? "Show Trail" : "Hide"}</span>
+                {trailMinimized ? (
+                  <FiChevronUp className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <FiChevronDown className="h-3 w-3" aria-hidden="true" />
+                )}
+              </button>
             </div>
+
+            {!trailMinimized ? (
+              <div
+                ref={snakeTrackRef}
+                className="itinerary-scroll-hide overflow-x-auto pb-0.5"
+              >
+                <div className="relative flex w-max min-w-full items-center gap-2.5 px-1 py-2">
+                  {/* Flowing Horizontal S-Curve SVG Snake Spine inside the scrolling strip */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 1200 44"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-x-0 top-1/2 h-11 w-full -translate-y-1/2"
+                  >
+                    <path
+                      d="M 0 22 C 75 2, 150 42, 225 22 C 300 2, 375 42, 450 22 C 525 2, 600 42, 675 22 C 750 2, 825 42, 900 22 C 975 2, 1050 42, 1125 22 L 1200 22"
+                      fill="none"
+                      stroke="var(--it-track)"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M 0 22 C 75 2, 150 42, 225 22 C 300 2, 375 42, 450 22 C 525 2, 600 42, 675 22 C 750 2, 825 42, 900 22 C 975 2, 1050 42, 1125 22 L 1200 22"
+                      fill="none"
+                      stroke="var(--it-accent)"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  {dayTrailSteps.map((item, idx) => {
+                    const isSelected = selectedId === item.id;
+                    const utility = isUtilityStep(item.step);
+                    const isHotelStop = item.step.stepType === "hotel";
+                    const hop = item.step.transitToNext;
+                    const modeColor = hop ? getTransitModeColor(hop.mode) : "#10282A";
+                    const startTime = item.step.timeSlot.split(/[–-]/)[0]?.trim() || "";
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="relative z-10 flex shrink-0 items-center gap-2"
+                      >
+                        <button
+                          type="button"
+                          data-trail-id={item.id}
+                          onClick={() => focusTrailItem(item)}
+                          className={`flex items-center gap-2 rounded-[14px] border px-2 py-1.5 text-left transition-colors ${
+                            isSelected
+                              ? "border-[var(--it-ink)] bg-[var(--it-ink)] text-white"
+                              : isHotelStop
+                              ? "border-[#D97706] bg-[#FFFBEB] text-[var(--it-ink)]"
+                              : "border-[var(--it-border)] bg-[var(--it-bg)] text-[var(--it-ink)] hover:border-[var(--it-ink)]"
+                          }`}
+                        >
+                          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[var(--it-soft)] text-[var(--it-accent-deep)]">
+                            {utility ? (
+                              <span className="text-[11px] font-bold">
+                                {item.step.title.toLowerCase().includes("flight") ||
+                                item.step.title.toLowerCase().includes("land") ? (
+                                  <MdFlight className="h-4 w-4" aria-hidden="true" />
+                                ) : item.step.title.toLowerCase().includes("train") ? (
+                                  <MdTrain className="h-4 w-4" aria-hidden="true" />
+                                ) : isHotelStop ? (
+                                  <MdHotel className="h-4 w-4 text-[#B45309]" aria-hidden="true" />
+                                ) : (
+                                  <FiTruck className="h-4 w-4" aria-hidden="true" />
+                                )}
+                              </span>
+                            ) : (
+                              <img
+                                src={item.step.image}
+                                alt=""
+                                className="h-full w-full object-cover"
+                              />
+                            )}
+                            <span
+                              className={`absolute left-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold ${
+                                isSelected
+                                  ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                                  : isHotelStop
+                                  ? "bg-[#D97706] text-white"
+                                  : "bg-[var(--it-ink)] text-white"
+                              }`}
+                            >
+                              {item.order}
+                            </span>
+                          </span>
+
+                          <div className="min-w-0 max-w-28">
+                            <p
+                              className={`text-[10px] font-medium ${
+                                isSelected ? "text-white/75" : "text-[var(--it-muted)]"
+                              }`}
+                            >
+                              {startTime}
+                            </p>
+                            <p className="truncate text-[11px] font-semibold">
+                              {compactStopTitle(item.step.title)}
+                            </p>
+                          </div>
+                        </button>
+
+                        {hop && idx + 1 < dayTrailSteps.length ? (
+                          <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-2 py-1 text-[10px] font-semibold text-[var(--it-ink)]">
+                            <span
+                              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white"
+                              style={{ backgroundColor: modeColor }}
+                            >
+                              <ModeReactIcon mode={hop.mode} />
+                            </span>
+                            <span className="whitespace-nowrap">{formatTransitPill(hop)}</span>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>

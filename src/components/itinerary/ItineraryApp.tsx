@@ -43,7 +43,11 @@ type StorageMode = "supabase" | "local-repo" | "upstash" | "browser-only";
 export default function ItineraryApp() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [mapRegionId, setMapRegionId] = useState<RegionId>("chengdu");
-  const [fullscreenCityMap, setFullscreenCityMap] = useState(false);
+  const [mapReturnTab, setMapReturnTab] = useState<TabId>("overview");
+  const [mapDayTarget, setMapDayTarget] = useState<{
+    dayNumber: number | "all";
+    seq: number;
+  } | null>(null);
   const [detailTarget, setDetailTarget] = useState<DetailTarget>(null);
   const [waiterOpen, setWaiterOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -212,7 +216,9 @@ export default function ItineraryApp() {
       setActiveTab("thailand");
       return;
     }
+    setMapReturnTab(activeTab === "map" ? "places" : activeTab);
     setMapRegionId(place.regionId);
+    setMapDayTarget({ dayNumber: "all", seq: Date.now() });
     setMapRequest({ placeId: place.id, seq: Date.now() });
     setActiveTab("map");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -233,13 +239,26 @@ export default function ItineraryApp() {
   };
 
   const handleTabSelect = (tab: TabId) => {
-    if (tab === "chengdu" || tab === "chongqing" || tab === "yunnan") {
+    if (tab === "map") {
+      setMapReturnTab(activeTab === "map" ? mapReturnTab : activeTab);
+      setMapDayTarget({ dayNumber: "all", seq: Date.now() });
+      setMapRequest(null);
+    } else if (tab === "chengdu" || tab === "chongqing" || tab === "yunnan") {
       setMapRegionId(tab);
     }
-    if (tab !== "chengdu" && tab !== "chongqing" && tab !== "yunnan") {
-      setFullscreenCityMap(false);
-    }
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleOpenCityMap = (
+    regionId: RegionId,
+    dayNumber: number | "all" = "all"
+  ) => {
+    setMapReturnTab(activeTab === "map" ? "overview" : activeTab);
+    setMapRegionId(regionId);
+    setMapRequest(null);
+    setMapDayTarget({ dayNumber, seq: Date.now() });
+    setActiveTab("map");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -273,7 +292,7 @@ export default function ItineraryApp() {
   const mapRegionDays = chinaItineraryData.days.filter(
     (d) => d.regionId === mapRegion.id
   );
-  const hideFloatingDock = activeTab === "map" || fullscreenCityMap;
+  const hideFloatingDock = activeTab === "map";
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] pb-24 text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
@@ -320,11 +339,13 @@ export default function ItineraryApp() {
             visitedIds={visitedIds}
             savedPlaces={savedPlaces}
             focusedSavedId={mapRequest?.placeId || null}
+            dayRequest={mapDayTarget}
             fullScreen
-            onClose={() => setActiveTab("overview")}
+            onClose={() => setActiveTab(mapReturnTab === "map" ? "overview" : mapReturnTab)}
             onSwitchRegion={(nextReg) => {
               setMapRegionId(nextReg);
               setMapRequest(null);
+              setMapDayTarget({ dayNumber: "all", seq: Date.now() });
             }}
             onOpenWaiter={() => setWaiterOpen(true)}
           />
@@ -337,10 +358,7 @@ export default function ItineraryApp() {
             days={activeRegionDays}
             onOpenDetail={setDetailTarget}
             visitedIds={visitedIds}
-            savedPlaces={savedPlaces}
-            mapRequest={mapRequest}
-            onFullscreenMapChange={setFullscreenCityMap}
-            onOpenWaiter={() => setWaiterOpen(true)}
+            onOpenMap={handleOpenCityMap}
           />
         ) : null}
 

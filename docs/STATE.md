@@ -3,8 +3,8 @@
 Updated: 2026-12-09
 
 ## Now
-- Task: Built Map-first `/itinerary` view (top `Map` tab, full-screen `CityMapView`, day/category filters, mode-styled GeoJSON legs, bottom horizontal Snake Trail), utility SVG cards (`isUtilityStep`), human transit copy (`formatTransit.ts`), and replaced 15+ mismatched visuals (`fix-*.jpg`, `gen-*.jpg`).
-- Uncommitted changes: `src/lib/formatTransit.ts`, `src/data/{chinaItineraryData.ts,savedReelsPlaces.json}`, `src/components/itinerary/*`, `public/itinerary/images/{fix-*,gen-*}.jpg`, `docs/{ASSETS.md,STATE.md}`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Unified `Map` into one shared full-screen `CityMapView` across top bar & city tabs, isolated single-day pins from `savedPlaces`/unbooked stays, synced GeoJSON route lines strictly with active filters + added `Lines` toggle, replaced letter badges (`F/C/H/B/O`) with category SVG icons & gold hotel pins, and added scrolling horizontal S-curve SVG Snake Trail.
+- Uncommitted changes: `src/components/itinerary/{CityLegView,CityMapView,ItineraryApp}.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
