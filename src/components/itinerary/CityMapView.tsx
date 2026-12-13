@@ -292,6 +292,110 @@ function approxMetersApart(a: [number, number], b: [number, number]): number {
   return Math.hypot(dx, dy);
 }
 
+type ClusteredNode =
+  | { type: "single"; item: PinnedItem; coords: [number, number] }
+  | { type: "cluster"; count: number; items: PinnedItem[]; coords: [number, number] };
+
+function spreadNearDuplicates(pins: PinnedItem[]): ClusteredNode[] {
+  const used = new Set<number>();
+  const out: ClusteredNode[] = [];
+  for (let i = 0; i < pins.length; i++) {
+    if (used.has(i)) continue;
+    const anchor = pins[i];
+    const group: PinnedItem[] = [anchor];
+    used.add(i);
+    for (let j = i + 1; j < pins.length; j++) {
+      if (used.has(j)) continue;
+      if (approxMetersApart(anchor.coords, pins[j].coords) < 25) {
+        group.push(pins[j]);
+        used.add(j);
+      }
+    }
+    if (group.length === 1) {
+      out.push({ type: "single", item: anchor, coords: anchor.coords });
+    } else {
+      group.forEach((item, idx) => {
+        if (idx === 0) {
+          out.push({ type: "single", item, coords: item.coords });
+        } else {
+          const angle = ((idx - 1) / (group.length - 1)) * Math.PI * 2;
+          out.push({
+            type: "single",
+            item,
+            coords: [
+              item.coords[0] + Math.cos(angle) * 0.00018,
+              item.coords[1] + Math.sin(angle) * 0.00016,
+            ],
+          });
+        }
+      });
+    }
+  }
+  return out;
+}
+
+function clusterPinsByScreenDistance(
+  map: maplibregl.Map,
+  pins: PinnedItem[],
+  selectedId: string | null,
+  zoom: number
+): ClusteredNode[] {
+  if (zoom >= 14.4 || pins.length <= 6 || !map.getCanvas()) {
+    return spreadNearDuplicates(pins);
+  }
+
+  const alwaysVisible: PinnedItem[] = [];
+  const clusterable: { item: PinnedItem; px: maplibregl.Point }[] = [];
+
+  for (const item of pins) {
+    if (isBookedHotelPin(item) || item.id === selectedId) {
+      alwaysVisible.push(item);
+    } else {
+      clusterable.push({ item, px: map.project(item.coords) });
+    }
+  }
+
+  const out: ClusteredNode[] = spreadNearDuplicates(alwaysVisible);
+  const visited = new Set<number>();
+  const thresholdPx = 42;
+
+  for (let i = 0; i < clusterable.length; i++) {
+    if (visited.has(i)) continue;
+    visited.add(i);
+    const seed = clusterable[i];
+    const group: PinnedItem[] = [seed.item];
+
+    for (let j = i + 1; j < clusterable.length; j++) {
+      if (visited.has(j)) continue;
+      const cand = clusterable[j];
+      const dist = Math.hypot(seed.px.x - cand.px.x, seed.px.y - cand.px.y);
+      if (dist <= thresholdPx) {
+        visited.add(j);
+        group.push(cand.item);
+      }
+    }
+
+    if (group.length === 1) {
+      out.push({ type: "single", item: seed.item, coords: seed.item.coords });
+    } else {
+      let sumLng = 0;
+      let sumLat = 0;
+      for (const g of group) {
+        sumLng += g.coords[0];
+        sumLat += g.coords[1];
+      }
+      out.push({
+        type: "cluster",
+        count: group.length,
+        items: group,
+        coords: [sumLng / group.length, sumLat / group.length],
+      });
+    }
+  }
+
+  return out;
+}
+
 function matchesCategoryStep(step: TimelineStep, cat: MapCategoryFilter): boolean {
   if (cat === "all") return true;
   if (cat === "saved" || cat === "stay") return cat === "stay" && step.stepType === "hotel";
@@ -372,6 +476,9 @@ export default function CityMapView({
   const [selectedId, setSelectedId] = useState<string | null>(focusedSavedId);
   const [usingFallback, setUsingFallback] = useState(false);
   const [styleVersion, setStyleVersion] = useState(0);
+  const [mapZoom, setMapZoom] = useState<number>(
+    REGION_MAP_PRESETS[region.id]?.[0]?.zoom ?? 10
+  );
 
   // Sync incoming dayRequest cleanly from CityLegView or top bar
   useEffect(() => {
@@ -386,6 +493,7 @@ export default function CityMapView({
 
   // Reset day/selection cleanly when switching region without an explicit dayRequest
   useEffect(() => {
+    setMapZoom(REGION_MAP_PRESETS[region.id]?.[0]?.zoom ?? 10);
     if (!dayRequest) {
       setDayFilter("all");
       setCatFilter("all");
@@ -722,6 +830,7 @@ export default function CityMapView({
 
     map.on("load", () => {
       addRouteLayers();
+      setMapZoom(Math.round(map.getZoom() * 2) / 2);
       const focusedTarget = focusedSavedId
         ? savedPins.find((p) => p.id === focusedSavedId)
         : undefined;
@@ -731,6 +840,11 @@ export default function CityMapView({
         fitBoundsToPins(map, stepPins.length > 0 ? stepPins : allPins);
       }
     });
+
+    const handleZoomEnd = () => {
+      setMapZoom(Math.round(map.getZoom() * 2) / 2);
+    };
+    map.on("zoomend", handleZoomEnd);
 
     map.on("click", () => {
       setSelectedId(null);
@@ -866,10 +980,55 @@ export default function CityMapView({
       markersRef.current.push(marker);
     }
 
-    // 2. Detailed markers: confirmed hotels stand out in Amber Gold + Bed icon; icons replace cryptic letters
+    // 2. Zoom-aware clustering + standout booked hotels + overlap spread
     const fallbackHero = region.heroImages[0] || "/itinerary/images/chengdu-hero.jpg";
+    const clusteredNodes = clusterPinsByScreenDistance(
+      map,
+      allPins,
+      selectedPin?.id || null,
+      mapZoom
+    );
 
-    for (const item of allPins) {
+    for (const node of clusteredNodes) {
+      if (node.type === "cluster") {
+        const clusterBtn = document.createElement("button");
+        clusterBtn.type = "button";
+        clusterBtn.setAttribute("aria-label", `${node.count} clustered places — tap to zoom in`);
+        clusterBtn.textContent = String(node.count);
+        clusterBtn.style.cssText = [
+          "width:36px",
+          "height:36px",
+          "border-radius:9999px",
+          "background:#10282A",
+          "color:#FFFFFF",
+          "border:2.5px solid #FFFFFF",
+          "box-shadow:0 0 0 3px rgba(212,240,86,0.55), 0 4px 10px rgba(16,40,42,0.3)",
+          "font-size:12px",
+          "font-weight:800",
+          "display:flex",
+          "align-items:center",
+          "justify-content:center",
+          "cursor:pointer",
+          "z-index:12",
+        ].join(";");
+
+        clusterBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          map.easeTo({
+            center: node.coords,
+            zoom: Math.min(map.getZoom() + 2.2, 15.6),
+            duration: 480,
+          });
+        });
+
+        const marker = new maplibregl.Marker({ element: clusterBtn, anchor: "center" })
+          .setLngLat(node.coords)
+          .addTo(map);
+        markersRef.current.push(marker);
+        continue;
+      }
+
+      const item = node.item;
       const { bg, fg } = pinColors(item);
       const isSelected = selectedPin?.id === item.id;
       const isVisited = item.kind === "step" && visitedIds.includes(item.step.id);
@@ -882,6 +1041,8 @@ export default function CityMapView({
         ? 39
         : utility
         ? 30
+        : mapZoom < 12.8 && dayFilter === "all"
+        ? 31
         : 35;
 
       const wrapper = document.createElement("button");
@@ -1023,7 +1184,7 @@ export default function CityMapView({
         e.stopPropagation();
         setSelectedId(item.id);
         map.easeTo({
-          center: item.coords,
+          center: node.coords,
           zoom: Math.max(map.getZoom(), 13.0),
           padding: { top: 120, bottom: dayFilter !== "all" ? 240 : 160, left: 20, right: 20 },
           duration: 480,
@@ -1031,7 +1192,7 @@ export default function CityMapView({
       });
 
       const marker = new maplibregl.Marker({ element: wrapper, anchor: "center" })
-        .setLngLat(item.coords)
+        .setLngLat(node.coords)
         .addTo(map);
       markersRef.current.push(marker);
     }
@@ -1044,6 +1205,7 @@ export default function CityMapView({
     region.heroImages,
     styleVersion,
     dayFilter,
+    mapZoom,
   ]);
 
   const handlePresetClick = (preset: MapClusterPreset) => {

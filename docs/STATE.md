@@ -3,8 +3,8 @@
 Updated: 2026-12-09
 
 ## Now
-- Task: Unified `Map` into one shared full-screen `CityMapView` across top bar & city tabs, isolated single-day pins from `savedPlaces`/unbooked stays, synced GeoJSON route lines strictly with active filters + added `Lines` toggle, replaced letter badges (`F/C/H/B/O`) with category SVG icons & gold hotel pins, and added scrolling horizontal S-curve SVG Snake Trail.
-- Uncommitted changes: `src/components/itinerary/{CityLegView,CityMapView,ItineraryApp}.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Woven Chengdu master spots into Days 1 & 3 (Ciniao/JINS optical priority, Chunxi outdoor/streetwear, SKP + Twin Towers + Hong Ding Yan swap, Anshun Bridge, Dongjiao + MixC loop, Kuanzhai Charger Tea, Shufengya Yun Opera), added 16 Chengdu spots to `savedReelsPlaces.json` & watch deadline `bk-prep-watches`, updated Chengdu zone presets, and added zoom-aware clustering + overlap spreading to `CityMapView`.
+- Uncommitted changes: `src/data/{chinaItineraryData.ts,itineraryMapCoords.ts,savedReelsPlaces.json}`, `src/components/itinerary/CityMapView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

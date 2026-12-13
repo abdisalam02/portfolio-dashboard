@@ -14,8 +14,10 @@ export interface MapClusterPreset {
 export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
   chengdu: [
     { id: "all", label: "All Chengdu", center: [103.95, 30.78], zoom: 9.2, pitch: 0 },
-    { id: "central", label: "Central & Alleys", center: [104.072, 30.658], zoom: 12.6, pitch: 35 },
-    { id: "south", label: "SKP & South", center: [104.069, 30.573], zoom: 13.2, pitch: 40 },
+    { id: "core", label: "Core & Taikoo Li", center: [104.083, 30.652], zoom: 14.6, pitch: 35 },
+    { id: "east", label: "East: Dongjiao & MixC", center: [104.119, 30.659], zoom: 13.8, pitch: 25 },
+    { id: "west", label: "West: Kuanzhai & Opera", center: [104.048, 30.661], zoom: 13.5, pitch: 20 },
+    { id: "south", label: "South: Yulin / SKP", center: [104.063, 30.585], zoom: 12.0, pitch: 30 },
     { id: "dujiangyan", label: "Dujiangyan & Pandas", center: [103.625, 31.002], zoom: 12.3, pitch: 15 },
   ],
   chongqing: [
@@ -40,10 +42,11 @@ export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
 export const STEP_COORDS: Record<string, [number, number]> = {
   // Chengdu Day 1
   "d1-s1": [104.4413, 30.3125],
-  "d1-s2": [104.0815, 30.6538],
-  "d1-s3": [104.0715, 30.5698],
-  "d1-s4": [104.0724, 30.5705],
-  "d1-s5": [104.083, 30.653],
+  "d1-s2": [104.0835, 30.6542],
+  "d1-s3": [104.0762, 30.6548],
+  "d1-s4": [104.0715, 30.5698],
+  "d1-s5": [104.0695, 30.5798],
+  "d1-s6": [104.0885, 30.6438],
 
   // Chengdu Day 2 (Dujiangyan)
   "d2-s1": [103.6512, 30.9854],
@@ -59,7 +62,7 @@ export const STEP_COORDS: Record<string, [number, number]> = {
   "d3-s1": [104.0545, 30.6641],
   "d3-s2": [104.0575, 30.6562],
   "d3-s3": [104.0532, 30.6665],
-  "d3-s4": [104.0808, 30.6542],
+  "d3-s4": [104.1228, 30.6685],
   "d3-s5": [104.048, 30.6468],
   "d3-s6": [104.0498, 30.6462],
   "d3-s7": [104.0805, 30.6552],
@@ -137,13 +140,13 @@ export const STEP_COORDS: Record<string, [number, number]> = {
 
 export const BACKUP_COORDS: Record<string, [number, number]> = {
   "d1-b1": [104.0642, 30.5692],
-  "d1-b2": [104.0695, 30.5792],
-  "d1-b3": [104.0825, 30.654],
+  "d1-b2": [104.0695, 30.5808],
+  "d1-b3": [104.0846, 30.6512],
   "d2-b1": [103.6118, 30.9998],
   "d2-b2": [103.6215, 30.9922],
-  "d3-b1": [104.0725, 30.6752],
-  "d3-b2": [104.0535, 30.6625],
-  "d3-b3": [104.0628, 30.6572],
+  "d3-b1": [104.0552, 30.6335],
+  "d3-b2": [103.9825, 30.6688],
+  "d3-b3": [104.0725, 30.6752],
   "d4-b1": [106.5782, 29.5585],
   "d4-b2": [106.5768, 29.5578],
   "d5-b1": [106.5762, 29.5618],

@@ -6,7 +6,7 @@
     "regionId": "chengdu",
     "category": "shopping",
     "neighborhood": "Dayuan / South Chengdu",
-    "note": "Underground concrete sunken courtyard inside Dayuan Central Park with indie fashion, vinyl, bakery, and specialty coffee counters.",
+    "note": "Underground concrete sunken courtyard inside Dayuan Central Park featuring Plain Store (ceramics & design objects), MEDISN, Artistsan, Baker & Spice, indie fashion, and specialty coffee counters.",
     "bestTime": "13:00–17:30",
     "estCost": "Free entry (coffee/browsing ~¥40–150)",
     "transitTip": "Metro Line 5 to Dayuan Station (大源), Exit D, ~6m walk into Dayuan Central Park B1.",
@@ -259,5 +259,399 @@
     "sourceUrl": "https://www.instagram.com/reel/DgViG4bChU6/?dmpr=d3hmb2JwdDhnbDd3",
     "sourcePlatform": "instagram",
     "createdAt": "2026-11-30T20:47:16.044Z"
+  },
+  {
+    "id": "cd-master-atrium",
+    "name": "The Atrium (晶融汇)",
+    "chineseName": "晶融汇",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Core / Dongda St",
+    "note": "Walkable streetwear hub with BADMARKET (indie nylon/canvas slings & carabiners), BASEMENT FG (unisex baggy nylon pants), HARMAY & Common Scents.",
+    "bestTime": "11:00–21:30",
+    "estCost": "Free entry",
+    "transitTip": "8–10m walk from Kaiman Top Floor (No. 99 Dongda St).",
+    "halalHint": false,
+    "coords": [
+      104.0846,
+      30.6512
+    ],
+    "image": "/itinerary/images/chengdu-taikooli.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli.jpg",
+      "/itinerary/images/chengdu-taikooli-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-dongjiao",
+    "name": "Dongjiao Memory (东郊记忆)",
+    "chineseName": "东郊记忆",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "East / Jianshe S. Branch Rd",
+    "note": "Industrial arts park housing Crying Center (哭喊中心), 1807 (1807CORP Bldg 32), STAHOOD (RANDOMEVENT, ROARINGWILD), plus waxed-leather & rope slings.",
+    "bestTime": "13:00–20:00",
+    "estCost": "Free entry",
+    "transitTip": "Metro Line 8 to Dongjiao Memory Station or ~15–20m DiDi from Kaiman (~¥18).",
+    "halalHint": false,
+    "coords": [
+      104.1228,
+      30.6685
+    ],
+    "image": "/itinerary/images/chengdu-global-centre.jpg",
+    "images": [
+      "/itinerary/images/chengdu-global-centre.jpg",
+      "/itinerary/images/spot-regular-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-mixc",
+    "name": "The MixC Chengdu (Outdoor Gear)",
+    "chineseName": "成都万象城",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "East / Shuangqiao Rd",
+    "note": "Pair with Dongjiao Memory (~10m away): Decathlon B1 (Quechua MH500 ~¥500–¥600), Kailas Rock Space Phase 2 B-101, FUGA trail shoes, Carhartt WIP & JINS.",
+    "bestTime": "10:00–22:00",
+    "estCost": "¥300–¥1,200 gear",
+    "transitTip": "Metro Line 4/8 Shuangqiao Rd or 10m DiDi south from Dongjiao Memory.",
+    "halalHint": false,
+    "coords": [
+      104.1155,
+      30.6502
+    ],
+    "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli-3.jpg",
+      "/itinerary/images/chengdu-taikooli-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-dachuan",
+    "name": "Dachuan Lane & Shuijingtang",
+    "chineseName": "大川巷 / 水锦塘",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Core / Dongmen Bridge",
+    "note": "Indie Chinese designer lanes beside Dongmen Bridge for cropped boxy jackets, selvedge denim, handmade silver rings & belts.",
+    "bestTime": "13:00–21:00",
+    "estCost": "Free browse",
+    "transitTip": "5–8m walk south of Kaiman Top Floor next to Dongmen Bridge.",
+    "halalHint": false,
+    "coords": [
+      104.0865,
+      30.6485
+    ],
+    "image": "/itinerary/images/spot-regular-2.jpg",
+    "images": [
+      "/itinerary/images/spot-regular-2.jpg",
+      "/itinerary/images/chengdu-taikooli.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-chunxi-outdoor",
+    "name": "Chunxi Outdoor & Kowloon Plaza (4F–5F)",
+    "chineseName": "春熙路户外 / 九龙广场4-5楼",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Core / Chunxi Rd",
+    "note": "Anta ARENA / Champion, Pelliot (Jinkai Dept Store ~¥450–¥800 shells), Li-Ning Flagship, Urban Revivo, Carhartt WIP, niko and..., plus Kowloon Plaza 4F–5F washed denim.",
+    "bestTime": "10:30–22:00",
+    "estCost": "Varies",
+    "transitTip": "3–7m walk from Kaiman Top Floor; skip lower Kowloon floors and ride straight to 4F–5F.",
+    "halalHint": false,
+    "coords": [
+      104.0798,
+      30.6546
+    ],
+    "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli-2.jpg",
+      "/itinerary/images/chengdu-taikooli.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-optical-core",
+    "name": "Ciniao Optical & JINS (Photochromic)",
+    "chineseName": "刺鸟眼镜 / 睛姿 JINS",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Core / Chunxi & Taikoo Li",
+    "note": "Schedule Day 1 (1–5d lens turnaround). Ciniao (First City Bldg B 2505) fits Zeiss PhotoFusion X / Transitions; JINS at Taikoo Li M015. Ask for SF Express to Chongqing if needed.",
+    "bestTime": "10:30–20:30",
+    "estCost": "~¥500–¥1,500",
+    "transitTip": "4–10m walk from Kaiman Top Floor.",
+    "halalHint": false,
+    "coords": [
+      104.0762,
+      30.6548
+    ],
+    "image": "/itinerary/images/chengdu-hotel-1.jpg",
+    "images": [
+      "/itinerary/images/chengdu-hotel-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-fulicheng",
+    "name": "Fulicheng Optical Wholesale Market",
+    "chineseName": "富丽城国际眼镜城",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "North / Hehuachi",
+    "note": "Wholesale optical market near Hehuachi for lowest frame & lens prices (~¥200–¥450); visit Day 1 if skipping Ciniao/JINS.",
+    "bestTime": "09:30–17:30",
+    "estCost": "~¥200–¥450",
+    "transitTip": "~20m DiDi north from Chunxi Rd.",
+    "halalHint": false,
+    "coords": [
+      104.0718,
+      30.6925
+    ],
+    "image": "/itinerary/images/spot-yulin-market-1.jpg",
+    "images": [
+      "/itinerary/images/spot-yulin-market-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-maden",
+    "name": "Maden Workwear (Qingyang Wanda)",
+    "chineseName": "马登工装",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "West / Qingyang Wanda",
+    "note": "Heritage amekaji store stocking 14–16oz raw selvedge denim (赤耳原牛) and boxy canvas or denim chore jackets (~¥150–¥400).",
+    "bestTime": "11:00–21:30",
+    "estCost": "~¥150–¥400",
+    "transitTip": "No. 978 Sec 1 Sun Moon Ave, Qingyang (~20m Metro/DiDi west).",
+    "halalHint": false,
+    "coords": [
+      103.9825,
+      30.6688
+    ],
+    "image": "/itinerary/images/chengdu-kuanzhai-3.jpg",
+    "images": [
+      "/itinerary/images/chengdu-kuanzhai-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-yulin-vintage",
+    "name": "Yulin North/4th Lane & Fanghua St",
+    "chineseName": "玉林北巷 / 玉林四巷 / 芳华街",
+    "regionId": "chengdu",
+    "category": "shopping",
+    "neighborhood": "Southwest / Yulin",
+    "note": "Selected vintage workwear stores (Play Vintage, Special By Side / 墟, ROCKHOUSE) paired with Fanghua Street indie crafts & cafes.",
+    "bestTime": "13:00–20:30",
+    "estCost": "Free browse",
+    "transitTip": "Metro Line 8 to Fangcaojie (芳草街).",
+    "halalHint": false,
+    "coords": [
+      104.0552,
+      30.6335
+    ],
+    "image": "/itinerary/images/spot-nautilus-1.jpg",
+    "images": [
+      "/itinerary/images/spot-nautilus-1.jpg",
+      "/itinerary/images/spot-yulin-market-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-mixun",
+    "name": "Mi Xun Teahouse & Taikoo Li Cafes",
+    "chineseName": "谧寻茶室 / BUTTERFUL / % Arabica",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Core / Taikoo Li",
+    "note": "100% plant-based tiered afternoon tea inside The Temple House courtyard, plus BUTTERFUL & CREAMOROUS, % Arabica, CHAGEE concept store & The Temple Cafe.",
+    "bestTime": "11:00–20:00",
+    "estCost": "~¥40–¥220",
+    "transitTip": "3m walk from Kaiman Top Floor.",
+    "halalHint": true,
+    "coords": [
+      104.0828,
+      30.6525
+    ],
+    "image": "/itinerary/images/saved-bakery-1.jpg",
+    "images": [
+      "/itinerary/images/saved-bakery-1.jpg",
+      "/itinerary/images/chengdu-heming-tea.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-tangba",
+    "name": "Tangba Street (Coffee & Bakeries)",
+    "chineseName": "镗钯街",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Core / South of Daci Temple",
+    "note": "Walkable specialty coffee bars & boutique bakeries tucked right south of Daci Temple and Taikoo Li.",
+    "bestTime": "10:00–18:30",
+    "estCost": "~¥35–¥60",
+    "transitTip": "6m walk south of Kaiman Top Floor.",
+    "halalHint": true,
+    "coords": [
+      104.0842,
+      30.6492
+    ],
+    "image": "/itinerary/images/spot-chuan-na-1.jpg",
+    "images": [
+      "/itinerary/images/spot-chuan-na-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-wangping",
+    "name": "Wangping Street Bakery Strip",
+    "chineseName": "望平街 (春风面包 / ANEEE BREAD)",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "Riverside / Wangping St",
+    "note": "Tree-lined riverside street with Chunfeng Bakery, ANEEE BREAD & IIRice cafes across Jin River from Taikoo Li.",
+    "bestTime": "10:30–18:00",
+    "estCost": "~¥35–¥70",
+    "transitTip": "12m walk across Dongmen Bridge from Kaiman.",
+    "halalHint": true,
+    "coords": [
+      104.0942,
+      30.6598
+    ],
+    "image": "/itinerary/images/spot-iirice-1.jpg",
+    "images": [
+      "/itinerary/images/spot-iirice-1.jpg",
+      "/itinerary/images/saved-cafe-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-charger-tea",
+    "name": "Charger Tea & Daqi Teahouse",
+    "chineseName": "Charger茶电 / 大旗茶馆",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "West / Kuanzhai Alley",
+    "note": "Charger Tea (No. 13 Zhai Alley) for 2nd-floor rooftop afternoon tea, plus Daqi Teahouse nearby (No. 72 Shuhua St).",
+    "bestTime": "10:00–17:30",
+    "estCost": "~¥40–¥90",
+    "transitTip": "Pair directly with Kuanzhai Alley on Day 3 morning.",
+    "halalHint": true,
+    "coords": [
+      104.0548,
+      30.6638
+    ],
+    "image": "/itinerary/images/chengdu-kuanzhai-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-kuanzhai-2.jpg",
+      "/itinerary/images/chengdu-heming-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-shufeng",
+    "name": "Shufengya Yun Sichuan Opera",
+    "chineseName": "蜀风雅韵",
+    "regionId": "chengdu",
+    "category": "activity",
+    "neighborhood": "West / Qintai Rd",
+    "note": "Classic Sichuan Opera courtyard teahouse: face-changing (变脸), fire-spitting & shadow puppets inside Culture Park. ~20:00 show, arrive 30m early.",
+    "bestTime": "19:30–21:30",
+    "estCost": "~¥120–¥260",
+    "transitTip": "Metro Line 2 Tonghuimen Exit A (within Culture Park, Qintai Rd).",
+    "halalHint": false,
+    "coords": [
+      104.0458,
+      30.6598
+    ],
+    "image": "/itinerary/images/chengdu-jinli-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-jinli-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-anshun",
+    "name": "Anshun Covered Bridge",
+    "chineseName": "安顺廊桥",
+    "regionId": "chengdu",
+    "category": "sight",
+    "neighborhood": "Core / Jin River",
+    "note": "Evening riverside walk and classic Chengdu night bridge photography across the Jin River.",
+    "bestTime": "19:30–22:00",
+    "estCost": "Free",
+    "transitTip": "10–15m walk south from Dongmen Bridge / Kaiman hotel.",
+    "halalHint": false,
+    "coords": [
+      104.0885,
+      30.6438
+    ],
+    "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-hongdingyan",
+    "name": "Hong Ding Yan Dinner Show",
+    "chineseName": "红鼎艳",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "South / Tianfu Ave North",
+    "note": "Hot pot plus 7-act Ancient Shu dinner show (Lunch 12:30 / Dinner 18:30, 3F Bldg 4 Meijing Center). Book 1–2w out on Trip.com/Klook; notify 24h ahead no pork/lard. Pair with Tianfu Twin Towers.",
+    "bestTime": "12:30 or 18:30",
+    "estCost": "~$44–$55 / ~$80–$95 VIP",
+    "transitTip": "Metro Line 9 Xindao Exit C (No. 1777 Tianfu Ave North Sec).",
+    "halalHint": false,
+    "coords": [
+      104.0695,
+      30.5808
+    ],
+    "image": "/itinerary/images/gen-hongdingyan.jpg",
+    "images": [
+      "/itinerary/images/gen-hongdingyan.jpg",
+      "/itinerary/images/chengdu-jinli-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T00:00:00.000Z"
   }
 ]
