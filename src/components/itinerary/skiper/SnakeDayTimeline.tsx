@@ -3,14 +3,24 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
-  FiCoffee,
-  FiNavigation,
-  FiTruck,
   FiArrowUpRight,
+  FiCamera,
   FiCheck,
+  FiChevronRight,
+  FiCoffee,
   FiHome,
+  FiNavigation,
+  FiShoppingBag,
+  FiTruck,
 } from "react-icons/fi";
-import { MdFlight, MdTrain, MdDirectionsWalk, MdDirectionsSubway } from "react-icons/md";
+import {
+  MdDirectionsSubway,
+  MdDirectionsWalk,
+  MdFlight,
+  MdLocalActivity,
+  MdRestaurant,
+  MdTrain,
+} from "react-icons/md";
 import {
   DayBackup,
   ItineraryDay,
@@ -60,6 +70,18 @@ function StepUtilityIcon({ step }: { step: TimelineStep }) {
     return <FiTruck className="h-5 w-5" aria-hidden="true" />;
   }
   return <FiNavigation className="h-5 w-5" aria-hidden="true" />;
+}
+
+function NearbyCategoryIcon({
+  category,
+}: {
+  category?: DayBackup["category"];
+}) {
+  if (category === "food") return <MdRestaurant className="h-3 w-3" aria-hidden="true" />;
+  if (category === "cafe") return <FiCoffee className="h-3 w-3" aria-hidden="true" />;
+  if (category === "shopping") return <FiShoppingBag className="h-3 w-3" aria-hidden="true" />;
+  if (category === "sight") return <FiCamera className="h-3 w-3" aria-hidden="true" />;
+  return <MdLocalActivity className="h-3 w-3" aria-hidden="true" />;
 }
 
 const STEP_PILL: Record<
@@ -175,11 +197,87 @@ export default function SnakeDayTimeline({
             const utility = isUtilityStep(step);
             const nextStep = day.steps[idx + 1];
 
+            const hasSwaps = Boolean(step.swaps && step.swaps.length > 0);
+            const hasNearby = Boolean(step.nearbySpots && step.nearbySpots.length > 0);
+
+            const primaryPhotoCard = (
+              <article
+                onClick={() => onSelectStep(step)}
+                className="group relative cursor-pointer overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
+              >
+                <ItineraryImage
+                  src={step.image}
+                  alt={step.title}
+                  chineseLabel={step.chineseName}
+                  aspectClass="aspect-[16/10]"
+                  radiusClass="rounded-[20px]"
+                  className="transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(16,16,16,0.90) 0%, rgba(16,16,16,0.18) 52%, rgba(16,16,16,0.14) 100%)",
+                  }}
+                />
+
+                {/* Top Badges */}
+                <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
+                      {step.timeSlot}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${pill.classes}`}
+                    >
+                      {step.stepType === "free-time" ? (
+                        <FiCoffee className="h-3 w-3" aria-hidden="true" />
+                      ) : null}
+                      {step.halalStatus === "halal-bonus"
+                        ? "Halal 清真"
+                        : pill.label}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    {visited ? (
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                        <FiCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                    ) : null}
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
+                      <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom Title + Swipe Cue */}
+                <div className="absolute bottom-3 left-3.5 right-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[11px] font-medium text-white/80">
+                      {step.duration}
+                      {step.isOptional ? " / Optional" : ""}
+                    </p>
+                    {hasSwaps ? (
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-[var(--it-accent)]">
+                        <span>+{step.swaps!.length} swaps</span>
+                        <FiChevronRight className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                    ) : null}
+                  </div>
+                  <h3 className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-white sm:text-lg">
+                    {step.title}
+                  </h3>
+                </div>
+              </article>
+            );
+
             return (
               <div key={step.id} className="space-y-4">
                 <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2 md:gap-14">
                   {/* Card Column (alternates left/right on desktop) */}
-                  <div className={isLeft ? "md:col-start-1" : "md:col-start-2"}>
+                  <div className={isLeft ? "min-w-0 md:col-start-1" : "min-w-0 md:col-start-2"}>
                     {utility ? (
                       <article
                         onClick={() => onSelectStep(step)}
@@ -215,70 +313,97 @@ export default function SnakeDayTimeline({
                           </span>
                         </div>
                       </article>
-                    ) : (
-                      <article
-                        onClick={() => onSelectStep(step)}
-                        className="group relative cursor-pointer overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
-                      >
-                        <ItineraryImage
-                          src={step.image}
-                          alt={step.title}
-                          chineseLabel={step.chineseName}
-                          aspectClass="aspect-[16/10]"
-                          radiusClass="rounded-[20px]"
-                          className="transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0"
-                          style={{
-                            background:
-                              "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.18) 50%, rgba(16,16,16,0.14) 100%)",
-                          }}
-                        />
-
-                        {/* Top Badges */}
-                        <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white">
-                              {step.timeSlot}
-                            </span>
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${pill.classes}`}
-                            >
-                              {step.stepType === "free-time" ? (
-                                <FiCoffee className="h-3 w-3" aria-hidden="true" />
-                              ) : null}
-                              {step.halalStatus === "halal-bonus"
-                                ? "Halal 清真"
-                                : pill.label}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-1.5">
-                            {visited ? (
-                              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
-                                <FiCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : hasSwaps ? (
+                      /* Horizontal Scroll #1: Primary Stop + Swipeable Alternative Swaps */
+                      <div className="itinerary-scroll-hide flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-0.5">
+                        <div className="w-full shrink-0 snap-center">
+                          {primaryPhotoCard}
+                        </div>
+                        {step.swaps!.map((swap) => (
+                          <article
+                            key={swap.id}
+                            onClick={() => onSelectBackup(swap)}
+                            className="group relative w-11/12 shrink-0 cursor-pointer snap-center overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)]"
+                          >
+                            <ItineraryImage
+                              src={swap.image}
+                              alt={swap.title}
+                              chineseLabel={swap.chineseName}
+                              aspectClass="aspect-[16/10]"
+                              radiusClass="rounded-[20px]"
+                              className="transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0"
+                              style={{
+                                background:
+                                  "linear-gradient(to top, rgba(16,16,16,0.90) 0%, rgba(16,16,16,0.18) 52%, rgba(16,16,16,0.16) 100%)",
+                              }}
+                            />
+                            <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                              <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-1 text-[11px] font-semibold text-[var(--it-accent-fg)]">
+                                Swap Option
                               </span>
-                            ) : null}
-                            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)]">
-                              <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Bottom Title */}
-                        <div className="absolute bottom-3 left-3.5 right-3.5">
-                          <p className="text-[11px] font-medium text-white/80">
-                            {step.duration}
-                            {step.isOptional ? " / Optional" : ""}
-                          </p>
-                          <h3 className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-white sm:text-lg">
-                            {step.title}
-                          </h3>
-                        </div>
-                      </article>
+                              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[var(--it-ink)]">
+                                <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                            </div>
+                            <div className="absolute bottom-3 left-3.5 right-3.5">
+                              <p className="text-[11px] font-medium text-white/80">
+                                {swap.transitFromPath}
+                              </p>
+                              <h4 className="mt-0.5 line-clamp-1 text-base font-semibold text-white">
+                                {swap.title}
+                              </h4>
+                              <p className="mt-0.5 line-clamp-1 text-xs text-white/75">
+                                {swap.notes}
+                              </p>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      primaryPhotoCard
                     )}
+
+                    {/* Horizontal Scroll #2: Nearby Stop-By Mini-Boxes underneath this stop */}
+                    {hasNearby ? (
+                      <div className="mt-2 space-y-1">
+                        <p className="px-0.5 text-[11px] font-medium text-[var(--it-muted)]">
+                          Nearby stops ({step.nearbySpots!.length})
+                        </p>
+                        <div className="itinerary-scroll-hide flex items-stretch gap-2 overflow-x-auto pb-1">
+                          {step.nearbySpots!.map((spot) => (
+                            <button
+                              key={spot.id}
+                              type="button"
+                              onClick={() => onSelectBackup(spot)}
+                              className="flex w-44 shrink-0 items-center gap-2 rounded-[14px] border border-[var(--it-border)] bg-[var(--it-surface)] p-1.5 text-left transition-colors hover:border-[var(--it-ink)]"
+                            >
+                              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[10px] bg-[var(--it-soft)]">
+                                <img
+                                  src={spot.image}
+                                  alt={spot.title}
+                                  className="h-full w-full object-cover"
+                                />
+                                <span className="absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--it-ink)] text-white">
+                                  <NearbyCategoryIcon category={spot.category} />
+                                </span>
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-xs font-semibold text-[var(--it-ink)]">
+                                  {spot.title}
+                                </span>
+                                <span className="block truncate text-[10px] text-[var(--it-muted)]">
+                                  {spot.transitFromPath}
+                                </span>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
                   </div>
                 </div>
 

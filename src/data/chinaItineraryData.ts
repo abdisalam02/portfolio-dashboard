@@ -51,6 +51,8 @@ export interface TimelineStep {
   images: string[];
   isOptional?: boolean;
   visualMode?: "photo" | "icon";
+  swaps?: DayBackup[];
+  nearbySpots?: DayBackup[];
 }
 
 export interface DayBackup {
@@ -61,6 +63,7 @@ export interface DayBackup {
   notes: string;
   image: string;
   images: string[];
+  category?: "food" | "cafe" | "shopping" | "sight" | "activity";
 }
 
 export interface ItineraryDay {
@@ -489,6 +492,87 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-taikooli-3.jpg",
             "/itinerary/images/chengdu-taikooli.jpg",
           ],
+          swaps: [
+            {
+              id: "d1-s3-swap-jins",
+              title: "JINS (Taikoo Li M015 Photochromic)",
+              chineseName: "睛姿 JINS (成都太古里M015)",
+              transitFromPath: "4m walk / Same-day core option",
+              notes:
+                "Japanese minimal frames with photochromic lenses (~¥800–¥1,500; 1–5d turnaround, arrange SF Express to Chongqing if needed).",
+              image: "/itinerary/images/chengdu-taikooli.jpg",
+              images: ["/itinerary/images/chengdu-taikooli.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s3-swap-fulicheng",
+              title: "Fulicheng Optical Wholesale Market",
+              chineseName: "富丽城国际眼镜城",
+              transitFromPath: "20m DiDi north to Hehuachi",
+              notes:
+                "Wholesale frames & lenses (~¥200–¥450) if prioritizing budget over Ciniao upstairs opticians.",
+              image: "/itinerary/images/spot-yulin-market-1.jpg",
+              images: ["/itinerary/images/spot-yulin-market-1.jpg"],
+              category: "shopping",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d1-s3-n1",
+              title: "Anta ARENA & Pelliot Outdoor",
+              chineseName: "安踏冠军 / 伯希和 (金开百货)",
+              transitFromPath: "5m walk / Gear",
+              notes:
+                "Anta Champion waterproof shells/nylon pants, Li-Ning trail sneakers, plus Pelliot ¥450–¥800 Arc-style shells.",
+              image: "/itinerary/images/chengdu-taikooli-2.jpg",
+              images: ["/itinerary/images/chengdu-taikooli-2.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s3-n2",
+              title: "Kowloon Plaza 4F–5F Denim",
+              chineseName: "九龙广场 4-5楼男装",
+              transitFromPath: "5m walk / Streetwear",
+              notes:
+                "Skip lower floors and ride straight to 4F–5F for affordable washed wide-leg denim and hoodies alongside Carhartt WIP & Urban Revivo.",
+              image: "/itinerary/images/spot-regular-2.jpg",
+              images: ["/itinerary/images/spot-regular-2.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s3-n3",
+              title: "The Atrium (BADMARKET / BASEMENT FG)",
+              chineseName: "晶融汇",
+              transitFromPath: "8m walk / Shopping",
+              notes:
+                "BADMARKET nylon/canvas slings & carabiners, BASEMENT FG unisex baggy nylon pants, HARMAY & Common Scents.",
+              image: "/itinerary/images/chengdu-taikooli.jpg",
+              images: ["/itinerary/images/chengdu-taikooli.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s3-n4",
+              title: "Mi Xun Teahouse & % Arabica",
+              chineseName: "谧寻茶室 / 太古里咖啡",
+              transitFromPath: "3m walk / Cafe",
+              notes:
+                "100% plant-based courtyard tea at Temple House, plus % Arabica, BUTTERFUL & CHAGEE concept store.",
+              image: "/itinerary/images/saved-bakery-1.jpg",
+              images: ["/itinerary/images/saved-bakery-1.jpg"],
+              category: "cafe",
+            },
+            {
+              id: "d1-s3-n5",
+              title: "Halal Beef Noodles & No-Pork Bites",
+              chineseName: "春熙路清真牛肉面",
+              transitFromPath: "5m walk / Food",
+              notes:
+                "Quick Lanzhou halal hand-pulled beef noodles or Taikoo Li stir-fried Sichuan beef before riding south.",
+              image: "/itinerary/images/chengdu-halal-lamb.jpg",
+              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              category: "food",
+            },
+          ],
         },
         {
           id: "d1-s4",
@@ -512,6 +596,76 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/spot-chengdu-skp-1.jpg",
             "/itinerary/images/spot-chengdu-skp-2.jpg",
             "/itinerary/images/fix-chengdu-global.jpg",
+          ],
+          swaps: [
+            {
+              id: "d1-s4-swap-hdy",
+              title: "Hong Ding Yan 18:30 Dinner Show",
+              chineseName: "红鼎艳 (18:30晚宴)",
+              transitFromPath: "5m DiDi north to Meijing Center 3F",
+              notes:
+                "If booking the 18:30 Ancient Shu hot pot dinner show, eat there first (~$44–$55 / notify 24h no pork or lard), then walk Twin Towers & SKP after.",
+              image: "/itinerary/images/gen-hongdingyan.jpg",
+              images: ["/itinerary/images/gen-hongdingyan.jpg"],
+              category: "food",
+            },
+            {
+              id: "d1-s4-swap-regular",
+              title: "REGULAR Sunken Garden & Dayuan Park",
+              chineseName: "源野 REGULAR / 大源中央公园",
+              transitFromPath: "12m DiDi / 2 Metro stops",
+              notes:
+                "Concrete sunken mall with Plain Store ceramics, MEDISN, Artistsan & Baker & Spice coffee if browsing indie shops instead.",
+              image: "/itinerary/images/gen-regular-courtyard.jpg",
+              images: ["/itinerary/images/gen-regular-courtyard.jpg"],
+              category: "shopping",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d1-s4-n1",
+              title: "New Century Global Centre",
+              chineseName: "新世纪环球中心",
+              transitFromPath: "8m walk / 1 Metro / Sight",
+              notes:
+                "Massive indoor atrium right across Jincheng Plaza before or after shooting the SKP fountains.",
+              image: "/itinerary/images/fix-chengdu-global.jpg",
+              images: ["/itinerary/images/fix-chengdu-global.jpg"],
+              category: "sight",
+            },
+            {
+              id: "d1-s4-n2",
+              title: "REGULAR (Plain Store & Baker & Spice)",
+              chineseName: "源野 REGULAR",
+              transitFromPath: "12m DiDi / Indie/Cafe",
+              notes:
+                "Minimalist underground courtyard at Dayuan Central Park for design objects, vinyl, coffee & pastries.",
+              image: "/itinerary/images/gen-regular-courtyard.jpg",
+              images: ["/itinerary/images/gen-regular-courtyard.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s4-n3",
+              title: "SKP Sunken Coffee & Beef Bowls",
+              chineseName: "SKP下沉广场美食",
+              transitFromPath: "2m walk / Food & Cafe",
+              notes:
+                "Warm-up coffee reset plus casual no-pork beef rice or noodle bowls inside the sunken dining arcade.",
+              image: "/itinerary/images/spot-chengdu-skp-2.jpg",
+              images: ["/itinerary/images/spot-chengdu-skp-2.jpg"],
+              category: "food",
+            },
+            {
+              id: "d1-s4-n4",
+              title: "Tianfu Twin Towers & Jiaozi Ring",
+              chineseName: "天府双塔 / 交子之环",
+              transitFromPath: "10m DiDi north / Night",
+              notes:
+                "Red circular pedestrian skybridge framing the animated Twin Towers LED facade until 21:00.",
+              image: "/itinerary/images/spot-chengdu-skp-1.jpg",
+              images: ["/itinerary/images/spot-chengdu-skp-1.jpg"],
+              category: "sight",
+            },
           ],
         },
         {
@@ -538,6 +692,43 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/spot-chengdu-skp-2.jpg",
             "/itinerary/images/chengdu-jinli-2.jpg",
           ],
+          swaps: [
+            {
+              id: "d1-s5-swap-dinner",
+              title: "Early Taikoo Li Dinner & Tea Rest",
+              chineseName: "太古里轻松晚餐",
+              transitFromPath: "20m DiDi north to Taikoo Li",
+              notes:
+                "If jet-lagged from TFU landing, head straight back downtown for Sichuan beef & tea instead of waiting at Twin Towers.",
+              image: "/itinerary/images/chengdu-sichuan-food-2.jpg",
+              images: ["/itinerary/images/chengdu-sichuan-food-2.jpg"],
+              category: "food",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d1-s5-n1",
+              title: "Hong Ding Yan (Meijing Center 3F)",
+              chineseName: "红鼎艳",
+              transitFromPath: "3m walk / Show/Food",
+              notes:
+                "Hot pot + Ancient Shu show (12:30 / 18:30). Confirm 24h ahead for strictly no pork, no lard.",
+              image: "/itinerary/images/gen-hongdingyan.jpg",
+              images: ["/itinerary/images/gen-hongdingyan.jpg"],
+              category: "food",
+            },
+            {
+              id: "d1-s5-n2",
+              title: "Jiaozi Ring Night Viewpoint",
+              chineseName: "交子之环",
+              transitFromPath: "2m walk / Sight",
+              notes:
+                "Open-air circular skybridge angle for shooting Twin Towers night lights.",
+              image: "/itinerary/images/spot-chengdu-skp-1.jpg",
+              images: ["/itinerary/images/spot-chengdu-skp-1.jpg"],
+              category: "sight",
+            },
+          ],
         },
         {
           id: "d1-s6",
@@ -560,6 +751,54 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           images: [
             "/itinerary/images/chengdu-taikooli-2.jpg",
             "/itinerary/images/chengdu-sichuan-food-2.jpg",
+          ],
+          swaps: [
+            {
+              id: "d1-s6-swap-wangping",
+              title: "Wangping Riverside Evening Walk",
+              chineseName: "望平街滨河夜游",
+              transitFromPath: "10m walk along Jin River",
+              notes:
+                "Quiet tree-lined Jin River walkway past bakery strips & indie bars north of Dongmen Bridge.",
+              image: "/itinerary/images/spot-iirice-1.jpg",
+              images: ["/itinerary/images/spot-iirice-1.jpg"],
+              category: "sight",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d1-s6-n1",
+              title: "Dachuan Lane & Shuijingtang",
+              chineseName: "大川巷 / 水锦塘",
+              transitFromPath: "5m walk / Indie",
+              notes:
+                "Independent designer boutiques for cropped jackets, selvedge denim & handmade silver rings.",
+              image: "/itinerary/images/spot-regular-2.jpg",
+              images: ["/itinerary/images/spot-regular-2.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d1-s6-n2",
+              title: "Tangba Street Cafes & Late Bites",
+              chineseName: "镗钯街",
+              transitFromPath: "5m walk / Cafe/Food",
+              notes:
+                "Specialty coffee bars, boutique bakeries & late Sichuan beef bowls south of Daci Temple.",
+              image: "/itinerary/images/spot-chuan-na-1.jpg",
+              images: ["/itinerary/images/spot-chuan-na-1.jpg"],
+              category: "cafe",
+            },
+            {
+              id: "d1-s6-n3",
+              title: "Taikoo Li Sichuan Beef Dinner",
+              chineseName: "太古里清真 / 牛肉川菜",
+              transitFromPath: "8m walk / Food",
+              notes:
+                "Order beef dry hotpot, Kung Pao chicken, or steamed sea bass (show Waiter Card for no pork/lard).",
+              image: "/itinerary/images/chengdu-sichuan-food-2.jpg",
+              images: ["/itinerary/images/chengdu-sichuan-food-2.jpg"],
+              category: "food",
+            },
           ],
         },
       ],
@@ -679,6 +918,19 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-sichuan-food-3.jpg",
             "/itinerary/images/chengdu-sichuan-food-2.jpg",
           ],
+          swaps: [
+            {
+              id: "d2-s3-swap-halal",
+              title: "Lanzhou Halal Beef Lamian",
+              chineseName: "兰州清真牛肉拉面",
+              transitFromPath: "Inside / beside Sunac Mall",
+              notes:
+                "Certified halal pulled beef noodles and hand-torn bread cooked fresh without pork or lard.",
+              image: "/itinerary/images/chengdu-halal-lamb.jpg",
+              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              category: "food",
+            },
+          ],
         },
         {
           id: "d2-s4",
@@ -724,6 +976,28 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-dujiangyan-2.jpg",
             "/itinerary/images/chengdu-dujiangyan-3.jpg",
           ],
+          nearbySpots: [
+            {
+              id: "d2-s5-n1",
+              title: "Yulei Pavilion Escalator",
+              chineseName: "玉垒阁",
+              transitFromPath: "Inside park / Sight",
+              notes: "Outdoor escalator up for panoramic views over the ancient river split.",
+              image: "/itinerary/images/chengdu-dujiangyan-3.jpg",
+              images: ["/itinerary/images/chengdu-dujiangyan-3.jpg"],
+              category: "sight",
+            },
+            {
+              id: "d2-s5-n2",
+              title: "Anlan Suspension Bridge",
+              chineseName: "安澜索桥",
+              transitFromPath: "Downhill path / Sight",
+              notes: "Classic swinging wooden bridge across Minjiang River.",
+              image: "/itinerary/images/chengdu-dujiangyan-bridge.jpg",
+              images: ["/itinerary/images/chengdu-dujiangyan-bridge.jpg"],
+              category: "sight",
+            },
+          ],
         },
         {
           id: "d2-s6",
@@ -745,6 +1019,28 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           images: [
             "/itinerary/images/chengdu-heming-tea.jpg",
             "/itinerary/images/chengdu-dujiangyan-3.jpg",
+          ],
+          nearbySpots: [
+            {
+              id: "d2-s6-n1",
+              title: "Beef Guokui & Warm Milk Tea",
+              chineseName: "灌县牛肉锅盔",
+              transitFromPath: "2m walk / Food",
+              notes: "Crispy flaky beef flatbread (check oil/beef filling) plus hot local ginger tea.",
+              image: "/itinerary/images/chengdu-sichuan-food-2.jpg",
+              images: ["/itinerary/images/chengdu-sichuan-food-2.jpg"],
+              category: "food",
+            },
+            {
+              id: "d2-s6-n2",
+              title: "Yangtianwo Selfie Panda",
+              chineseName: "仰天窝广场",
+              transitFromPath: "10m walk / Photo",
+              notes: "Giant reclining panda sculpture outside Lidui Park Square.",
+              image: "/itinerary/images/chengdu-panda-2.jpg",
+              images: ["/itinerary/images/chengdu-panda-2.jpg"],
+              category: "sight",
+            },
           ],
         },
         {
@@ -783,6 +1079,28 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Always depart from Dujiangyan Station (32 trains/day, last train 21:33–22:21); Lidui Park Station has very few evening trains. Back around Chunxi, Wangping/Taikoo Li bakeries and Anshun Covered Bridge (lit until 22:00) sit 5–12m away.",
           image: "/itinerary/images/chengdu-dujiangyan-2.jpg",
           images: ["/itinerary/images/chengdu-dujiangyan-2.jpg"],
+          nearbySpots: [
+            {
+              id: "d2-s8-n1",
+              title: "Wangping Street Bakeries",
+              chineseName: "望平街 (春风面包)",
+              transitFromPath: "10m walk / Food/Cafe",
+              notes: "Chunfeng Bakery, ANEEE BREAD & IIRice cafes along Jin River back downtown.",
+              image: "/itinerary/images/spot-iirice-1.jpg",
+              images: ["/itinerary/images/spot-iirice-1.jpg"],
+              category: "cafe",
+            },
+            {
+              id: "d2-s8-n2",
+              title: "Late Halal Supper Near Chunxi",
+              chineseName: "春熙路清真宵夜",
+              transitFromPath: "5m walk / Food",
+              notes: "Lanzhou halal noodles & Xinjiang grilled beef skewers open past 22:30.",
+              image: "/itinerary/images/chengdu-halal-lamb.jpg",
+              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              category: "food",
+            },
+          ],
         },
       ],
       dayBackups: [
@@ -847,6 +1165,61 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-kuanzhai-2.jpg",
             "/itinerary/images/chengdu-kuanzhai-3.jpg",
           ],
+          swaps: [
+            {
+              id: "d3-s1-swap-maden",
+              title: "Maden Workwear (Qingyang Wanda)",
+              chineseName: "马登工装 (青羊万达)",
+              transitFromPath: "20m Metro/DiDi west from Kuanzhai",
+              notes:
+                "Swap morning alleys for raw 14–16oz selvedge denim & boxy chore jackets (~¥150–¥400).",
+              image: "/itinerary/images/chengdu-kuanzhai-3.jpg",
+              images: ["/itinerary/images/chengdu-kuanzhai-3.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d3-s1-swap-wenshu",
+              title: "Wenshu Monastery & Vegetarian Tea",
+              chineseName: "文殊院",
+              transitFromPath: "15m Metro north",
+              notes: "Quiet red-wall courtyard temple with serene garden tea & meat-free snacks.",
+              image: "/itinerary/images/chengdu-heming-tea.jpg",
+              images: ["/itinerary/images/chengdu-heming-tea.jpg"],
+              category: "sight",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d3-s1-n1",
+              title: "Charger Tea (2F Rooftop)",
+              chineseName: "Charger茶电 (窄巷子13号)",
+              transitFromPath: "Inside Zhai Alley / Tea",
+              notes: "Minimalist 2nd-floor rooftop overlooking tiled courtyard roofs.",
+              image: "/itinerary/images/chengdu-kuanzhai-2.jpg",
+              images: ["/itinerary/images/chengdu-kuanzhai-2.jpg"],
+              category: "cafe",
+            },
+            {
+              id: "d3-s1-n2",
+              title: "Daqi Teahouse",
+              chineseName: "大旗茶馆 (蜀华街72号)",
+              transitFromPath: "4m walk / Tea",
+              notes: "Relaxed local neighborhood teahouse right behind Kuanzhai.",
+              image: "/itinerary/images/chengdu-heming-2.jpg",
+              images: ["/itinerary/images/chengdu-heming-2.jpg"],
+              category: "cafe",
+            },
+            {
+              id: "d3-s1-n3",
+              title: "Laochengdu Sanyang Beef Noodles",
+              chineseName: "老成都三样面",
+              transitFromPath: "6m walk / Food",
+              notes: "Michelin Bib Gourmand noodle spot (ask for beef/veg bowl using Waiter Card).",
+              image: "/itinerary/images/spot-sanyang-noodles-1.jpg",
+              images: ["/itinerary/images/spot-sanyang-noodles-1.jpg"],
+              category: "food",
+            },
+          ],
         },
         {
           id: "d3-s2",
@@ -870,6 +1243,18 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-heming-tea.jpg",
             "/itinerary/images/chengdu-heming-2.jpg",
             "/itinerary/images/chengdu-kuanzhai-3.jpg",
+          ],
+          swaps: [
+            {
+              id: "d3-s2-swap-museum",
+              title: "Chengdu Museum (Indoor Culture)",
+              chineseName: "成都博物馆",
+              transitFromPath: "6m walk east to Tianfu Square",
+              notes: "Free indoor museum backup right on Tianfu Square if winter drizzle hits.",
+              image: "/itinerary/images/chengdu-global-centre.jpg",
+              images: ["/itinerary/images/chengdu-global-centre.jpg"],
+              category: "sight",
+            },
           ],
         },
         {
@@ -896,6 +1281,30 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-sichuan-food-3.jpg",
             "/itinerary/images/chengdu-mapo-tofu.jpg",
           ],
+          swaps: [
+            {
+              id: "d3-s3-swap-hb",
+              title: "Huangchengba Beef (Halal Sichuan)",
+              chineseName: "皇城坝牛肉",
+              transitFromPath: "Same Qingyang Halal block",
+              notes: "100% halal beef mapo tofu, kung pao dishes & beef dan dan noodles.",
+              image: "/itinerary/images/chengdu-mapo-tofu.jpg",
+              images: ["/itinerary/images/chengdu-mapo-tofu.jpg"],
+              category: "food",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d3-s3-n1",
+              title: "Huangcheng Mosque Area Snacks",
+              chineseName: "皇城清真寺周边小吃",
+              transitFromPath: "3m walk / Food",
+              notes: "Halal beef pies, lamb skewers & sesame flatbreads right along the mosque lane.",
+              image: "/itinerary/images/chengdu-halal-lamb.jpg",
+              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              category: "food",
+            },
+          ],
         },
         {
           id: "d3-s4",
@@ -919,6 +1328,62 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-global-centre.jpg",
             "/itinerary/images/chengdu-taikooli-3.jpg",
           ],
+          swaps: [
+            {
+              id: "d3-s4-swap-yulin",
+              title: "Yulin North/4th Lane & Fanghua St Vintage",
+              chineseName: "玉林北巷 / 芳华街",
+              transitFromPath: "Metro Line 8 to Fangcaojie",
+              notes:
+                "Swap the east industrial loop for Play Vintage, Special By Side (墟), ROCKHOUSE, Nautilus Co. coffee & Yulin Scissors Potatoes.",
+              image: "/itinerary/images/spot-yulin-market-1.jpg",
+              images: ["/itinerary/images/spot-yulin-market-1.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d3-s4-swap-core",
+              title: "The Atrium & Dachuan Lane Core",
+              chineseName: "晶融汇 / 大川巷",
+              transitFromPath: "15m Metro back downtown",
+              notes:
+                "Stay central for BADMARKET slings, BASEMENT FG baggy nylon pants & indie cropped jackets.",
+              image: "/itinerary/images/chengdu-taikooli.jpg",
+              images: ["/itinerary/images/chengdu-taikooli.jpg"],
+              category: "shopping",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d3-s4-n1",
+              title: "Crying Center, 1807 & STAHOOD",
+              chineseName: "哭喊中心 / 1807 / STAHOOD",
+              transitFromPath: "Inside Dongjiao / Gear",
+              notes: "1807CORP Bldg 32, RANDOMEVENT, ROARINGWILD & waxed-leather/rope slings.",
+              image: "/itinerary/images/spot-regular-1.jpg",
+              images: ["/itinerary/images/spot-regular-1.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d3-s4-n2",
+              title: "The MixC: Decathlon & Kailas",
+              chineseName: "万象城 迪卡侬 / 凯乐石",
+              transitFromPath: "10m DiDi south / Gear",
+              notes: "Decathlon B1 Quechua MH500 (~¥500–¥600), Kailas Rock Space Phase 2 B-101, FUGA & Carhartt WIP.",
+              image: "/itinerary/images/chengdu-taikooli-3.jpg",
+              images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
+              category: "shopping",
+            },
+            {
+              id: "d3-s4-n3",
+              title: "Wangping St Coffee & Bakery",
+              chineseName: "望平街 / IIRice",
+              transitFromPath: "10m DiDi west / Food/Cafe",
+              notes: "Roasted rice dirty lattes at IIRice, Chunfeng Bakery & riverside pastries en route west.",
+              image: "/itinerary/images/spot-iirice-1.jpg",
+              images: ["/itinerary/images/spot-iirice-1.jpg"],
+              category: "cafe",
+            },
+          ],
         },
         {
           id: "d3-s5",
@@ -941,6 +1406,18 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           images: [
             "/itinerary/images/chengdu-jinli-3.jpg",
             "/itinerary/images/chengdu-kuanzhai-3.jpg",
+          ],
+          swaps: [
+            {
+              id: "d3-s5-swap-yulin",
+              title: "Yulin Market & Fanghua Street Walk",
+              chineseName: "玉林菜市场 / 芳华街",
+              transitFromPath: "8m DiDi south to Yulin",
+              notes: "Skip the shrine for Yulin citrus stalls, vintage workwear & Scissors Potatoes.",
+              image: "/itinerary/images/spot-yulin-potatoes-1.jpg",
+              images: ["/itinerary/images/spot-yulin-potatoes-1.jpg"],
+              category: "food",
+            },
           ],
         },
         {
@@ -966,6 +1443,18 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-jinli-2.jpg",
             "/itinerary/images/chengdu-jinli-3.jpg",
           ],
+          nearbySpots: [
+            {
+              id: "d3-s6-n1",
+              title: "Halal Beef Skewers & Tangyou Guozi",
+              chineseName: "锦里牛肉串 / 糖油果子",
+              transitFromPath: "Inside Jinli / Food",
+              notes: "Sweet fried rice dough balls & beef skewers (verify no pork).",
+              image: "/itinerary/images/chengdu-sichuan-food-2.jpg",
+              images: ["/itinerary/images/chengdu-sichuan-food-2.jpg"],
+              category: "food",
+            },
+          ],
         },
         {
           id: "d3-s7",
@@ -988,6 +1477,62 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-taikooli.jpg",
             "/itinerary/images/chengdu-taikooli-2.jpg",
             "/itinerary/images/chengdu-jinli-2.jpg",
+          ],
+          swaps: [
+            {
+              id: "d3-s7-swap-opera",
+              title: "Shufengya Yun Sichuan Opera (20:00)",
+              chineseName: "蜀风雅韵川剧变脸",
+              transitFromPath: "10m DiDi from Jinli to Culture Park",
+              notes:
+                "Face-changing, fire-spitting & shadow puppets in a courtyard teahouse (~¥120–¥260; arrive 19:30).",
+              image: "/itinerary/images/chengdu-jinli-2.jpg",
+              images: ["/itinerary/images/chengdu-jinli-2.jpg"],
+              category: "activity",
+            },
+            {
+              id: "d3-s7-swap-taikooli",
+              title: "Taikoo Li Dinner & Kowloon 4F–5F Final Run",
+              chineseName: "太古里晚餐 / 九龙广场",
+              transitFromPath: "15m DiDi back to Kaiman Core",
+              notes:
+                "Skip the opera for IFS 7F Panda, final Chunxi shopping, no-pork beef dinner & optical/watch pickup.",
+              image: "/itinerary/images/chengdu-taikooli-2.jpg",
+              images: ["/itinerary/images/chengdu-taikooli-2.jpg"],
+              category: "food",
+            },
+          ],
+          nearbySpots: [
+            {
+              id: "d3-s7-n1",
+              title: "IFS 7F Climbing Panda",
+              chineseName: "IFS七楼爬墙熊猫",
+              transitFromPath: "3m walk / Sight",
+              notes: "Take the IFS elevator to 7F rooftop sculpture terrace for the panda photo.",
+              image: "/itinerary/images/chengdu-taikooli.jpg",
+              images: ["/itinerary/images/chengdu-taikooli.jpg"],
+              category: "sight",
+            },
+            {
+              id: "d3-s7-n2",
+              title: "Glasses & Watch Desk Check",
+              chineseName: "刺鸟眼镜 / 凯缦51楼前台",
+              transitFromPath: "5m walk / Logistics",
+              notes: "Collect finished photochromic glasses (or verify SF Express to CQ) & Taobao watch parcels at 51F.",
+              image: "/itinerary/images/gen-kaiman-51f.jpg",
+              images: ["/itinerary/images/gen-kaiman-51f.jpg"],
+              category: "activity",
+            },
+            {
+              id: "d3-s7-n3",
+              title: "Taikoo Li Halal / No-Pork Hotpot",
+              chineseName: "太古里清真牛肉火锅",
+              transitFromPath: "5m walk / Food",
+              notes: "Fresh sliced beef clear-broth hotpot or Sichuan beef noodles (no pork, no lard).",
+              image: "/itinerary/images/chengdu-halal-lamb.jpg",
+              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              category: "food",
+            },
           ],
         },
       ],

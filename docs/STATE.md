@@ -3,8 +3,8 @@
 Updated: 2026-12-09
 
 ## Now
-- Task: Woven Chengdu master spots into Days 1 & 3 (Ciniao/JINS optical priority, Chunxi outdoor/streetwear, SKP + Twin Towers + Hong Ding Yan swap, Anshun Bridge, Dongjiao + MixC loop, Kuanzhai Charger Tea, Shufengya Yun Opera), added 16 Chengdu spots to `savedReelsPlaces.json` & watch deadline `bk-prep-watches`, updated Chengdu zone presets, and added zoom-aware clustering + overlap spreading to `CityMapView`.
-- Uncommitted changes: `src/data/{chinaItineraryData.ts,itineraryMapCoords.ts,savedReelsPlaces.json}`, `src/components/itinerary/CityMapView.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Added `swaps` & `nearbySpots` across Chengdu Days 1–3, built 2-scroll UX in `SnakeDayTimeline.tsx` (horizontal swipe swaps + scrollable nearby stop-by mini-boxes underneath each stop), loosened `CityMapView.tsx` clustering (`zoom >= 12.6`, `28px`), and moved Zoom/`Lines`/`3D`/Waiter `清真` into a right-hand control rail.
+- Uncommitted changes: `src/data/chinaItineraryData.ts`, `src/components/itinerary/{CityMapView,skiper/SnakeDayTimeline}.tsx`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

@@ -19,7 +19,9 @@ import {
   FiLayers,
   FiMapPin,
   FiMessageSquare,
+  FiMinus,
   FiNavigation,
+  FiPlus,
   FiShoppingBag,
   FiTruck,
   FiX,
@@ -340,7 +342,7 @@ function clusterPinsByScreenDistance(
   selectedId: string | null,
   zoom: number
 ): ClusteredNode[] {
-  if (zoom >= 14.4 || pins.length <= 6 || !map.getCanvas()) {
+  if (zoom >= 12.6 || pins.length <= 6 || !map.getCanvas()) {
     return spreadNearDuplicates(pins);
   }
 
@@ -357,7 +359,7 @@ function clusterPinsByScreenDistance(
 
   const out: ClusteredNode[] = spreadNearDuplicates(alwaysVisible);
   const visited = new Set<number>();
-  const thresholdPx = 42;
+  const thresholdPx = 28;
 
   for (let i = 0; i < clusterable.length; i++) {
     if (visited.has(i)) continue;
@@ -780,8 +782,6 @@ export default function CityMapView({
       attributionControl: { compact: true },
     });
 
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "bottom-right");
-
     const addRouteLayers = () => {
       if (!map.getSource("itinerary-routes")) {
         map.addSource("itinerary-routes", {
@@ -1016,7 +1016,7 @@ export default function CityMapView({
           e.stopPropagation();
           map.easeTo({
             center: node.coords,
-            zoom: Math.min(map.getZoom() + 2.2, 15.6),
+            zoom: Math.max(map.getZoom() + 2.4, 13.4),
             duration: 480,
           });
         });
@@ -1397,46 +1397,6 @@ export default function CityMapView({
               ))}
             </FadeScrollTrack>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setShowLines((v) => !v)}
-            aria-label={showLines ? "Hide route lines" : "Show route lines"}
-            className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold shadow-sm transition-colors ${
-              showLines
-                ? "border-[var(--it-accent-deep)] bg-[var(--it-soft)] text-[var(--it-accent-deep)]"
-                : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-muted)]"
-            }`}
-          >
-            <FiGitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{showLines ? "Lines" : "No Lines"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIs3D((v) => !v)}
-            aria-label="Toggle 3D tilt"
-            className={`inline-flex h-9 shrink-0 items-center gap-1 rounded-full border px-2.5 text-xs font-semibold shadow-sm transition-colors ${
-              is3D
-                ? "border-[var(--it-ink)] bg-[var(--it-ink)] text-white"
-                : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)]"
-            }`}
-          >
-            <FiLayers className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">3D</span>
-          </button>
-
-          {onOpenWaiter ? (
-            <button
-              type="button"
-              onClick={onOpenWaiter}
-              aria-label="Open Waiter Card"
-              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-2.5 text-xs font-semibold text-[var(--it-ink)] shadow-sm"
-            >
-              <FiMessageSquare className="h-3.5 w-3.5 text-[var(--it-accent-deep)]" aria-hidden="true" />
-              <span>清真</span>
-            </button>
-          ) : null}
         </div>
 
         {/* Category Filters (icon pills) + Backups + Zone Jumps */}
@@ -1489,6 +1449,68 @@ export default function CityMapView({
               : null}
           </FadeScrollTrack>
         </div>
+      </div>
+
+      {/* Floating Right Control Rail: Zoom + / -, Lines, 3D, and No-Pork Waiter Card */}
+      <div className="pointer-events-auto absolute right-2.5 top-28 z-20 flex flex-col items-end gap-1.5 sm:right-4 sm:top-32">
+        <div className="flex flex-col overflow-hidden rounded-[14px] border border-[var(--it-border)] bg-[var(--it-surface)] shadow-sm">
+          <button
+            type="button"
+            onClick={() => mapRef.current?.zoomIn({ duration: 250 })}
+            aria-label="Zoom in"
+            className="flex h-9 w-9 items-center justify-center border-b border-[var(--it-border)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+          >
+            <FiPlus className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => mapRef.current?.zoomOut({ duration: 250 })}
+            aria-label="Zoom out"
+            className="flex h-9 w-9 items-center justify-center text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+          >
+            <FiMinus className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowLines((v) => !v)}
+          aria-label={showLines ? "Hide route lines" : "Show route lines"}
+          className={`inline-flex h-9 items-center gap-1 rounded-[14px] border px-2.5 text-[11px] font-semibold shadow-sm transition-colors ${
+            showLines
+              ? "border-[var(--it-accent-deep)] bg-[var(--it-soft)] text-[var(--it-accent-deep)]"
+              : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-muted)]"
+          }`}
+        >
+          <FiGitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{showLines ? "Lines" : "Off"}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIs3D((v) => !v)}
+          aria-label="Toggle 3D tilt"
+          className={`inline-flex h-9 items-center gap-1 rounded-[14px] border px-2.5 text-[11px] font-semibold shadow-sm transition-colors ${
+            is3D
+              ? "border-[var(--it-ink)] bg-[var(--it-ink)] text-white"
+              : "border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)]"
+          }`}
+        >
+          <FiLayers className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>3D</span>
+        </button>
+
+        {onOpenWaiter ? (
+          <button
+            type="button"
+            onClick={onOpenWaiter}
+            aria-label="Open No-Pork Waiter Card"
+            className="inline-flex h-9 items-center gap-1 rounded-[14px] border border-[var(--it-ink)] bg-[var(--it-accent)] px-2.5 text-[11px] font-semibold text-[var(--it-accent-fg)] shadow-sm hover:opacity-95"
+          >
+            <FiMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>清真</span>
+          </button>
+        ) : null}
       </div>
 
       {/* Bottom Floating Container: Selected Spot Popup + Horizontal Snake Trail */}
