@@ -653,5 +653,153 @@
     "imageStatus": "seeded",
     "sourcePlatform": "manual",
     "createdAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "cd-master-kaojiang",
+    "name": "Kaojiang Spicy Grilled Fish (IFS 7F)",
+    "chineseName": "烤匠麻辣烤鱼 (IFS店)",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "Core / IFS 7F (L707)",
+    "note": "Iconic Chengdu charcoal grilled sea bass or catfish in mala or green-pepper broth with black tofu pudding and cheese-baked sweet potato (ask no pork, no lard). Step outside to IFS 7F Climbing Panda.",
+    "bestTime": "11:00–21:30",
+    "estCost": "~¥96 pp",
+    "transitTip": "6m walk from Kaiman Top Floor (also The Atrium 3F branch nearby).",
+    "halalHint": false,
+    "coords": [
+      104.0805,
+      30.6552
+    ],
+    "image": "/itinerary/images/chengdu-sichuan-food-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-sichuan-food-2.jpg",
+      "/itinerary/images/chengdu-taikooli.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cd-master-mawangzi",
+    "name": "Ma Wang Zi (Michelin 1-Star)",
+    "chineseName": "马旺子",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "Core / No. 1 E. Kangshi St",
+    "note": "Michelin 1-star Sichuan kitchen right beside Taikoo Li: Kung Pao Shrimp w/ Eggplant, Water-Boiled Fish/Beef & Leshan Sweet-Skin Duck (no pork, no lard).",
+    "bestTime": "11:30–14:00, 17:00–20:30",
+    "estCost": "~¥120–¥160 pp",
+    "transitTip": "4m walk from Kaiman Top Floor; arrive around 11:30 or 17:00 to beat queues.",
+    "halalHint": false,
+    "coords": [
+      104.0840,
+      30.6520
+    ],
+    "image": "/itinerary/images/chengdu-sichuan-food-3.jpg",
+    "images": [
+      "/itinerary/images/chengdu-sichuan-food-3.jpg",
+      "/itinerary/images/chengdu-sichuan-food-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cd-master-sultan",
+    "name": "The Sultan Turkish",
+    "chineseName": "苏坦土耳其餐吧",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "Core / Taikoo Li",
+    "note": "Reliable 100% halal Turkish restaurant inside Taikoo Li serving grilled lamb/beef kebabs, pide flatbread and hummus as a zero-spice fallback.",
+    "bestTime": "11:30–22:00",
+    "estCost": "~¥100–¥140 pp",
+    "transitTip": "4m walk from Kaiman Top Floor inside Taikoo Li.",
+    "halalHint": true,
+    "coords": [
+      104.0825,
+      30.6530
+    ],
+    "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+    "images": [
+      "/itinerary/images/chengdu-halal-lamb.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cd-master-tianfanglou",
+    "name": "Tianfanglou Halal",
+    "chineseName": "天方楼",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "West / No. 6–8 Xiyu St",
+    "note": "Flagship 100% halal Hui Sichuan restaurant by Huangcheng Mosque known for roasted lamb chops, cumin lamb and beef dishes.",
+    "bestTime": "11:00–21:00",
+    "estCost": "~¥80–¥120 pp",
+    "transitTip": "10m walk from People's Park / Kuanzhai Alley.",
+    "halalHint": true,
+    "coords": [
+      104.0532,
+      30.6665
+    ],
+    "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+    "images": [
+      "/itinerary/images/chengdu-halal-lamb.jpg",
+      "/itinerary/images/chengdu-sichuan-food-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cd-master-huangchengba",
+    "name": "Huangchengba Beef",
+    "chineseName": "皇城坝牛肉馆",
+    "regionId": "chengdu",
+    "category": "food",
+    "neighborhood": "West / No. 51 Sangui Qianjie",
+    "note": "Century-old halal Hui beef house near Huangcheng Mosque serving steamed beef, crispy beef pancakes and beef mapo tofu.",
+    "bestTime": "10:30–20:30",
+    "estCost": "~¥70–¥100 pp",
+    "transitTip": "No. 51 Sangui Qianjie in the Qingyang Halal Cluster.",
+    "halalHint": true,
+    "coords": [
+      104.0540,
+      30.6658
+    ],
+    "image": "/itinerary/images/chengdu-mapo-tofu.jpg",
+    "images": [
+      "/itinerary/images/chengdu-mapo-tofu.jpg",
+      "/itinerary/images/chengdu-halal-lamb.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cd-master-taimei",
+    "name": "Tai Mei Yuan Zi Li",
+    "chineseName": "太美院子里",
+    "regionId": "chengdu",
+    "category": "cafe",
+    "neighborhood": "North / Wenshu Monastery",
+    "note": "Retro courtyard gaiwan coffee & Panda iced-tea cafe right beside peaceful Wenshu Monastery.",
+    "bestTime": "10:30–19:00",
+    "estCost": "~¥40–¥60",
+    "transitTip": "Metro Line 1 Wenshu Monastery Station, 4m walk.",
+    "halalHint": true,
+    "coords": [
+      104.0728,
+      30.6750
+    ],
+    "image": "/itinerary/images/chengdu-heming-tea.jpg",
+    "images": [
+      "/itinerary/images/chengdu-heming-tea.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourcePlatform": "manual",
+    "createdAt": "2026-12-13T03:00:00.000Z"
   }
 ]

@@ -3,8 +3,8 @@
 Updated: 2026-12-09
 
 ## Now
-- Task: Re-timed Chengdu Day 2 (`09:00` start -> `18:40` full-dark Dujiangyan Blue Tears, clarified Panda Valley vs. North Chengdu Panda Research Base swap, added `21:00` Chunxi evening shopping spots) and sprinkled shopping stops (`Maden`, `Tianfu Uniqlo`, `Carhartt WIP/JINS`, `Yulin Vintage`, `The Atrium`, `Dachuan Lane`, `Anta/Kowloon`) across Days 2–3.
-- Uncommitted changes: `src/data/chinaItineraryData.ts`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
+- Task: Replaced Chengdu Days 1–3 with refined drop-in split (Day 1 optical + Kaojiang + Anshun Bridge walkable core, Day 2 Core + Dongjiao/MixC + REGULAR + Hong Ding Yan 18:30 + Twin Towers/SKP w/ Afternoon Dujiangyan swap, Day 3 West Kuanzhai/Halal + Yulin Vintage + Ciniao/Watch pickup + Shufengya Yun Opera w/ Early Panda Valley swap), resolved 30-day visa-free rules, updated `itineraryMapCoords.ts`, and merged 6 named food/tea pins into `savedReelsPlaces.json`.
+- Uncommitted changes: `src/data/{chinaItineraryData.ts,itineraryMapCoords.ts,savedReelsPlaces.json}`, `docs/STATE.md`. TODO-VERIFY: Fancy Components & Skiper UI in `docs/ASSETS.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
