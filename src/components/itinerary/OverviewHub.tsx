@@ -12,6 +12,7 @@ import {
 import ItineraryImage from "./ItineraryImage";
 import PhotoCard from "./PhotoCard";
 import { DetailTarget } from "./SpotDetailSheet";
+import TripReadinessCard from "./TripReadinessCard";
 import ExpandGalleryRow from "./skiper/ExpandGalleryRow";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 
@@ -19,6 +20,8 @@ interface OverviewHubProps {
   onSelectTab: (tab: TabId) => void;
   onOpenDetail: (target: DetailTarget) => void;
   visitedIds: string[];
+  checkedIds: string[];
+  onToggleCheck: (id: string) => void;
 }
 
 /**
@@ -29,6 +32,8 @@ export default function OverviewHub({
   onSelectTab,
   onOpenDetail,
   visitedIds,
+  checkedIds,
+  onToggleCheck,
 }: OverviewHubProps) {
   const { regions, days, part2ThailandPlaceholder, meta } = chinaItineraryData;
   const [heroIdx, setHeroIdx] = useState(0);
@@ -91,7 +96,7 @@ export default function OverviewHub({
       id: "thailand",
       title: "Thailand Part 2",
       subtitle: part2ThailandPlaceholder.dateRange,
-      badgeText: `${part2ThailandPlaceholder.nights} Nights / 2 Booked`,
+      badgeText: `${part2ThailandPlaceholder.nights} Nights / 4/4 Booked`,
       image: part2ThailandPlaceholder.heroImages[0],
       onClick: () => onSelectTab("thailand"),
     },
@@ -99,6 +104,12 @@ export default function OverviewHub({
 
   return (
     <div className="space-y-6">
+      <TripReadinessCard
+        checkedIds={checkedIds}
+        onToggleCheck={onToggleCheck}
+        onOpenBookings={() => onSelectTab("bookings")}
+      />
+
       {/* IMAGE 1: Deep Ink Hero Showcase + Accent Circular Action + Thumb Strip */}
       <section className="rounded-[20px] bg-[var(--it-ink)] p-3 text-white sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
@@ -141,7 +152,7 @@ export default function OverviewHub({
           <div className="absolute left-3.5 top-3.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
               <span className="h-2 w-2 rounded-full bg-[var(--it-accent)] ring-1 ring-white/50" />
-              {meta.totalChinaNights} Nights / Verify 30d Visa
+              {meta.totalChinaNights} Nights / 30d Visa-Free (NO)
             </span>
           </div>
 
@@ -374,7 +385,7 @@ export default function OverviewHub({
                 title="Thailand Part 2"
                 subtitle={part2ThailandPlaceholder.dateRange}
                 images={part2ThailandPlaceholder.heroImages}
-                badgeText={`${part2ThailandPlaceholder.nights} Nights / 2 Booked`}
+                badgeText={`${part2ThailandPlaceholder.nights} Nights / 4/4 Booked`}
                 badgeVariant="default"
                 aspectClass="aspect-[4/5]"
                 onClick={() => onSelectTab("thailand")}

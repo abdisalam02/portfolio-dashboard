@@ -10,6 +10,7 @@ import {
   FiClock,
   FiCopy,
   FiCreditCard,
+  FiExternalLink,
   FiFileText,
   FiHome,
   FiMapPin,
@@ -23,6 +24,10 @@ import {
   BookingStatus,
   chinaItineraryData,
 } from "@/data/chinaItineraryData";
+import {
+  CHECKLIST_STORAGE_KEY,
+  TRIP_CHECKLIST_ITEMS,
+} from "@/data/tripChecklist";
 import ItineraryImage from "./ItineraryImage";
 import CopyChineseChip from "./CopyChineseChip";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
@@ -38,46 +43,6 @@ interface BookingEdit {
 }
 
 const DEADLINES_KEY = "ag_china_deadlines_v1";
-const CHECKLIST_KEY = "ag_china_checklist_v1";
-
-const PREP_ITEMS = [
-  {
-    id: "pay-apps",
-    icon: "card",
-    title: "Alipay + WeChat Pay linked to cards",
-    note: "Verify passport ID before departure so Metro QR and DiDi work on landing.",
-  },
-  {
-    id: "onward-ticket",
-    icon: "file",
-    title: "Verify 30d visa / L-visa & Jan 23 KMG to Krabi ticket",
-    note: "Jan 12 to Jan 23 is 11 nights (exceeds Jan 22 23:59 240h TWOV cap).",
-  },
-  {
-    id: "hotel-pdfs",
-    icon: "home",
-    title: "Replace Shuhe duplicate CQ stay & save all hotel PDFs",
-    note: "Kaiman 51F, S·island 43F, Jijing Xilu, Atour X, Brown Hotel & Koh Hai booked.",
-  },
-  {
-    id: "maps-esim",
-    icon: "phone",
-    title: "Amap (高德地图) + China eSIM",
-    note: "Trip.com eSIMs bypass the firewall without needing a separate VPN.",
-  },
-  {
-    id: "rail-alarms",
-    icon: "train",
-    title: "Trip.com auto-book Lijiang to Kunming BEFORE Jan 8",
-    note: "Jan 22 train falls on Chunyun Day 1; Wulong Sunday return opens Jan 2.",
-  },
-  {
-    id: "spruce-alarm",
-    icon: "pin",
-    title: "Wed Jan 13 21:00 CST Spruce Meadow alarm",
-    note: "Set alarm for Day 2 night in Chengdu (7d release for Wed Jan 20).",
-  },
-];
 
 const PHOTO_CREDITS = [
   {
@@ -113,6 +78,7 @@ function PrepIcon({ icon }: { icon: string }) {
   if (icon === "home") return <FiHome className="h-5 w-5" aria-hidden="true" />;
   if (icon === "phone") return <FiSmartphone className="h-5 w-5" aria-hidden="true" />;
   if (icon === "train") return <MdTrain className="h-5 w-5" aria-hidden="true" />;
+  if (icon === "shield" || icon === "battery") return <FiShield className="h-5 w-5" aria-hidden="true" />;
   return <FiMapPin className="h-5 w-5" aria-hidden="true" />;
 }
 
@@ -138,30 +104,42 @@ function StatusBadge({ status }: { status: BookingStatus }) {
   );
 }
 
+interface BookingsPageViewProps {
+  checkedIds?: string[];
+  onToggleCheck?: (id: string) => void;
+}
+
 /**
- * Full-page Wada #077 Bookings, Hotels, 240h TWOV, Pacing Alerts & Readiness hub.
+ * Full-page Wada #077 Bookings, Hotels, Visa/TDAC, Pacing Alerts & Readiness hub.
  */
-export default function BookingsPageView() {
+export default function BookingsPageView({
+  checkedIds: externalCheckedIds,
+  onToggleCheck: externalToggleCheck,
+}: BookingsPageViewProps = {}) {
   const { bookByDeadlines, twovTracker, pacingAlerts, meta } = chinaItineraryData;
   const [subTab, setSubTab] = useState<BookingsSubTab>("deadlines");
   const [catFilter, setCatFilter] = useState<CategoryFilter>("all");
   const [edits, setEdits] = useState<Record<string, BookingEdit>>({});
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [localCheckedIds, setLocalCheckedIds] = useState<string[]>([]);
   const [rmbInput, setRmbInput] = useState("100");
   const [creditsOpen, setCreditsOpen] = useState(false);
+
+  const checkedIds = externalCheckedIds ?? localCheckedIds;
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(DEADLINES_KEY);
       if (raw) setEdits(JSON.parse(raw));
-      const rawChk = localStorage.getItem(CHECKLIST_KEY);
-      if (rawChk) setCheckedIds(JSON.parse(rawChk));
+      if (!externalCheckedIds) {
+        const rawChk = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        if (rawChk) setLocalCheckedIds(JSON.parse(rawChk));
+      }
     } catch {
       // Ignore storage read errors
     }
-  }, []);
+  }, [externalCheckedIds]);
 
   const updateDeadline = (item: BookingDeadline, patch: Partial<BookingEdit>) => {
     setEdits((prev) => {
@@ -180,12 +158,16 @@ export default function BookingsPageView() {
   };
 
   const toggleChecklist = (id: string) => {
-    setCheckedIds((prev) => {
+    if (externalToggleCheck) {
+      externalToggleCheck(id);
+      return;
+    }
+    setLocalCheckedIds((prev) => {
       const next = prev.includes(id)
         ? prev.filter((x) => x !== id)
         : [...prev, id];
       try {
-        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(next));
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(next));
       } catch {
         // Ignore storage write errors
       }
@@ -244,11 +226,12 @@ export default function BookingsPageView() {
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-2 sm:left-6 sm:right-6">
             <div>
               <p className="inline-block rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-xs font-medium text-[var(--it-accent-fg)]">
-                {bookedCount}/{bookByDeadlines.length} Booked / {checkedIds.length}/
-                {PREP_ITEMS.length} Prep Done
+                {bookedCount}/{bookByDeadlines.length} Booked /{" "}
+                {TRIP_CHECKLIST_ITEMS.filter((i) => checkedIds.includes(i.id)).length}/
+                {TRIP_CHECKLIST_ITEMS.length} Prep Done
               </p>
               <h1 className="mt-1.5 text-2xl font-semibold text-white sm:text-4xl">
-                Bookings, Hotels &amp; 240h TWOV
+                Bookings, Hotels &amp; Entry Checks
               </h1>
             </div>
           </div>
@@ -266,7 +249,7 @@ export default function BookingsPageView() {
               }}
               items={[
                 { id: "deadlines", label: `Book-By (${bookByDeadlines.length})` },
-                { id: "twov", label: `240h Visa (${pacingAlerts.length})` },
+                { id: "twov", label: `Visa & Alerts (${pacingAlerts.length})` },
                 { id: "checklist", label: "Checklist & RMB" },
               ]}
             />
@@ -418,14 +401,14 @@ export default function BookingsPageView() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-medium text-[var(--it-accent-deep)]">
-                  CHINA 240-HOUR VISA-FREE TRANSIT
+                  CHINA 30-DAY VISA-FREE &amp; THAILAND TDAC
                 </p>
                 <h2 className="mt-0.5 text-xl font-semibold text-[var(--it-ink)]">
                   {twovTracker.entryPort} to {twovTracker.exitPort}
                 </h2>
               </div>
-              <span className="rounded-full bg-[#FCEEE8] px-3 py-1 text-xs font-semibold text-[#B94122]">
-                11n / Verify 30d Visa
+              <span className="rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-semibold text-[var(--it-accent-fg)]">
+                30d Visa-Free (NO)
               </span>
             </div>
 
@@ -504,20 +487,22 @@ export default function BookingsPageView() {
       {subTab === "checklist" ? (
         <section className="min-w-0 space-y-5">
           <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {PREP_ITEMS.map((item) => {
+            {TRIP_CHECKLIST_ITEMS.map((item) => {
               const checked = checkedIds.includes(item.id);
               return (
-                <button
+                <div
                   key={item.id}
-                  type="button"
-                  onClick={() => toggleChecklist(item.id)}
                   className={`flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-[20px] border p-4 text-left transition-colors ${
                     checked
                       ? "border-[var(--it-accent)] bg-[var(--it-soft)]"
                       : "border-[var(--it-border)] bg-[var(--it-surface)] hover:border-[var(--it-ink)]"
                   }`}
                 >
-                  <div
+                  <button
+                    type="button"
+                    onClick={() => toggleChecklist(item.id)}
+                    aria-pressed={checked}
+                    aria-label={`Mark ${item.title} ${checked ? "incomplete" : "done"}`}
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${
                       checked
                         ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
@@ -529,20 +514,50 @@ export default function BookingsPageView() {
                     ) : (
                       <PrepIcon icon={item.icon} />
                     )}
-                  </div>
+                  </button>
                   <div className="min-w-0 flex-1 break-words">
-                    <p
-                      className={`text-sm font-semibold ${
-                        checked ? "text-[var(--it-accent-deep)] line-through" : "text-[var(--it-ink)]"
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => toggleChecklist(item.id)}
+                      className="block w-full text-left"
                     >
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--it-muted)]">
-                      {item.note}
-                    </p>
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <p
+                          className={`text-sm font-semibold ${
+                            checked ? "text-[var(--it-accent-deep)] line-through" : "text-[var(--it-ink)]"
+                          }`}
+                        >
+                          {item.title}
+                        </p>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                            checked
+                              ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
+                              : item.urgent
+                                ? "bg-[#FCEEE8] text-[#B94122]"
+                                : "bg-[var(--it-bg)] text-[var(--it-muted)]"
+                          }`}
+                        >
+                          {checked ? "Done" : item.dueLabel}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--it-muted)]">
+                        {item.note}
+                      </p>
+                    </button>
+                    {item.linkUrl ? (
+                      <a
+                        href={item.linkUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--it-accent-deep)] underline-offset-2 hover:underline"
+                      >
+                        <span>{item.linkLabel || "Official portal"}</span>
+                        <FiExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>

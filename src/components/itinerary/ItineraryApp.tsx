@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { FiBookmark, FiMessageSquare, FiPlus, FiSearch } from "react-icons/fi";
 import { chinaItineraryData, RegionId, TabId } from "@/data/chinaItineraryData";
+import { CHECKLIST_STORAGE_KEY } from "@/data/tripChecklist";
 import {
   INITIAL_SAVED_PLACES,
   mergeSavedPlaces,
@@ -53,6 +54,7 @@ export default function ItineraryApp() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [autoOpenImport, setAutoOpenImport] = useState(false);
   const [visitedIds, setVisitedIds] = useState<string[]>([]);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [savedPlaces, setSavedPlaces] = useState<SavedReelPlace[]>(
     INITIAL_SAVED_PLACES
   );
@@ -67,6 +69,10 @@ export default function ItineraryApp() {
       const savedVisited = localStorage.getItem(VISITED_KEY);
       if (savedVisited) {
         setVisitedIds(JSON.parse(savedVisited));
+      }
+      const savedChecklist = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (savedChecklist) {
+        setCheckedIds(JSON.parse(savedChecklist));
       }
       const localSavedRaw = localStorage.getItem(SAVED_PLACES_STORAGE_KEY);
       const deletedRaw = localStorage.getItem(SAVED_PLACES_DELETED_KEY);
@@ -238,6 +244,20 @@ export default function ItineraryApp() {
     });
   };
 
+  const handleToggleChecklist = (itemId: string) => {
+    setCheckedIds((prev) => {
+      const next = prev.includes(itemId)
+        ? prev.filter((id) => id !== itemId)
+        : [...prev, itemId];
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  };
+
   const handleTabSelect = (tab: TabId) => {
     if (tab === "map") {
       setMapReturnTab(activeTab === "map" ? mapReturnTab : activeTab);
@@ -328,6 +348,8 @@ export default function ItineraryApp() {
             onSelectTab={handleTabSelect}
             onOpenDetail={setDetailTarget}
             visitedIds={visitedIds}
+            checkedIds={checkedIds}
+            onToggleCheck={handleToggleChecklist}
           />
         ) : null}
 
@@ -373,7 +395,12 @@ export default function ItineraryApp() {
           />
         ) : null}
 
-        {activeTab === "bookings" ? <BookingsPageView /> : null}
+        {activeTab === "bookings" ? (
+          <BookingsPageView
+            checkedIds={checkedIds}
+            onToggleCheck={handleToggleChecklist}
+          />
+        ) : null}
 
         {activeTab === "thailand" ? <ThailandPlaceholderView /> : null}
       </main>

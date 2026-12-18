@@ -1,13 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { FiCalendar, FiCheckCircle, FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiCheckCircle,
+  FiArrowUpRight,
+  FiExternalLink,
+  FiMapPin,
+  FiShield,
+} from "react-icons/fi";
 import { chinaItineraryData } from "@/data/chinaItineraryData";
 import ItineraryImage from "./ItineraryImage";
 
 /**
- * Part 2 Thailand view displaying confirmed Krabi Town + Koh Ngai hotels,
- * pending Ao Nang / Phuket finale, transit tips, and Phuket to Oslo return flight.
+ * Part 2 Thailand view displaying all 4 booked stays (Krabi Town, Koh Ngai,
+ * Ao Nang, Naiyang Beach Phuket), entry rules, and Phuket to Oslo return flight.
  */
 export default function ThailandPlaceholderView() {
   const { part2ThailandPlaceholder } = chinaItineraryData;
@@ -38,7 +45,7 @@ export default function ThailandPlaceholderView() {
 
           <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between">
             <span className="rounded-full bg-[var(--it-accent)] px-3 py-1 text-xs font-semibold text-[var(--it-accent-fg)]">
-              Krabi Town &amp; Koh Ngai Booked
+              All 4 Stays Booked (9/9n)
             </span>
             <button
               type="button"
@@ -92,9 +99,9 @@ export default function ThailandPlaceholderView() {
       {stays.length > 0 ? (
         <section aria-label="Thailand Stays" className="space-y-2.5">
           <h2 className="text-lg font-semibold text-[var(--it-ink)]">
-            Confirmed &amp; Pending Stays
+            All Booked Stays (9/9 Nights)
           </h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {stays.map((stay) => (
               <article
                 key={stay.id}
@@ -143,6 +150,54 @@ export default function ThailandPlaceholderView() {
           </div>
         </section>
       ) : null}
+
+      <section
+        aria-label="Thailand entry and legal checklist"
+        className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--it-accent-deep)]">
+            <FiShield className="h-4 w-4" aria-hidden="true" />
+            <span>THAILAND ENTRY &amp; LEGAL CHECK (NORWEGIAN PASSPORT)</span>
+          </div>
+          <a
+            href="https://tdac.immigration.go.th"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1 rounded-full bg-[var(--it-soft)] px-3 py-1 text-xs font-medium text-[var(--it-accent-deep)] hover:underline"
+          >
+            <span>Free TDAC portal</span>
+            <FiExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="mt-3 grid gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-[12px] bg-[var(--it-bg)] p-3">
+            <p className="font-semibold text-[var(--it-ink)]">30-day visa exemption</p>
+            <p className="mt-1 leading-relaxed text-[var(--it-muted)]">
+              Ordinary Norwegian passport only (6m+ validity). Reverted from 60d to 30d in Sep 2026; 9 nights fits easily.
+            </p>
+          </div>
+          <div className="rounded-[12px] bg-[var(--it-bg)] p-3">
+            <p className="font-semibold text-[var(--it-ink)]">Mandatory TDAC (Jan 20–22)</p>
+            <p className="mt-1 leading-relaxed text-[var(--it-muted)]">
+              Submit free within 72h before Sat Jan 23 KBV arrival and save the QR email. Skip paid agency sites.
+            </p>
+          </div>
+          <div className="rounded-[12px] bg-[var(--it-bg)] p-3">
+            <p className="font-semibold text-[var(--it-ink)]">Ticket &amp; funds proof</p>
+            <p className="mt-1 leading-relaxed text-[var(--it-muted)]">
+              Keep HKT to OSL (Feb 1) return PDF and be able to show 20,000 THB equivalent if requested at immigration.
+            </p>
+          </div>
+          <div className="rounded-[12px] bg-[#FCEEE8] p-3">
+            <p className="font-semibold text-[#B94122]">Strict vape / e-cig ban</p>
+            <p className="mt-1 leading-relaxed text-[var(--it-ink)]">
+              No vapes, pods, or IQOS in luggage or carry-on. Possession or import triggers confiscation and heavy fines.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
