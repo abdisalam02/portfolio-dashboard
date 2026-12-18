@@ -5,8 +5,8 @@ import {
   FiArrowUpRight,
   FiCheck,
   FiChevronDown,
+  FiChevronRight,
   FiChevronUp,
-  FiExternalLink,
 } from "react-icons/fi";
 import {
   CHINA_HOTELS_STATUS,
@@ -14,7 +14,9 @@ import {
   FLIGHTS_STATUS,
   THAILAND_HOTELS_STATUS,
   TRIP_CHECKLIST_ITEMS,
+  TripChecklistItem,
 } from "@/data/tripChecklist";
+import ChecklistDetailSheet from "./ChecklistDetailSheet";
 
 type ReadinessFilter = "next" | ChecklistGroup;
 
@@ -32,8 +34,8 @@ const FILTER_TABS: { id: ReadinessFilter; label: string }[] = [
 ];
 
 /**
- * Compact pre-trip status and interactive checklist pinned at the top of Explore.
- * Shares checkedIds with BookingsPageView via ag_china_checklist_v1 in localStorage.
+ * Compact 1-line pre-trip checklist pinned at the top of Explore.
+ * Tapping a row opens ChecklistDetailSheet with full steps and 2-step confirm.
  */
 export default function TripReadinessCard({
   checkedIds,
@@ -43,6 +45,7 @@ export default function TripReadinessCard({
   const [filter, setFilter] = useState<ReadinessFilter>("next");
   const [expanded, setExpanded] = useState(false);
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
+  const [activeItem, setActiveItem] = useState<TripChecklistItem | null>(null);
 
   useEffect(() => {
     const now = new Date();
@@ -71,194 +74,179 @@ export default function TripReadinessCard({
     return TRIP_CHECKLIST_ITEMS.filter((i) => i.group === filter);
   }, [checkedIds, filter]);
 
-  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, 4);
+  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, 5);
   const hiddenCount = Math.max(0, filteredItems.length - visibleItems.length);
 
   return (
-    <section
-      aria-label="Getting ready checklist"
-      className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-3.5 sm:p-4"
-    >
-      {/* Top Row: Title + Countdown + Bookings Shortcut */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+    <>
+      <section
+        aria-label="Getting ready checklist"
+        className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-3.5 sm:p-4"
+      >
+        {/* Top Row: Title + Countdown + Bookings Shortcut */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h2 className="text-base font-semibold text-[var(--it-ink)] sm:text-lg">
               Getting ready
             </h2>
             {daysLeft !== null ? (
               <span className="rounded-full bg-[var(--it-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--it-accent-deep)]">
-                {daysLeft === 0
-                  ? "Departure day"
-                  : `${daysLeft}d to Chengdu`}
+                {daysLeft === 0 ? "Departure day" : `${daysLeft}d to Chengdu`}
               </span>
             ) : null}
           </div>
-        </div>
 
-        <button
-          type="button"
-          onClick={onOpenBookings}
-          className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3 text-xs font-medium text-[var(--it-ink)] transition-colors hover:border-[var(--it-ink)]"
-        >
-          <span>Full bookings</span>
-          <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Where We Are Status Pills + Progress Bar */}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
-        <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
-          Flights {FLIGHTS_STATUS.booked}/{FLIGHTS_STATUS.total}
-        </span>
-        <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
-          Thailand {THAILAND_HOTELS_STATUS.booked}/{THAILAND_HOTELS_STATUS.total} stays
-        </span>
-        <span className="rounded-full bg-[#FCEEE8] px-2.5 py-0.5 text-[#B94122]">
-          China {CHINA_HOTELS_STATUS.booked}/{CHINA_HOTELS_STATUS.total} stays (Shuhe open)
-        </span>
-        <span className="rounded-full bg-[var(--it-bg)] px-2.5 py-0.5 text-[var(--it-muted)]">
-          {doneCount}/{totalCount} checked ({pct}%)
-        </span>
-      </div>
-
-      <div
-        role="progressbar"
-        aria-valuenow={pct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label="Trip readiness progress"
-        className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--it-track)]"
-      >
-        <div
-          className="h-full rounded-full bg-[var(--it-accent)] transition-all duration-300"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-
-      {/* Filter Chips */}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {FILTER_TABS.map((tab) => {
-          const isActive = filter === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => {
-                setFilter(tab.id);
-                setExpanded(false);
-              }}
-              className={`min-h-[30px] rounded-full px-3 text-xs font-medium transition-colors ${
-                isActive
-                  ? "bg-[var(--it-ink)] text-white"
-                  : "bg-[var(--it-bg)] text-[var(--it-muted)] hover:text-[var(--it-ink)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Compact Checklist Rows */}
-      <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-        {visibleItems.map((item) => {
-          const checked = checkedIds.includes(item.id);
-          return (
-            <div
-              key={item.id}
-              className={`flex min-w-0 items-start gap-2.5 rounded-[12px] border p-2.5 transition-colors ${
-                checked
-                  ? "border-[var(--it-accent)] bg-[var(--it-soft)]"
-                  : "border-[var(--it-border)] bg-[var(--it-bg)]"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => onToggleCheck(item.id)}
-                aria-pressed={checked}
-                aria-label={`Mark ${item.title} ${checked ? "incomplete" : "done"}`}
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                  checked
-                    ? "border-[var(--it-accent)] bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
-                    : "border-[var(--it-muted)] bg-[var(--it-surface)] text-transparent hover:border-[var(--it-ink)]"
-                }`}
-              >
-                <FiCheck className="h-3 w-3" aria-hidden="true" />
-              </button>
-
-              <div className="min-w-0 flex-1">
-                <button
-                  type="button"
-                  onClick={() => onToggleCheck(item.id)}
-                  className="block w-full text-left"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span
-                      className={`text-xs font-semibold leading-snug ${
-                        checked
-                          ? "text-[var(--it-accent-deep)] line-through"
-                          : "text-[var(--it-ink)]"
-                      }`}
-                    >
-                      {item.title}
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                        checked
-                          ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
-                          : item.urgent
-                            ? "bg-[#FCEEE8] text-[#B94122]"
-                            : "bg-[var(--it-surface)] text-[var(--it-muted)]"
-                      }`}
-                    >
-                      {checked ? "Done" : item.dueLabel}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[11px] leading-snug text-[var(--it-muted)]">
-                    {item.note}
-                  </p>
-                </button>
-
-                {item.linkUrl ? (
-                  <a
-                    href={item.linkUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--it-accent-deep)] underline-offset-2 hover:underline"
-                  >
-                    <span>{item.linkLabel || "Official portal"}</span>
-                    <FiExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Expand / Collapse Footer */}
-      {filteredItems.length > 4 ? (
-        <div className="mt-2.5 flex justify-center">
           <button
             type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full bg-[var(--it-bg)] px-3.5 text-xs font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+            onClick={onOpenBookings}
+            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3 text-xs font-medium text-[var(--it-ink)] transition-colors hover:border-[var(--it-ink)]"
           >
-            {expanded ? (
-              <>
-                <FiChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Show fewer</span>
-              </>
-            ) : (
-              <>
-                <FiChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Show {hiddenCount} more</span>
-              </>
-            )}
+            <span>Bookings</span>
+            <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
-      ) : null}
-    </section>
+
+        {/* Status Summary Pills */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+          <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
+            Flights {FLIGHTS_STATUS.booked}/{FLIGHTS_STATUS.total}
+          </span>
+          <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
+            Hotels {CHINA_HOTELS_STATUS.booked + THAILAND_HOTELS_STATUS.booked}/
+            {CHINA_HOTELS_STATUS.total + THAILAND_HOTELS_STATUS.total}
+          </span>
+          <span className="rounded-full bg-[var(--it-bg)] px-2.5 py-0.5 text-[var(--it-muted)]">
+            {doneCount}/{totalCount} checked ({pct}%)
+          </span>
+        </div>
+
+        {/* Progress Bar */}
+        <div
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Trip readiness progress"
+          className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--it-track)]"
+        >
+          <div
+            className="h-full rounded-full bg-[var(--it-accent)] transition-all duration-300"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+
+        {/* Filter Chips */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          {FILTER_TABS.map((tab) => {
+            const isActive = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setFilter(tab.id);
+                  setExpanded(false);
+                }}
+                className={`min-h-[28px] rounded-full px-3 text-xs font-medium transition-colors ${
+                  isActive
+                    ? "bg-[var(--it-ink)] text-white"
+                    : "bg-[var(--it-bg)] text-[var(--it-muted)] hover:text-[var(--it-ink)]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Compact 1-Line Rows (tap to open details + confirm sheet) */}
+        <ul className="mt-2.5 divide-y divide-[var(--it-border)] overflow-hidden rounded-[12px] border border-[var(--it-border)] bg-[var(--it-bg)]">
+          {visibleItems.map((item) => {
+            const checked = checkedIds.includes(item.id);
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => setActiveItem(item)}
+                  className={`flex min-h-[42px] w-full items-center gap-2.5 px-3 text-left transition-colors hover:bg-[var(--it-soft)] ${
+                    checked ? "bg-[var(--it-soft)]/50" : ""
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                      checked
+                        ? "border-[var(--it-accent)] bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                        : item.urgent
+                          ? "border-[#B94122] bg-[#FCEEE8]"
+                          : "border-[var(--it-muted)] bg-[var(--it-surface)]"
+                    }`}
+                  >
+                    {checked ? <FiCheck className="h-2.5 w-2.5" /> : null}
+                  </span>
+
+                  <span
+                    className={`min-w-0 flex-1 truncate text-xs font-medium ${
+                      checked
+                        ? "text-[var(--it-accent-deep)] line-through"
+                        : "text-[var(--it-ink)]"
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                      checked
+                        ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
+                        : item.urgent
+                          ? "bg-[#FCEEE8] text-[#B94122]"
+                          : "bg-[var(--it-surface)] text-[var(--it-muted)]"
+                    }`}
+                  >
+                    {checked ? "Done" : item.dueLabel}
+                  </span>
+
+                  <FiChevronRight
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--it-muted)]"
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Expand / Collapse Footer */}
+        {filteredItems.length > 5 ? (
+          <div className="mt-2 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="inline-flex min-h-[28px] items-center gap-1 rounded-full bg-[var(--it-bg)] px-3 text-[11px] font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+            >
+              {expanded ? (
+                <>
+                  <FiChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Show fewer</span>
+                </>
+              ) : (
+                <>
+                  <FiChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Show {hiddenCount} more</span>
+                </>
+              )}
+            </button>
+          </div>
+        ) : null}
+      </section>
+
+      <ChecklistDetailSheet
+        item={activeItem}
+        checked={activeItem ? checkedIds.includes(activeItem.id) : false}
+        onClose={() => setActiveItem(null)}
+        onToggleConfirm={onToggleCheck}
+      />
+    </>
   );
 }

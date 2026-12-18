@@ -3,8 +3,8 @@
 Updated: 2026-12-18
 
 ## Now
-- Task: Booked Thailand hotels (4/4) + CKG→LJG Sichuan Airlines 3U8011 (Jan 18, 20:30–22:00, CKG T3, A320 = 4/4 flights booked), synced legal/entry checks, and added TripReadinessCard checklist on Explore (13 open items; only Shuhe hotel left).
-- Uncommitted: `src/data/{chinaItineraryData.ts,tripChecklist.ts}`, `src/components/itinerary/{TripReadinessCard.tsx,OverviewHub.tsx,ItineraryApp.tsx,BookingsPageView.tsx,ThailandPlaceholderView.tsx}`, `docs/{STATE.md,CHONGQING_CURRENT_SPLIT.csv}`. `tsc` + `legal` pass; design errors are pre-existing outside `/itinerary`.
+- Task: Added Yunmiao | Yijing Nebula Retreat (Shuhe, Jan 18–21 = 9/9 hotels & 4/4 flights booked), expanded all 15 checklist items with concrete steps/links/Chinese refs, and rebuilt Explore/Bookings checklists as compact 1-line rows opening `ChecklistDetailSheet` with 2-step confirm.
+- Uncommitted: `src/data/{chinaItineraryData.ts,itineraryMapCoords.ts,tripChecklist.ts}`, `src/components/itinerary/{ChecklistDetailSheet.tsx,TripReadinessCard.tsx,BookingsPageView.tsx}`, `docs/STATE.md`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

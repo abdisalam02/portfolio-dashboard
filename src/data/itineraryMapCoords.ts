@@ -161,7 +161,7 @@ export const HOTEL_COORDS: Record<string, [number, number]> = {
   "Kaiman Top Floor High Altitude Hotel (Taikoo Li Branch)": [104.0835, 30.6542],
   "Tianfu Square / People's Park Area (Backup Zone)": [104.0658, 30.6578],
   "S·island High Altitude River View Hotel": [106.5775, 29.5572],
-  "Shuhe Ancient Town Hotel (TBD / Replace Duplicate Chongqing)": [100.2056, 26.9216],
+  "Yunmiao | Yijing Nebula Retreat Snow Mountain View Homestay": [100.2056, 26.9216],
   "Jijing Xilu Bieyuan (Starry Canyon Homestay)": [100.1438, 27.2268],
   "Atour X Hotel Kunming Old Street Wuyi Road": [102.7078, 25.0398],
 };

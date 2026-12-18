@@ -216,7 +216,7 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       "Thailand TDAC (tdac.immigration.go.th, free) is mandatory for Sat Jan 23 KBV arrival. Submit within 72h (from Wed Jan 20) and save the QR email.",
       "Thailand allows 30-day tourist visa-free entry (reverted from 60d in Sep 2026). Carry proof of 20,000 THB equivalent and pack zero vapes/e-cigs (strictly banned).",
       "Check power bank carries a clear 3C/CCC mark (<100Wh, carry-on only) before the Jan 18 CKG to LJG domestic flight.",
-      "Save offline PDFs of all 9 hotels (Thailand 4/4 booked; China 4/5 booked, Shuhe still open).",
+      "Save offline PDFs of all 9 booked hotels (China 5/5 + Thailand 4/4).",
     ],
   },
 
@@ -354,15 +354,15 @@ export const chinaItineraryData: ChinaItineraryConfig = {
       },
       hotels: [
         {
-          name: "Shuhe Ancient Town Hotel (TBD / Replace Duplicate Chongqing)",
-          chineseName: "束河古镇酒店 (待定)",
-          area: "Shuhe Ancient Town, Lijiang (3n: Jan 18–21)",
-          vibeTags: ["Action Needed", "Snow Peak Access", "Late Check-In ~22:00"],
-          estNokPerRoomNight: "400–850 NOK",
-          estNokPerPersonNight: "200–425 NOK",
+          name: "Yunmiao | Yijing Nebula Retreat Snow Mountain View Homestay",
+          chineseName: "云渺·逸境雪山观景民宿（束河古镇店）",
+          area: "50m SE of Hongfa Temple, Wenming Village, Longquan, Shuhe Subdistrict, Gucheng District, Lijiang (3n: Jan 18–21)",
+          vibeTags: ["Confirmed Stay", "Snow Mountain View", "Late Check-In ~22:45"],
+          estNokPerRoomNight: "Booked",
+          estNokPerPersonNight: "Booked",
           notes:
-            "Replace duplicate Chongqing reservation with a confirmed Shuhe courtyard stay (heated rooms/floor heating). Message the host on Trip.com about ~22:00 late arrival on Mon Jan 18.",
-          status: "alarm-required",
+            "Booked 3-night Shuhe base (云南省丽江市古城区束河街道办事处龙泉居委会文明村宏法寺东南侧50米). Message the host on Trip.com/WeChat about ~22:45 late arrival after 3U8011 lands at LJG (22:00) on Mon Jan 18.",
+          status: "booked",
           image: "/itinerary/images/yunnan-shuhe.jpg",
           images: [
             "/itinerary/images/yunnan-shuhe.jpg",
@@ -2408,12 +2408,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           id: "d7-s3",
           timeSlot: "22:45–23:30",
           duration: "45m",
-          title: "Late Check-In in Shuhe Ancient Town (TBD Hotel)",
-          chineseName: "束河古镇入住",
+          title: "Late Check-In: Yunmiao Yijing Nebula Retreat (Shuhe)",
+          chineseName: "云渺·逸境雪山观景民宿（束河古镇店）",
           stepType: "hotel",
           halalStatus: "n/a",
           winterTip:
-            "Action needed: replace the duplicate Chongqing booking with a Shuhe courtyard stay and message the host ahead about your ~22:45 late arrival.",
+            "50m SE of Hongfa Temple, Wenming Village, Shuhe. Message host ahead about ~22:45 late arrival after Sichuan Airlines 3U8011 lands at LJG (22:00).",
           image: "/itinerary/images/yunnan-shuhe.jpg",
           images: [
             "/itinerary/images/yunnan-shuhe.jpg",
@@ -3179,15 +3179,15 @@ export const chinaItineraryData: ChinaItineraryConfig = {
     {
       id: "bk-htl-3",
       category: "hotel",
-      item: "China 3: Shuhe Ancient Town Hotel (TBD / Replace Duplicate CQ)",
+      item: "China 3: Yunmiao | Yijing Nebula Retreat (Shuhe Ancient Town, 3n)",
       tripDate: "Mon Jan 18 – Thu Jan 21, 2027 (3n)",
-      bookByDate: "Replace ASAP",
-      status: "alarm-required",
+      bookByDate: "Booked",
+      status: "booked",
       bestPlatform: "Trip.com",
-      estNok: "400–850 NOK",
-      costBasis: "per-room-night",
+      estNok: "Booked",
+      costBasis: "booked",
       criticalNote:
-        "ACTION REQUIRED: Replace duplicate Chongqing reservation with a heated Shuhe Ancient Town stay and notify host of ~22:45 late arrival on Jan 18.",
+        "云渺·逸境雪山观景民宿（束河古镇店） — 50m SE of Hongfa Temple, Wenming Village, Longquan, Shuhe. Message host about ~22:45 late arrival after 3U8011 lands at 22:00.",
       coverImage: "/itinerary/images/yunnan-shuhe.jpg",
     },
     {

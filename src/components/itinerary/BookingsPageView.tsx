@@ -6,11 +6,11 @@ import {
   FiCheck,
   FiCheckCircle,
   FiChevronDown,
+  FiChevronRight,
   FiChevronUp,
   FiClock,
   FiCopy,
   FiCreditCard,
-  FiExternalLink,
   FiFileText,
   FiHome,
   FiMapPin,
@@ -27,7 +27,9 @@ import {
 import {
   CHECKLIST_STORAGE_KEY,
   TRIP_CHECKLIST_ITEMS,
+  TripChecklistItem,
 } from "@/data/tripChecklist";
+import ChecklistDetailSheet from "./ChecklistDetailSheet";
 import ItineraryImage from "./ItineraryImage";
 import CopyChineseChip from "./CopyChineseChip";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
@@ -125,6 +127,7 @@ export default function BookingsPageView({
   const [localCheckedIds, setLocalCheckedIds] = useState<string[]>([]);
   const [rmbInput, setRmbInput] = useState("100");
   const [creditsOpen, setCreditsOpen] = useState(false);
+  const [activeCheckItem, setActiveCheckItem] = useState<TripChecklistItem | null>(null);
 
   const checkedIds = externalCheckedIds ?? localCheckedIds;
 
@@ -486,81 +489,69 @@ export default function BookingsPageView({
       {/* TAB 3: CHECKLIST & RMB CONVERTER */}
       {subTab === "checklist" ? (
         <section className="min-w-0 space-y-5">
-          <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="divide-y divide-[var(--it-border)] overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)]">
             {TRIP_CHECKLIST_ITEMS.map((item) => {
               const checked = checkedIds.includes(item.id);
               return (
-                <div
-                  key={item.id}
-                  className={`flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-[20px] border p-4 text-left transition-colors ${
-                    checked
-                      ? "border-[var(--it-accent)] bg-[var(--it-soft)]"
-                      : "border-[var(--it-border)] bg-[var(--it-surface)] hover:border-[var(--it-ink)]"
-                  }`}
-                >
+                <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => toggleChecklist(item.id)}
-                    aria-pressed={checked}
-                    aria-label={`Mark ${item.title} ${checked ? "incomplete" : "done"}`}
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${
-                      checked
-                        ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
-                        : "bg-[var(--it-bg)] text-[var(--it-ink)]"
+                    onClick={() => setActiveCheckItem(item)}
+                    className={`flex min-h-[48px] w-full items-center gap-3 px-4 text-left transition-colors hover:bg-[var(--it-soft)] ${
+                      checked ? "bg-[var(--it-soft)]/50" : ""
                     }`}
                   >
-                    {checked ? (
-                      <FiCheck className="h-5 w-5" aria-hidden="true" />
-                    ) : (
-                      <PrepIcon icon={item.icon} />
-                    )}
-                  </button>
-                  <div className="min-w-0 flex-1 break-words">
-                    <button
-                      type="button"
-                      onClick={() => toggleChecklist(item.id)}
-                      className="block w-full text-left"
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] ${
+                        checked
+                          ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                          : "bg-[var(--it-bg)] text-[var(--it-ink)]"
+                      }`}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <p
-                          className={`text-sm font-semibold ${
-                            checked ? "text-[var(--it-accent-deep)] line-through" : "text-[var(--it-ink)]"
-                          }`}
-                        >
-                          {item.title}
-                        </p>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                            checked
-                              ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
-                              : item.urgent
-                                ? "bg-[#FCEEE8] text-[#B94122]"
-                                : "bg-[var(--it-bg)] text-[var(--it-muted)]"
-                          }`}
-                        >
-                          {checked ? "Done" : item.dueLabel}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--it-muted)]">
-                        {item.note}
-                      </p>
-                    </button>
-                    {item.linkUrl ? (
-                      <a
-                        href={item.linkUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--it-accent-deep)] underline-offset-2 hover:underline"
-                      >
-                        <span>{item.linkLabel || "Official portal"}</span>
-                        <FiExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
+                      {checked ? (
+                        <FiCheck className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <PrepIcon icon={item.icon} />
+                      )}
+                    </span>
+                    <span
+                      className={`min-w-0 flex-1 truncate text-sm font-medium ${
+                        checked
+                          ? "text-[var(--it-accent-deep)] line-through"
+                          : "text-[var(--it-ink)]"
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                        checked
+                          ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
+                          : item.urgent
+                            ? "bg-[#FCEEE8] text-[#B94122]"
+                            : "bg-[var(--it-bg)] text-[var(--it-muted)]"
+                      }`}
+                    >
+                      {checked ? "Done" : item.dueLabel}
+                    </span>
+                    <FiChevronRight
+                      className="h-4 w-4 shrink-0 text-[var(--it-muted)]"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ul>
+
+          <ChecklistDetailSheet
+            item={activeCheckItem}
+            checked={
+              activeCheckItem ? checkedIds.includes(activeCheckItem.id) : false
+            }
+            onClose={() => setActiveCheckItem(null)}
+            onToggleConfirm={toggleChecklist}
+          />
 
           <div className="min-w-0 overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
