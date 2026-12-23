@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, TouchEvent } from "react";
 import {
   LuBedDouble,
+  LuCamera,
   LuCar,
   LuCheck,
   LuChevronLeft,
@@ -14,11 +15,13 @@ import {
   LuMapPin,
   LuNavigation,
   LuPlane,
+  LuPlay,
+  LuSearch,
   LuShield,
   LuTrainFront,
   LuX,
 } from "react-icons/lu";
-import { DayBackup, HotelPick, TimelineStep } from "@/data/chinaItineraryData";
+import { DayBackup, HotelPick, TimelineStep, VideoPreview } from "@/data/chinaItineraryData";
 import { formatTransitDuration, isUtilityStep } from "@/lib/formatTransit";
 import {
   isPlaceholderSavedPlace,
@@ -78,6 +81,83 @@ function nonDuplicateRouteDetail(hop: NonNullable<TimelineStep["transitToNext"]>
   if (primary && detail.toLowerCase().includes(primary)) return null;
   if (primary && primary.includes(detail.toLowerCase())) return null;
   return detail;
+}
+
+function VideoPreviewStrip({ items }: { items?: VideoPreview[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="space-y-2">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--it-muted)]">
+        Video Previews
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        {items.map((vid, idx) => {
+          const isDirect = !vid.isSearch;
+          return (
+            <a
+              key={`${vid.url}-${idx}`}
+              href={vid.url}
+              target="_blank"
+              rel="noreferrer"
+              className={`inline-flex min-h-[34px] max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors ${
+                isDirect
+                  ? "border-[var(--it-accent)]/30 bg-[var(--it-soft)] text-[var(--it-accent)] hover:border-[var(--it-accent)]"
+                  : "border-[var(--it-border)] bg-[var(--it-bg)] text-[var(--it-ink)] hover:border-[var(--it-ink)]"
+              }`}
+            >
+              {isDirect ? (
+                <LuPlay className="h-3 w-3 shrink-0" aria-hidden="true" />
+              ) : (
+                <LuSearch className="h-3 w-3 shrink-0 text-[var(--it-muted)]" aria-hidden="true" />
+              )}
+              <span className="truncate">{vid.label}</span>
+              <LuExternalLink className="h-2.5 w-2.5 shrink-0 opacity-60" aria-hidden="true" />
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ShotListCard({
+  shotList,
+  lookForNote,
+}: {
+  shotList?: string[];
+  lookForNote?: string;
+}) {
+  if ((!shotList || shotList.length === 0) && !lookForNote) return null;
+  return (
+    <div className="space-y-3">
+      {lookForNote ? (
+        <div className="rounded-[12px] border border-[var(--it-border)] bg-[var(--it-bg)] p-3 text-xs leading-relaxed text-[var(--it-ink)]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--it-accent)]">
+            Look For / Skip
+          </p>
+          <p className="mt-1">{lookForNote}</p>
+        </div>
+      ) : null}
+      {shotList && shotList.length > 0 ? (
+        <div className="rounded-[12px] border border-[var(--it-border)] bg-[var(--it-surface)] p-3 text-xs">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--it-muted)]">
+            <LuCamera className="h-3.5 w-3.5" aria-hidden="true" />
+            What to expect / Gallery shots
+          </p>
+          <ul className="mt-2 space-y-1.5 leading-relaxed text-[var(--it-ink)]">
+            {shotList.map((shot, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--it-soft)] text-[10px] font-bold text-[var(--it-accent)]">
+                  {idx + 1}
+                </span>
+                <span>{shot}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 /**
@@ -467,6 +547,8 @@ export default function SpotDetailSheet({
                         </div>
                       ) : null}
 
+                      <VideoPreviewStrip items={stepItem.videoPreviews} />
+
                       <a
                         href={appleMapsHref}
                         target="_blank"
@@ -560,6 +642,10 @@ export default function SpotDetailSheet({
                         </p>
                         <p className="mt-1.5">{stepItem.notes || stepItem.winterTip}</p>
                       </div>
+                      <ShotListCard
+                        shotList={stepItem.shotList}
+                        lookForNote={stepItem.lookForNote}
+                      />
                       {stepItem.halalStatus !== "n/a" ? (
                         <p className="rounded-[12px] bg-[var(--it-terra-soft)] p-3 text-[var(--it-ink)]">
                           <strong className="font-semibold text-[var(--it-terra)]">
@@ -586,6 +672,11 @@ export default function SpotDetailSheet({
                       </p>
                     </div>
                   </div>
+                  <VideoPreviewStrip items={current.item.videoPreviews} />
+                  <ShotListCard
+                    shotList={current.item.shotList}
+                    lookForNote={current.item.lookForNote}
+                  />
                   <a
                     href={appleMapsHref}
                     target="_blank"
@@ -683,6 +774,11 @@ export default function SpotDetailSheet({
                   <p className="rounded-[12px] bg-[var(--it-soft)] p-3 leading-relaxed text-[var(--it-ink)]">
                     {current.item.notes}
                   </p>
+                  <VideoPreviewStrip items={current.item.videoPreviews} />
+                  <ShotListCard
+                    shotList={current.item.shotList}
+                    lookForNote={current.item.lookForNote}
+                  />
                 </div>
               ) : null}
             </div>

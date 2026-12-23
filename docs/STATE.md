@@ -3,8 +3,8 @@
 Updated: 2026-12-23
 
 ## Now
-- Task: Completed Phases 1–4 mobile editorial redesign of `/itinerary` (`Fraunces` + warm linen palette, bottom nav, hairline timeline + `StepOptionsSheet`, Spot Detail sheet, warm-paper MapLibre Positron + fixed pin offset and preview card overflow) and Chengdu Master Spot Plan sync (`savedReelsPlaces.json` 32 -> 30, `CHENGDU_CURRENT_SPLIT.csv` 85 rows).
-- Verified: `npm run verify` (`PASS tsc`, `PASS legal`, 0 design errors in touched files; 12 pre-existing errors untouched), `npm run build` (28/28 routes). Uncommitted locally on `main` above `4e669ee`.
+- Task: Wired `China 2027 Photo & Video Preview Gallery` (22 Chengdu Day 1–3 steps, swaps, nearby spots, and Kaiman 51F) into [chinaItineraryData.ts](file:///c:/xampp/htdocs/portfolio-dashboard/src/data/chinaItineraryData.ts) and [SpotDetailSheet.tsx](file:///c:/xampp/htdocs/portfolio-dashboard/src/components/itinerary/SpotDetailSheet.tsx) (`videoPreviews`, `shotList`, `lookForNote`).
+- Verified: `npm run verify` (`PASS tsc`, `PASS legal`, 0 design errors in touched files; 12 pre-existing errors untouched). Uncommitted locally on `main` above `24644cb` (Chongqing/Yunnan rows still pending in the doc).
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

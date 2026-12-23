@@ -36,6 +36,13 @@ export interface TransitHop {
   shortInstruction?: string;
 }
 
+export interface VideoPreview {
+  platform: "youtube" | "tiktok";
+  label: string;
+  url: string;
+  isSearch?: boolean;
+}
+
 export interface TimelineStep {
   id: string;
   timeSlot: string;
@@ -53,6 +60,9 @@ export interface TimelineStep {
   visualMode?: "photo" | "icon";
   swaps?: DayBackup[];
   nearbySpots?: DayBackup[];
+  videoPreviews?: VideoPreview[];
+  shotList?: string[];
+  lookForNote?: string;
 }
 
 export interface DayBackup {
@@ -64,6 +74,9 @@ export interface DayBackup {
   image: string;
   images: string[];
   category?: "food" | "cafe" | "shopping" | "sight" | "activity";
+  videoPreviews?: VideoPreview[];
+  shotList?: string[];
+  lookForNote?: string;
 }
 
 export interface ItineraryDay {
@@ -89,6 +102,9 @@ export interface HotelPick {
   bookingRef?: string;
   image: string;
   images: string[];
+  videoPreviews?: VideoPreview[];
+  shotList?: string[];
+  lookForNote?: string;
 }
 
 export interface RegionInfo {
@@ -267,7 +283,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chengdu-taikooli.jpg",
             "/itinerary/images/chengdu-taikooli-2.jpg",
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Kaiman 51F",
+              "url": "https://www.tiktok.com/search?q=Kaiman%20hotel%20Chengdu%2051F%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E5%87%AF%E7%BC%A6%E9%AB%98%E7%A9%BA%E9%85%92%E5%BA%97",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: High-altitude stays",
+              "url": "https://www.youtube.com/results?search_query=Chengdu%20high%20altitude%20hotel%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E9%AB%98%E7%A9%BA%E9%85%92%E5%BA%97%E5%A4%AA%E5%8F%A4%E9%87%8C%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "51F floor-to-ceiling twilight skyline view facing Taikoo Li & IFS.",
+            "Minimalist warm-lit bedroom framing the window wall.",
+            "Langyu Building lobby & elevator bank arrival context."
+          ],
+          lookForNote: "Confirm front-desk parcel storage for pre-shipped watches at check-in; skip street-level touts outside Langyu Bldg.",
+},
         {
           name: "Tianfu Square / People's Park Area (Backup Zone)",
           chineseName: "天府广场 / 人民公园",
@@ -461,7 +497,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Reception sits on 51F, Unit 1, Langyu Building, No. 3 Dacisi Rd. Shower, unpack, and check front desk for any pre-shipped Chinese watch parcels.",
           image: "/itinerary/images/gen-kaiman-51f.jpg",
           images: ["/itinerary/images/gen-kaiman-51f.jpg", "/itinerary/images/chengdu-hotel-1.jpg"],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Kaiman 51F",
+              "url": "https://www.tiktok.com/search?q=Kaiman%20hotel%20Chengdu%2051F%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E5%87%AF%E7%BC%A6%E9%AB%98%E7%A9%BA%E9%85%92%E5%BA%97",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: High-altitude stays",
+              "url": "https://www.youtube.com/results?search_query=Chengdu%20high%20altitude%20hotel%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E9%AB%98%E7%A9%BA%E9%85%92%E5%BA%97%E5%A4%AA%E5%8F%A4%E9%87%8C%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "51F floor-to-ceiling twilight skyline view facing Taikoo Li & IFS.",
+            "Minimalist warm-lit bedroom framing the window wall.",
+            "Langyu Building lobby & elevator bank arrival context."
+          ],
+          lookForNote: "Confirm front-desk parcel storage for pre-shipped watches at check-in; skip street-level touts outside Langyu Bldg.",
+},
         {
           id: "d1-s3",
           timeSlot: "16:50–18:30",
@@ -493,7 +549,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "Use ONLY for 30-min clear lenses (from ¥399) or JINS SWITCH magnetic clip-ons. Skip JINS for photochromic (7–14 day order).",
               image: "/itinerary/images/chengdu-taikooli.jpg",
               images: ["/itinerary/images/chengdu-taikooli.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: JINS Taikoo Li",
+                  "url": "https://www.tiktok.com/search?q=JINS%20Chengdu%20Taikoo%20Li%20glasses%20%E6%88%90%E9%83%BD%E5%A4%AA%E5%8F%A4%E9%87%8CJINS%E9%85%8D%E9%95%9C",
+                  "isSearch": true
+                },
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: JINS SWITCH",
+                  "url": "https://www.youtube.com/results?search_query=JINS%20Switch%20glasses%20China%20optical%20%E7%9D%9B%E5%A7%BF%E7%A3%81%E5%90%B8%E5%A2%A8%E9%95%9C%20%23shorts",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Minimalist wood display tables with JINS SWITCH frames + magnetic clip-ons.",
+                "Clean in-store lens edging bar & bright Taikoo Li courtyard storefront.",
+                "Baodao Optical clinical refraction counter & branded lens display."
+              ],
+              lookForNote: "Skip JINS for photochromic (7–14 day special order); use only for 30-min clear lenses (from ¥399) or JINS SWITCH magnetic clip-ons.",
+},
             {
               id: "d1-s3-swap-baodao",
               title: "Baodao & Jingyi Optical",
@@ -515,7 +591,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "Quiet-gorpcore waterproof shells, nylon pants, and trail shoes.",
               image: "/itinerary/images/chengdu-taikooli-2.jpg",
               images: ["/itinerary/images/chengdu-taikooli-2.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: Anta & Pelliot",
+                  "url": "https://www.youtube.com/results?search_query=Chengdu%20Chunxi%20Road%20shopping%20Anta%20Pelliot%20%E6%98%A5%E7%86%99%E8%B7%AF%E6%88%B7%E5%A4%96%E4%B9%9D%E9%BE%99%E5%B9%BF%E5%9C%BA%20%23shorts",
+                  "isSearch": true
+                },
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Chunxi outdoor",
+                  "url": "https://www.tiktok.com/search?q=Chengdu%20Anta%20ARENA%20Pelliot%20gorpcore%20shopping",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Gorpcore technical shells, windbreakers & trail packs on Anta ARENA / Pelliot racks.",
+                "Waterproof 3L–7L slings & lightweight nylon hiking pants.",
+                "Multi-story neon Chunxi pedestrian street facade."
+              ],
+              lookForNote: "Try on shells over a hoodie since Chinese sizing often runs 1 size slim.",
+},
             {
               id: "d1-s3-n2",
               title: "Kowloon Plaza (4F–5F Menswear)",
@@ -525,7 +621,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "Skip lower floors; head straight up to 4F–5F for affordable washed wide-leg denim and hoodies.",
               image: "/itinerary/images/chengdu-taikooli-3.jpg",
               images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Kowloon Plaza",
+                  "url": "https://www.tiktok.com/search?q=Chengdu%20Kowloon%20Plaza%20menswear%20shopping%20%E6%88%90%E9%83%BD%E4%B9%9D%E9%BE%99%E5%B9%BF%E5%9C%BA%E7%94%B7%E8%A3%85",
+                  "isSearch": true
+                },
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: Kowloon 4F–5F",
+                  "url": "https://www.youtube.com/results?search_query=Chengdu%20Kowloon%20Plaza%20menswear%20shopping%20%E6%88%90%E9%83%BD%E4%B9%9D%E9%BE%99%E5%B9%BF%E5%9C%BA%E7%94%B7%E8%A3%85%20%23shorts",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Dense 4F–5F menswear stalls with boxy hoodies, cargos & wide denim.",
+                "Washed vintage-style tees, zip hoodies & workwear jackets on open racks.",
+                "Kowloon Plaza multi-story facade off Chunxi Rd."
+              ],
+              lookForNote: "Go straight to 4F–5F at Kowloon Plaza for menswear; skip lower floors.",
+},
             {
               id: "d1-s3-n3",
               title: "Fang Suo Commune Bookstore",
@@ -537,7 +653,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-zhongshuge.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Ciniao Optical",
+              "url": "https://www.tiktok.com/search?q=Ciniao%20Optical%20Chengdu%20glasses%20%E6%88%90%E9%83%BD%E5%88%BA%E9%B8%9F%E7%9C%BC%E9%95%9C%E9%85%8D%E9%95%9C",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Upstairs optical",
+              "url": "https://www.youtube.com/results?search_query=Chengdu%20upstairs%20optical%20shop%20glasses%20%E6%88%90%E9%83%BD%E5%86%99%E5%AD%97%E6%A5%BC%E7%9C%BC%E9%95%9C%E5%BA%97%E5%88%BA%E9%B8%9F%20%23shorts",
+              "isSearch": true
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Kowloon Plaza",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20Kowloon%20Plaza%20menswear%20shopping%20%E6%88%90%E9%83%BD%E4%B9%9D%E9%BE%99%E5%B9%BF%E5%9C%BA%E7%94%B7%E8%A3%85",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Upstairs optical studio wall racks (500+ titanium, acetate & thin-rim frames).",
+            "Refraction room & Zeiss/Essilor sealed lens packet (片袋) verification.",
+            "Anta ARENA / Pelliot gorpcore shells & First City Bldg B 25F studio entrance."
+          ],
+          lookForNote: "Closes strictly at 20:00. Bring Oslo prescription + PD, ask for grey 现片 ready by Jan 14, and confirm SF Express (顺丰) backup to S·island Chongqing.",
+},
         {
           id: "d1-s4",
           timeSlot: "18:40–20:00",
@@ -567,7 +709,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "100% halal comfort backup right in Taikoo Li if you want zero spice after landing.",
               image: "/itinerary/images/chengdu-halal-lamb.jpg",
               images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: The Sultan Halal",
+                  "url": "https://www.tiktok.com/search?q=The%20Sultan%20Turkish%20restaurant%20Chengdu%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E8%8B%8F%E5%9D%A6%E5%9C%9F%E8%80%B3%E5%85%B6%E9%A4%90%E5%8E%85",
+                  "isSearch": true
+                },
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: The Sultan Chengdu",
+                  "url": "https://www.youtube.com/results?search_query=The%20Sultan%20halal%20restaurant%20Chengdu%20%E6%88%90%E9%83%BD%E5%A4%AA%E5%8F%A4%E9%87%8C%E6%B8%85%E7%9C%9F%E9%A4%90%E5%8E%85%E8%8B%8F%E5%9D%A6%20%23shorts",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Sizzling charcoal-grilled lamb & beef Adana kebab platter with charred peppers.",
+                "Warm blistered balloon flatbread with hummus & baba ganoush mezze.",
+                "Lantern-lit patterned booth interior overlooking Taikoo Li rooftops."
+              ],
+              lookForNote: "100% halal safe harbor steps from Kaiman if Sichuan spice fatigue hits; request a terrace or window table in the evening.",
+},
             {
               id: "d1-s4-swap-lanzhou",
               title: "Lanzhou Halal Beef Lamian",
@@ -591,7 +753,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Kaojiang (Glen & Jessie)",
+              "url": "https://www.youtube.com/watch?v=4PKab2ng-LY",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Spicy Kaoyu (Tora's World)",
+              "url": "https://www.youtube.com/watch?v=_bKNRv_sfb8",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Kaojiang IFS",
+              "url": "https://www.tiktok.com/search?q=Kaojiang%20grilled%20fish%20Chengdu%20IFS%20%E6%88%90%E9%83%BD%E7%83%A4%E5%8C%A0%E9%BA%BB%E8%BE%A3%E7%83%A4%E9%B1%BC",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Bubbling whole grilled sea bass in green-pepper (青花椒) or mala broth with black tofu pudding (黑豆花).",
+            "Caramelized cheese sweet potato (芝士烤红薯) side dish.",
+            "Dark brick-and-neon dining room with cat motif & lively booth seating."
+          ],
+          lookForNote: "Order green-pepper (青花椒) or mala sea bass with black tofu pudding (pork-free). Dodge peak 19:00 queues via an early online ticket or The Atrium 3F branch.",
+},
         {
           id: "d1-s5",
           timeSlot: "20:15–21:30",
@@ -616,7 +804,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/spot-iirice-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Anshun Night (Harivox17)",
+              "url": "https://www.youtube.com/watch?v=ylpbTc_cHaU",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Anshun Night (ChinaWalaVlog)",
+              "url": "https://www.youtube.com/watch?v=5TmHZsqUIbM",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Anshun Bridge",
+              "url": "https://www.tiktok.com/search?q=Anshun%20Covered%20Bridge%20Chengdu%20night%20%E6%88%90%E9%83%BD%E5%AE%89%E9%A1%BA%E5%BB%8A%E6%A1%A5%E5%A4%9C%E6%99%AF",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Blue-hour wide shot from Jin River south bank capturing golden bridge reflections (19:30–21:30).",
+            "Close-up of carved Qing-style upturned eaves & warm red lanterns.",
+            "Calm riverside promenade walk from Dongmen Bridge toward the bridge."
+          ],
+          lookForNote: "Shoot from the downstream riverbank walkway for full reflection symmetry; skip paying for the overpriced bridge restaurant inside.",
+},
       ],
       dayBackups: [
         {
@@ -680,7 +894,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "Cozy independent pour-over counter tucked off Daci Temple.",
               image: "/itinerary/images/spot-chuan-na-2.jpg",
               images: ["/itinerary/images/spot-chuan-na-2.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Chengdu Cafes Ep 1 (SG Nomad)",
+                  "url": "https://www.youtube.com/watch?v=VSQeQBVGVa4",
+                  "isSearch": false
+                },
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Tangba St cafes",
+                  "url": "https://www.tiktok.com/search?q=Chengdu%20Tangba%20Street%20cafes%20Mondoli%20%E6%88%90%E9%83%BD%E9%95%97%E9%92%AF%E8%A1%97%E5%92%96%E5%95%A1%E9%A6%86",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Specialty pour-over brewed in moody dark-wood & minimalist concrete interior.",
+                "Compact counter seating tucked off Tangba / Zhongdao St.",
+                "Leafy low-rise alleyway storefront view at mid-morning."
+              ],
+              lookForNote: "Chuan Na Fang Hai & The Burrow Co sit steps apart on Zhongdao St.",
+},
             {
               id: "d2-s1-n2",
               title: "Mondoli Cafe (Butter Dirty)",
@@ -690,9 +924,61 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               notes: "Signature Butter Dirty coffee by day, relaxed cocktails at night.",
               image: "/itinerary/images/saved-cafe-1.jpg",
               images: ["/itinerary/images/saved-cafe-1.jpg"],
-            },
+                          videoPreviews: [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Mondoli Preview (SG Nomad)",
+                  "url": "https://www.youtube.com/watch?v=X1ueL3mrfyk",
+                  "isSearch": false
+                },
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Mondoli Chengdu",
+                  "url": "https://www.tiktok.com/search?q=Mondoli%20cafe%20Chengdu%20Butter%20Dirty%20%E6%88%90%E9%83%BDMondoli%E5%92%96%E5%95%A1",
+                  "isSearch": true
+                }
+              ],
+              shotList: [
+                "Signature Butter Dirty espresso in amber-lit bar setting.",
+                "Antique curios & warm wood interior at 天仙桥南路8号附10号.",
+                "Quiet Tangba-adjacent corner storefront."
+              ],
+              lookForNote: "Hit Mondoli after 13:00 for Butter Dirty espresso or relaxed evening drinks.",
+},
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Daci Tea House (Sam City Life)",
+              "url": "https://www.youtube.com/watch?v=Kl-9mlhRjME",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Daci Temple Walk",
+              "url": "https://www.youtube.com/watch?v=OVQSgFSJ030",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Chengdu Cafes Ep 1 (SG Nomad)",
+              "url": "https://www.youtube.com/watch?v=VSQeQBVGVa4",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Mondoli Preview (SG Nomad)",
+              "url": "https://www.youtube.com/watch?v=X1ueL3mrfyk",
+              "isSearch": false
+            }
+          ],
+          shotList: [
+            "Morning light (09:00–10:00) on vermilion Daci Temple walls framed by Taikoo Li glass towers.",
+            "Traditional bamboo chair, lidded 盖碗 jasmine tea & incense haze under ancient trees.",
+            "Tangba St dark-wood/concrete cafe interiors & Butter Dirty espresso at Mondoli."
+          ],
+          lookForNote: "Go before 10:00 for quiet light; order jasmine/Sanhua tea + vegetarian tofu pudding (豆花), and skip Taikoo Li chain coffee right outside.",
+},
         {
           id: "d2-s2",
           timeSlot: "10:30–12:15",
@@ -734,7 +1020,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/saved-bakery-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Residential Vintage (Sunny Back)",
+              "url": "https://www.youtube.com/watch?v=-LCXNxN-xxI",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: The Atrium",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20The%20Atrium%20BADMARKET%20BASEMENT%20FG%20%E6%88%90%E9%83%BD%E6%99%B6%E8%9E%8D%E6%B1%87%E9%80%9B%E8%A1%97",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Dachuan Lane",
+              "url": "https://www.youtube.com/results?search_query=Dachuan%20Lane%20Chengdu%20street%20walk%20%E6%88%90%E9%83%BD%E5%A4%A7%E5%B7%9D%E5%B7%B7%E9%80%9B%E8%A1%97%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Boxy graphic tees, oversized sweats & workwear racks inside BASEMENT FG + BADMARKET totes.",
+            "Dense worn leather jackets, structured wool coats & shoulder bags in residential vintage units.",
+            "Dachuan Lane indie racks (cropped jackets, cotton trousers, silver rings) along the Jin River."
+          ],
+          lookForNote: "Check Unit 1 (BAR APRIKO) & ¥10–¥99 bins; inspect zippers on vintage leather. Skip HARMAY unless grabbing travel minis. Most Dachuan doors open after 11:00–12:00.",
+},
         {
           id: "d2-s3",
           timeSlot: "12:15–13:30",
@@ -754,7 +1066,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Order Kung Pao Shrimp with Eggplant, Water-Boiled Fish/Beef, and Leshan Sweet-Skin Duck. Confirm strictly no pork, no lard (不要猪肉，不要猪油).",
           image: "/itinerary/images/chengdu-sichuan-food-3.jpg",
           images: ["/itinerary/images/chengdu-sichuan-food-3.jpg", "/itinerary/images/chengdu-mapo-tofu.jpg"],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Ma Wang Zi",
+              "url": "https://www.tiktok.com/search?q=Ma%20Wang%20Zi%20Chengdu%20Michelin%20Sichuan%20%E6%88%90%E9%83%BD%E9%A9%AC%E6%97%BA%E5%AD%90%E5%B7%9D%E5%B0%8F%E9%A6%86",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Ma Wang Zi",
+              "url": "https://www.youtube.com/results?search_query=Ma%20Wang%20Zi%20Chengdu%20Taikoo%20Li%20%E6%88%90%E9%83%BD%E9%A9%AC%E6%97%BA%E5%AD%90%E5%A4%AA%E5%8F%A4%E9%87%8C%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Glossy Kung Pao Shrimp with Eggplant (宫保茄香虾球) with roasted peanuts & dried chilies.",
+            "Crispy amber Leshan Sweet-Skin Duck (乐山甜皮鸭) or sizzling Water-Boiled Beef/Fish.",
+            "Warm wood-paneled Michelin-star Sichuan dining hall & bustling open-kitchen glow."
+          ],
+          lookForNote: "Show 不要猪肉，不要猪油 when ordering (skip pork blood curd & pork ribs); join the queue before 12:00 or right at 17:00 to dodge 60-min waits.",
+},
         {
           id: "d2-s4",
           timeSlot: "13:45–17:30",
@@ -786,7 +1118,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/saved-cafe-2.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Dongjiao Memory (Yulia Nikitina)",
+              "url": "https://www.youtube.com/watch?v=osGBuRmMyqM",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Dongjiao Highlights (Happy Cab)",
+              "url": "https://www.youtube.com/watch?v=owS6OKDWonE",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: MixC Gear",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20MixC%20Kailas%20Decathlon%20MH500%20%E6%88%90%E9%83%BD%E4%B8%87%E8%B1%A1%E5%9F%8E%E5%87%AF%E4%B9%90%E7%9F%B3%E8%BF%AA%E5%8D%A1%E4%BE%AC",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Oversized boxy denim, heavy knitwear & crossbodies at Crying Center, 1807 (Bldg 32) & STAHOOD.",
+            "1950s red-brick factory interiors, steel trusses, OldSpeak coffee & \"成都\" brick mural.",
+            "The MixC: Decathlon B1 MH500 shells, Kailas Rock Space (Phase 2 B-101) & Carhartt WIP canvas."
+          ],
+          lookForNote: "Prioritize Bldg 32 (1807), Crying Center & STAHOOD; shoot side alleys if the mural is crowded. At MixC go straight to B1 (Decathlon MH500) & Phase 2 B-101 (Kailas); skip ground-floor luxury wings.",
+},
         {
           id: "d2-s5",
           timeSlot: "18:00–19:30",
@@ -818,7 +1176,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-hotel-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Hot Pepper Foot Spa (15:49)",
+              "url": "https://www.youtube.com/watch?v=uc-kf1iySq0",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Triple Major",
+              "url": "https://www.tiktok.com/search?q=Triple%20Major%20Chengdu%20menswear%20%E6%88%90%E9%83%BDTriple%20Major%E9%9D%92%E8%8E%B2%E4%B8%8A%E8%A1%97",
+              "isSearch": true
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Le Xiaotui",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20spicy%20foot%20massage%20Le%20Xiaotui%20%E6%88%90%E9%83%BD%E4%B9%90%E5%B0%8F%E8%85%BF%E8%BE%A3%E6%A4%92%E6%B3%A1%E8%84%9A",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Triple Major minimalist menswear rails (boxy wool coats, wide pleated trousers, mfpen pieces).",
+            "Steaming wooden foot-soak bucket infused with whole red chilies, Sichuan peppercorns & herbs.",
+            "Cozy dim-lit Le Xiaotui recliner suite with covered-bowl tea tray on 6F Silver Stone Plaza."
+          ],
+          lookForNote: "Triple Major runs ~14:00–20:00. At Le Xiaotui ask for medium pressure (中等力度) on calves; skip add-on upsells and stick to the 60-min chili-herb soak + massage.",
+},
         {
           id: "d2-s6",
           timeSlot: "19:45–22:00",
@@ -845,7 +1229,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-jinli-3.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Junky's Garage (24:29)",
+              "url": "https://www.youtube.com/watch?v=uc-kf1iySq0",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Junky's Garage",
+              "url": "https://www.tiktok.com/search?q=Junky's%20Garage%20Chengdu%20cyberpunk%20bar%20%E6%88%90%E9%83%BD%E7%A0%B4%E7%83%82%E8%BD%A6%E5%BA%93%E9%85%92%E5%90%A7",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Junky's Garage",
+              "url": "https://www.youtube.com/results?search_query=Junky's%20Garage%20Chengdu%20hidden%20bar%20%E6%88%90%E9%83%BD%E7%A0%B4%E7%83%82%E8%BD%A6%E5%BA%93%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Junky's Garage blinking upcycled cyberpunk interior & ceiling espresso rig.",
+            "Warm 40-year-old vintage wood & vinyl speakers inside the hidden Japanese Jazz Kissa (or Ralph's Bar).",
+            "Unassuming Taikoo Li side-alley residential gate entrance (中纱帽街) with flashing arrow."
+          ],
+          lookForNote: "Enter the residential gate beside Taikoo Li and turn right at the 2nd intersection. At Ralph's Bar order a Sichuan-spiced cocktail or mocktail. Don't miss the 21:00 CST snow mountain alarm.",
+},
       ],
       dayBackups: [
         {
@@ -951,7 +1361,39 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Heming Teahouse (Asia Odyssey)",
+              "url": "https://www.youtube.com/watch?v=0n0rqjFu8dg",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Kungfu Tea (Prasetyo)",
+              "url": "https://www.youtube.com/watch?v=nvFs31lhn-8",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Cell Aging* Fit Check (Tommi)",
+              "url": "https://www.youtube.com/watch?v=pJSNGrDcz_8",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Kuanzhai Tip (Uncle Li)",
+              "url": "https://www.youtube.com/watch?v=1iAqlyZBWzI",
+              "isSearch": false
+            }
+          ],
+          shotList: [
+            "Pre-09:00 sun over People's Park lake, bamboo chairs & bronze kettle kungfu tea pour at Heming.",
+            "Citang St Cell Aging* boxy neutral knits, cropped outerwear & historic red-wall Patagonia.",
+            "Quiet morning gray-brick perspective down Kuanzhai's calmer Jingxiang (井巷子) lane."
+          ],
+          lookForNote: "Arrive Heming before 09:00 (order ¥18–30 jasmine tea; skip minced-meat dim sum). Cap Kuanzhai at 25m via Jingxiang lane; skip alley snack stalls (lard risk).",
+},
         {
           id: "d3-s2",
           timeSlot: "12:00–13:15",
@@ -983,7 +1425,39 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/spot-sanyang-noodles-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Halal Guide (Lee)",
+              "url": "https://www.youtube.com/watch?v=_pq-ilFV9FA",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Halal Finds (Foodie Lovers)",
+              "url": "https://www.youtube.com/watch?v=epEQlNoJSm0",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Halal Streets (chengdu-tour)",
+              "url": "https://www.youtube.com/watch?v=WNw_H4VLx_A",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Tianfanglou",
+              "url": "https://www.tiktok.com/search?q=Tianfanglou%20halal%20Chengdu%20Qingyang%20%E6%88%90%E9%83%BD%E5%A4%A9%E6%96%B9%E6%A5%BC%E6%B8%85%E7%9C%9F%E9%A4%90%E5%8E%85",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Crisp-edged roasted halal lamb chops (烤羊排) dusted in cumin & chili at Tianfanglou.",
+            "Bamboo steamers of powder-steamed beef (粉蒸牛肉) & flaky crispy beef pie at Huangchengba.",
+            "Classic green-and-gold 清真 neighborhood dining halls filled with local regulars."
+          ],
+          lookForNote: "100% halal (zero pork/lard). Arrive around 12:00 at Tianfanglou (No. 6–8 Xiyu St) or Huangchengba (No. 51 Sangui Qianjie) before lunch rush.",
+},
         {
           id: "d3-s3",
           timeSlot: "13:35–16:45",
@@ -1035,7 +1509,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/saved-bakery-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Yulin Hidden Gems (Phoebe)",
+              "url": "https://www.youtube.com/watch?v=hqsr8szGfzY",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Yulin Wet Market (Uncle Li)",
+              "url": "https://www.youtube.com/watch?v=woBXThNXUQM",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Fanghua vintage",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20Yulin%20Fanghua%20Street%20vintage%20shopping%20%E6%88%90%E9%83%BD%E8%8A%B3%E5%8D%8E%E8%A1%97%E7%8E%89%E6%9E%97%E5%8F%A4%E7%9D%80",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Play Vintage & ROCKHOUSE denim/workwear racks + minimalist concrete Special By Side (墟).",
+            "Yulin Market scissors-cut fried potatoes (剪刀土豆, no sausage) + Yindou Shifu coffee.",
+            "Afternoon sun at Yinshuicun suspended timber table, Nautilus Co., or Yinshanxiuxing Teahouse."
+          ],
+          lookForNote: "Indie shops open 13:00–14:00 (afternoon loop). At Yulin potato stall always say 不要火腿肠 (no sausage) to stay pork-free; skip novelty lattes for clean Yunnan pour-over.",
+},
         {
           id: "d3-s4",
           timeSlot: "17:00–19:00",
@@ -1055,7 +1555,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Hard cutoff: Ciniao Optical closes strictly at 20:00 (confirm SF Express tracking to S·island Chongqing if delayed). Collect watch parcels at Kaiman 51F, final Core sweep, early dinner (Ma Wang Zi 17:00, Kaojiang, or The Sultan).",
           image: "/itinerary/images/gen-kaiman-51f.jpg",
           images: ["/itinerary/images/gen-kaiman-51f.jpg", "/itinerary/images/chengdu-taikooli-2.jpg"],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Ciniao Optical",
+              "url": "https://www.tiktok.com/search?q=Ciniao%20Optical%20Chengdu%20glasses%20%E6%88%90%E9%83%BD%E5%88%BA%E9%B8%9F%E7%9C%BC%E9%95%9C%E9%85%8D%E9%95%9C",
+              "isSearch": true
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Ma Wang Zi",
+              "url": "https://www.tiktok.com/search?q=Ma%20Wang%20Zi%20Chengdu%20Michelin%20Sichuan%20%E6%88%90%E9%83%BD%E9%A9%AC%E6%97%BA%E5%AD%90%E5%B7%9D%E5%B0%8F%E9%A6%86",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Final prescription glasses pickup & sealed Zeiss/Essilor lens packet check at Ciniao 25F.",
+            "Front-desk watch parcel collection check inside Langyu Bldg / Kaiman 51F.",
+            "Early pork-free dinner window at Ma Wang Zi (17:00) or The Sultan."
+          ],
+          lookForNote: "Hard cutoff: Ciniao Optical closes strictly at 20:00. Confirm SF Express tracking to S·island Chongqing if delayed.",
+},
         {
           id: "d3-s5",
           timeSlot: "19:30–21:30",
@@ -1080,7 +1600,33 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               images: ["/itinerary/images/chengdu-hotel-1.jpg"],
             },
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "youtube",
+              "label": "Watch: Shufeng Yayun (Teh Han Lin)",
+              "url": "https://www.youtube.com/watch?v=Pn80MvG59Qw",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Opera Clips (Teh Han Lin)",
+              "url": "https://www.youtube.com/watch?v=xPJseMyhD7Y",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Sichuan Opera",
+              "url": "https://www.tiktok.com/search?q=Shufengyayun%20Sichuan%20Opera%20Chengdu%20face%20changing%20%E6%88%90%E9%83%BD%E8%9C%80%E9%A3%8E%E9%9B%85%E9%9F%B5%E5%B7%9D%E5%89%A7%E5%8F%98%E8%84%B8",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "Dramatic mid-action Bian Lian (变脸) face-changing & fire-spitting under red stage lights (20:00).",
+            "Backstage traditional opera makeup/costume prep & hand-shadow puppetry detail.",
+            "Historic wooden open-air courtyard teahouse seating with bamboo chairs & lanterns."
+          ],
+          lookForNote: "Arrive by 19:30 for the 20:00 show to catch backstage makeup and tea. Skip pricey VIP packages — standard / Zone A courtyard seats have great sightlines.",
+},
       ],
       dayBackups: [
         {
