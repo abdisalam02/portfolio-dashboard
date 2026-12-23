@@ -13,12 +13,11 @@ export interface MapClusterPreset {
  */
 export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
   chengdu: [
-    { id: "all", label: "All Chengdu", center: [103.95, 30.78], zoom: 9.2, pitch: 0 },
-    { id: "core", label: "Core & Taikoo Li", center: [104.083, 30.652], zoom: 14.6, pitch: 35 },
-    { id: "east", label: "East: Dongjiao & MixC", center: [104.119, 30.659], zoom: 13.8, pitch: 25 },
-    { id: "west", label: "West: Kuanzhai & Opera", center: [104.048, 30.661], zoom: 13.5, pitch: 20 },
-    { id: "south", label: "South: Yulin / SKP", center: [104.063, 30.585], zoom: 12.0, pitch: 30 },
-    { id: "dujiangyan", label: "Dujiangyan & Pandas", center: [103.625, 31.002], zoom: 12.3, pitch: 15 },
+    { id: "all", label: "Urban Chengdu", center: [104.075, 30.654], zoom: 12.6, pitch: 0 },
+    { id: "core", label: "Taikoo Li", center: [104.083, 30.653], zoom: 15.0, pitch: 0 },
+    { id: "east", label: "Dongjiao & MixC", center: [104.119, 30.659], zoom: 13.8, pitch: 0 },
+    { id: "west", label: "West & Citang", center: [104.053, 30.662], zoom: 14.0, pitch: 0 },
+    { id: "yulin", label: "Yulin", center: [104.056, 30.633], zoom: 14.2, pitch: 0 },
   ],
   chongqing: [
     { id: "all", label: "All Chongqing", center: [107.15, 29.5], zoom: 8.3, pitch: 0 },
@@ -40,26 +39,26 @@ export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
  * Amap deep links still search by chineseName so GCJ-02 offset never affects ride-hailing.
  */
 export const STEP_COORDS: Record<string, [number, number]> = {
-  // Chengdu Day 1
+  // Chengdu Day 1 (WGS-84; d1-s1 TFU shown as edge chip on map)
   "d1-s1": [104.4413, 30.3125],
   "d1-s2": [104.0835, 30.6542],
   "d1-s3": [104.0762, 30.6548],
   "d1-s4": [104.0805, 30.6552],
   "d1-s5": [104.0885, 30.6438],
 
-  // Chengdu Day 2 (Core & East Loop -> South Show & Lights)
-  "d2-s1": [104.0846, 30.6512],
-  "d2-s2": [104.0840, 30.6520],
-  "d2-s3": [104.1228, 30.6685],
-  "d2-s4": [104.0472, 30.5508],
-  "d2-s5": [104.0695, 30.5808],
-  "d2-s6": [104.0715, 30.5698],
+  // Chengdu Day 2 (Core -> East Creative -> Core Night)
+  "d2-s1": [104.0833, 30.6531],
+  "d2-s2": [104.0846, 30.6512],
+  "d2-s3": [104.0840, 30.6520],
+  "d2-s4": [104.1228, 30.6685],
+  "d2-s5": [104.0842, 30.6540],
+  "d2-s6": [104.0822, 30.6534],
 
-  // Chengdu Day 3 (West Heritage -> Qingyang Halal -> Yulin -> Core Pickup -> Opera)
-  "d3-s1": [104.0545, 30.6641],
-  "d3-s2": [104.0532, 30.6665],
+  // Chengdu Day 3 (West Teahouse & Citang -> Halal -> Yulin -> Pickup -> Opera)
+  "d3-s1": [104.0565, 30.6595],
+  "d3-s2": [104.0602, 30.6578],
   "d3-s3": [104.0552, 30.6335],
-  "d3-s4": [104.0805, 30.6552],
+  "d3-s4": [104.0762, 30.6548],
   "d3-s5": [104.0458, 30.6598],
 
   // Chongqing Day 4
@@ -134,16 +133,10 @@ export const STEP_COORDS: Record<string, [number, number]> = {
 };
 
 export const BACKUP_COORDS: Record<string, [number, number]> = {
-  "d1-b1": [104.0846, 30.6512],
-  "d1-b2": [104.0828, 30.6525],
-  "d1-b3": [104.0840, 30.6520],
-  "d2-b1": [103.6138, 30.9958],
-  "d2-b2": [104.0642, 30.5692],
-  "d2-b3": [104.1155, 30.6502],
+  "d1-b1": [104.0942, 30.6598],
+  "d2-b1": [104.0695, 30.5808],
+  "d2-b2": [103.6138, 30.9958],
   "d3-b1": [103.6535, 31.0285],
-  "d3-b2": [103.9825, 30.6688],
-  "d3-b3": [104.1228, 30.6685],
-  "d3-b4": [104.0725, 30.6752],
   "d4-b1": [106.5782, 29.5585],
   "d4-b2": [106.5768, 29.5578],
   "d5-b1": [106.5762, 29.5618],

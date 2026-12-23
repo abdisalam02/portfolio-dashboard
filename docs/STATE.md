@@ -1,10 +1,10 @@
 # STATE.md: resume point (read first, keep under 30 lines)
 
-Updated: 2026-12-18
+Updated: 2026-12-23
 
 ## Now
-- Task: Added Yunmiao | Yijing Nebula Retreat (Shuhe, Jan 18–21 = 9/9 hotels & 4/4 flights booked), expanded all 15 checklist items with concrete steps/links/Chinese refs, and rebuilt Explore/Bookings checklists as compact 1-line rows opening `ChecklistDetailSheet` with 2-step confirm.
-- Uncommitted: `src/data/{chinaItineraryData.ts,itineraryMapCoords.ts,tripChecklist.ts}`, `src/components/itinerary/{ChecklistDetailSheet.tsx,TripReadinessCard.tsx,BookingsPageView.tsx}`, `docs/STATE.md`.
+- Task: Completed Phases 1–4 mobile editorial redesign of `/itinerary` (`Fraunces` + warm linen palette, bottom nav, hairline timeline + `StepOptionsSheet`, Spot Detail sheet, warm-paper MapLibre Positron + fixed pin offset and preview card overflow) and Chengdu Master Spot Plan sync (`savedReelsPlaces.json` 32 -> 30, `CHENGDU_CURRENT_SPLIT.csv` 85 rows).
+- Verified: `npm run verify` (`PASS tsc`, `PASS legal`, 0 design errors in touched files; 12 pre-existing errors untouched), `npm run build` (28/28 routes). Uncommitted locally on `main` above `4e669ee`.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher
@@ -23,6 +23,7 @@ Updated: 2026-12-18
 - TODO-VERIFY: Clear rights for Pinterest demo images in `docs/ASSETS.md`.
 
 ## Recent (max 5, one line each)
+- 2026-12-18 — Added Shuhe hotel (9/9 hotels, 4/4 flights), legal/entry checklist, and 1-line `TripReadinessCard` + `ChecklistDetailSheet` (2-step confirm).
 - 2026-11-29 — Built `/itinerary` China-first travel hub (`noindex`, Yunnan Plan A/B, Waiter Card, 33 local CC images).
 - 2026-10-29 — Applied workspace harness; added pointer files and removed a dead doc reference.
 - Audit phases 1-6 finished (legal, privacy, pricing, security headers, honeypot).

@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  FiArrowUpRight,
-  FiCheck,
-  FiChevronDown,
-  FiChevronRight,
-  FiChevronUp,
-} from "react-icons/fi";
+  LuArrowRight,
+  LuCheck,
+  LuChevronDown,
+  LuChevronRight,
+  LuChevronUp,
+} from "react-icons/lu";
 import {
   CHINA_HOTELS_STATUS,
   ChecklistGroup,
@@ -27,15 +27,15 @@ interface TripReadinessCardProps {
 }
 
 const FILTER_TABS: { id: ReadinessFilter; label: string }[] = [
-  { id: "next", label: "Next up" },
+  { id: "next", label: "Urgent" },
   { id: "booking", label: "To Book" },
   { id: "legal", label: "Legal" },
   { id: "prep", label: "Prep" },
 ];
 
 /**
- * Compact 1-line pre-trip checklist pinned at the top of Explore.
- * Tapping a row opens ChecklistDetailSheet with full steps and 2-step confirm.
+ * Quiet editorial pre-trip readiness card pinned at top of Explore.
+ * Shows top 3 urgent tasks by default with a View all toggle so the hero stays visible.
  */
 export default function TripReadinessCard({
   checkedIds,
@@ -74,23 +74,23 @@ export default function TripReadinessCard({
     return TRIP_CHECKLIST_ITEMS.filter((i) => i.group === filter);
   }, [checkedIds, filter]);
 
-  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, 5);
+  const visibleItems = expanded ? filteredItems : filteredItems.slice(0, 3);
   const hiddenCount = Math.max(0, filteredItems.length - visibleItems.length);
 
   return (
     <>
       <section
         aria-label="Getting ready checklist"
-        className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-3.5 sm:p-4"
+        className="rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4"
       >
-        {/* Top Row: Title + Countdown + Bookings Shortcut */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <h2 className="text-base font-semibold text-[var(--it-ink)] sm:text-lg">
+        {/* Header */}
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-2">
+            <h2 className="font-editorial text-xl font-medium text-[var(--it-ink)]">
               Getting ready
             </h2>
             {daysLeft !== null ? (
-              <span className="rounded-full bg-[var(--it-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--it-accent-deep)]">
+              <span className="text-xs font-medium text-[var(--it-accent)]">
                 {daysLeft === 0 ? "Departure day" : `${daysLeft}d to Chengdu`}
               </span>
             ) : null}
@@ -99,35 +99,50 @@ export default function TripReadinessCard({
           <button
             type="button"
             onClick={onOpenBookings}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-bg)] px-3 text-xs font-medium text-[var(--it-ink)] transition-colors hover:border-[var(--it-ink)]"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--it-accent)] hover:underline"
           >
             <span>Bookings</span>
-            <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Status Summary Pills */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
-          <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
-            Flights {FLIGHTS_STATUS.booked}/{FLIGHTS_STATUS.total}
+        {/* Quiet Inline Typographic Stats */}
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--it-muted)]">
+          <span>
+            Flights{" "}
+            <strong className="font-semibold text-[var(--it-ink)]">
+              {FLIGHTS_STATUS.booked}/{FLIGHTS_STATUS.total}
+            </strong>
           </span>
-          <span className="rounded-full bg-[var(--it-accent)] px-2.5 py-0.5 text-[var(--it-accent-fg)]">
-            Hotels {CHINA_HOTELS_STATUS.booked + THAILAND_HOTELS_STATUS.booked}/
-            {CHINA_HOTELS_STATUS.total + THAILAND_HOTELS_STATUS.total}
+          <span aria-hidden="true" className="opacity-45">
+            ·
           </span>
-          <span className="rounded-full bg-[var(--it-bg)] px-2.5 py-0.5 text-[var(--it-muted)]">
-            {doneCount}/{totalCount} checked ({pct}%)
+          <span>
+            Hotels{" "}
+            <strong className="font-semibold text-[var(--it-ink)]">
+              {CHINA_HOTELS_STATUS.booked + THAILAND_HOTELS_STATUS.booked}/
+              {CHINA_HOTELS_STATUS.total + THAILAND_HOTELS_STATUS.total}
+            </strong>
           </span>
-        </div>
+          <span aria-hidden="true" className="opacity-45">
+            ·
+          </span>
+          <span>
+            <strong className="font-semibold text-[var(--it-ink)]">
+              {doneCount}/{totalCount}
+            </strong>{" "}
+            done
+          </span>
+        </p>
 
-        {/* Progress Bar */}
+        {/* Hairline Progress Bar */}
         <div
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Trip readiness progress"
-          className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--it-track)]"
+          className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[var(--it-track)]"
         >
           <div
             className="h-full rounded-full bg-[var(--it-accent)] transition-all duration-300"
@@ -135,32 +150,33 @@ export default function TripReadinessCard({
           />
         </div>
 
-        {/* Filter Chips */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-          {FILTER_TABS.map((tab) => {
-            const isActive = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setFilter(tab.id);
-                  setExpanded(false);
-                }}
-                className={`min-h-[28px] rounded-full px-3 text-xs font-medium transition-colors ${
-                  isActive
-                    ? "bg-[var(--it-ink)] text-white"
-                    : "bg-[var(--it-bg)] text-[var(--it-muted)] hover:text-[var(--it-ink)]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Quiet Filter Row (shown when expanded or switched off default) */}
+        {expanded || filter !== "next" ? (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {FILTER_TABS.map((tab) => {
+              const isActive = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setFilter(tab.id);
+                  }}
+                  className={`min-h-[28px] rounded-full px-3 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                      : "bg-[var(--it-soft)] text-[var(--it-muted)] hover:text-[var(--it-ink)]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
 
-        {/* Compact 1-Line Rows (tap to open details + confirm sheet) */}
-        <ul className="mt-2.5 divide-y divide-[var(--it-border)] overflow-hidden rounded-[12px] border border-[var(--it-border)] bg-[var(--it-bg)]">
+        {/* Compact 1-Line Rows (default 3 urgent) */}
+        <ul className="mt-2.5 divide-y divide-[var(--it-border)]">
           {visibleItems.map((item) => {
             const checked = checkedIds.includes(item.id);
             return (
@@ -168,27 +184,25 @@ export default function TripReadinessCard({
                 <button
                   type="button"
                   onClick={() => setActiveItem(item)}
-                  className={`flex min-h-[42px] w-full items-center gap-2.5 px-3 text-left transition-colors hover:bg-[var(--it-soft)] ${
-                    checked ? "bg-[var(--it-soft)]/50" : ""
-                  }`}
+                  className="flex min-h-[42px] w-full items-center gap-2.5 py-1.5 text-left transition-colors hover:opacity-80"
                 >
                   <span
                     aria-hidden="true"
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                    className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border ${
                       checked
                         ? "border-[var(--it-accent)] bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
                         : item.urgent
-                          ? "border-[#B94122] bg-[#FCEEE8]"
-                          : "border-[var(--it-muted)] bg-[var(--it-surface)]"
+                          ? "border-[var(--it-terra)] bg-[var(--it-terra-soft)]"
+                          : "border-[var(--it-muted)]/60 bg-transparent"
                     }`}
                   >
-                    {checked ? <FiCheck className="h-2.5 w-2.5" /> : null}
+                    {checked ? <LuCheck className="h-2.5 w-2.5" /> : null}
                   </span>
 
                   <span
-                    className={`min-w-0 flex-1 truncate text-xs font-medium ${
+                    className={`min-w-0 flex-1 truncate text-[13px] font-medium ${
                       checked
-                        ? "text-[var(--it-accent-deep)] line-through"
+                        ? "text-[var(--it-muted)] line-through"
                         : "text-[var(--it-ink)]"
                     }`}
                   >
@@ -196,19 +210,19 @@ export default function TripReadinessCard({
                   </span>
 
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                    className={`shrink-0 text-[11px] font-medium ${
                       checked
-                        ? "bg-[var(--it-surface)] text-[var(--it-accent-deep)]"
+                        ? "text-[var(--it-accent)]"
                         : item.urgent
-                          ? "bg-[#FCEEE8] text-[#B94122]"
-                          : "bg-[var(--it-surface)] text-[var(--it-muted)]"
+                          ? "text-[var(--it-terra)]"
+                          : "text-[var(--it-muted)]"
                     }`}
                   >
                     {checked ? "Done" : item.dueLabel}
                   </span>
 
-                  <FiChevronRight
-                    className="h-3.5 w-3.5 shrink-0 text-[var(--it-muted)]"
+                  <LuChevronRight
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--it-muted)]/70"
                     aria-hidden="true"
                   />
                 </button>
@@ -217,23 +231,23 @@ export default function TripReadinessCard({
           })}
         </ul>
 
-        {/* Expand / Collapse Footer */}
-        {filteredItems.length > 5 ? (
-          <div className="mt-2 flex justify-center">
+        {/* Subtle Expand / Collapse Footer Link */}
+        {filteredItems.length > 3 || expanded ? (
+          <div className="mt-1.5 flex justify-end border-t border-[var(--it-border)] pt-2">
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex min-h-[28px] items-center gap-1 rounded-full bg-[var(--it-bg)] px-3 text-[11px] font-medium text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
+              className="inline-flex min-h-[28px] items-center gap-1 text-xs font-medium text-[var(--it-accent)] hover:underline"
             >
               {expanded ? (
                 <>
-                  <FiChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Show fewer</span>
+                  <LuChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <FiChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Show {hiddenCount} more</span>
+                  <span>View all {totalCount}</span>
+                  <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </>
               )}
             </button>

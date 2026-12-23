@@ -90,7 +90,7 @@ export default function ChecklistDetailSheet({
                   checked
                     ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
                     : item.urgent
-                      ? "bg-[#FCEEE8] text-[#B94122]"
+                      ? "bg-[var(--it-terra-soft)] text-[var(--it-terra)]"
                       : "bg-[var(--it-bg)] text-[var(--it-muted)]"
                 }`}
               >
@@ -115,8 +115,8 @@ export default function ChecklistDetailSheet({
           </button>
         </div>
 
-        {/* Scrollable Details Body */}
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+        {/* Scrollable Details Body (extra pb-24 so Chinese copy chip clears sticky CTA) */}
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-24 pt-4 sm:px-5">
           <p className="text-sm leading-relaxed text-[var(--it-ink)]">
             {item.summary}
           </p>
@@ -141,9 +141,9 @@ export default function ChecklistDetailSheet({
           </div>
 
           {item.tip ? (
-            <div className="flex items-start gap-2.5 rounded-[12px] bg-[#FCEEE8] p-3 text-xs leading-relaxed text-[var(--it-ink)]">
+            <div className="flex items-start gap-2.5 rounded-[12px] bg-[var(--it-terra-soft)] p-3 text-xs leading-relaxed text-[var(--it-ink)]">
               <FiAlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#B94122]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--it-terra)]"
                 aria-hidden="true"
               />
               <span>{item.tip}</span>
@@ -194,7 +194,7 @@ export default function ChecklistDetailSheet({
                   onClick={handleConfirm}
                   className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold ${
                     checked
-                      ? "bg-[#B94122] text-white"
+                      ? "bg-[var(--it-terra)] text-white"
                       : "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
                   }`}
                 >
@@ -219,7 +219,7 @@ export default function ChecklistDetailSheet({
               className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
                 checked
                   ? "border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
-                  : "bg-[var(--it-ink)] text-white hover:opacity-90"
+                  : "bg-[var(--it-accent)] text-[var(--it-accent-fg)] hover:opacity-90"
               }`}
             >
               {checked ? (

@@ -92,24 +92,22 @@ export function formatTransitHuman(
 }
 
 /**
- * Maps each transport mode to a distinct Wada-harmonized map/badge color.
+ * Cohesive editorial route palette: forest green for walking, muted slate for transit.
  */
 export function getTransitModeColor(mode: TransitMode): string {
   switch (mode) {
     case "Walk":
     case "On-Site":
-      return "#1D6F5A";
+      return "#234F3E";
     case "Metro":
     case "Bullet Train":
-      return "#0E7490";
     case "DiDi":
     case "Private Car":
     case "Park Shuttle":
-      return "#DF6A53";
     case "Flight":
-      return "#4B6366";
+      return "#6B7C78";
     default:
-      return "#10282A";
+      return "#234F3E";
   }
 }
 

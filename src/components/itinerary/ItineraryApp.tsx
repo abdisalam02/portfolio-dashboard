@@ -2,7 +2,14 @@
 
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { FiBookmark, FiMessageSquare, FiPlus, FiSearch } from "react-icons/fi";
+import {
+  LuBookmark,
+  LuCalendarDays,
+  LuCompass,
+  LuMap,
+  LuMessageSquare,
+  LuSearch,
+} from "react-icons/lu";
 import { chinaItineraryData, RegionId, TabId } from "@/data/chinaItineraryData";
 import { CHECKLIST_STORAGE_KEY } from "@/data/tripChecklist";
 import {
@@ -21,14 +28,12 @@ import SavedPlacesPageView from "./SavedPlacesPageView";
 import SpotDetailSheet, { DetailTarget } from "./SpotDetailSheet";
 import WaiterCardModal from "./WaiterCardModal";
 import SearchModal from "./SearchModal";
-import FadeScrollTrack from "./skiper/FadeScrollTrack";
-import MorphTabs from "./skiper/MorphTabs";
 
 const CityMapView = dynamic(() => import("./CityMapView"), {
   ssr: false,
   loading: () => (
     <div className="fixed inset-0 z-40 flex h-dvh items-center justify-center bg-[var(--it-bg)] text-xs font-medium text-[var(--it-muted)]">
-      Loading interactive map...
+      Loading map...
     </div>
   ),
 });
@@ -36,13 +41,23 @@ const CityMapView = dynamic(() => import("./CityMapView"), {
 const VISITED_KEY = "ag_china_visited_v1";
 
 type StorageMode = "supabase" | "local-repo" | "upstash" | "browser-only";
+type ActiveCity = "chengdu" | "chongqing" | "yunnan" | "thailand";
+
+const CITY_TABS: { id: ActiveCity; label: string }[] = [
+  { id: "chengdu", label: "Chengdu" },
+  { id: "chongqing", label: "Chongqing" },
+  { id: "yunnan", label: "Yunnan" },
+  { id: "thailand", label: "Krabi" },
+];
 
 /**
- * Standalone Peacock Teal & Coral (Wada #247) travel app shell at /itinerary.
- * Top sticky navigation bar with Explore, Map, City tabs, Places, Bookings, Thailand.
+ * Mobile-first editorial travel shell at /itinerary.
+ * Top bar: City switcher + Halal quick-card + Search (zero clipped labels at 375px).
+ * Bottom bar: Explore | Map | Trip | Saved on frosted warm paper.
  */
 export default function ItineraryApp() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [activeCity, setActiveCity] = useState<ActiveCity>("chengdu");
   const [mapRegionId, setMapRegionId] = useState<RegionId>("chengdu");
   const [mapReturnTab, setMapReturnTab] = useState<TabId>("overview");
   const [mapDayTarget, setMapDayTarget] = useState<{
@@ -125,7 +140,10 @@ export default function ItineraryApp() {
     try {
       localStorage.setItem(SAVED_PLACES_STORAGE_KEY, JSON.stringify(list));
       if (deletedIds) {
-        localStorage.setItem(SAVED_PLACES_DELETED_KEY, JSON.stringify(deletedIds));
+        localStorage.setItem(
+          SAVED_PLACES_DELETED_KEY,
+          JSON.stringify(deletedIds)
+        );
       }
     } catch {
       // Ignore storage errors
@@ -135,7 +153,9 @@ export default function ItineraryApp() {
   const handleAddSavedPlaces = async (newPlaces: SavedReelPlace[]) => {
     const deletedIds: string[] = (() => {
       try {
-        return JSON.parse(localStorage.getItem(SAVED_PLACES_DELETED_KEY) || "[]");
+        return JSON.parse(
+          localStorage.getItem(SAVED_PLACES_DELETED_KEY) || "[]"
+        );
       } catch {
         return [];
       }
@@ -219,10 +239,12 @@ export default function ItineraryApp() {
   const handleViewSavedOnMap = (place: SavedReelPlace) => {
     setDetailTarget(null);
     if (place.regionId === "thailand") {
+      setActiveCity("thailand");
       setActiveTab("thailand");
       return;
     }
     setMapReturnTab(activeTab === "map" ? "places" : activeTab);
+    setActiveCity(place.regionId);
     setMapRegionId(place.regionId);
     setMapDayTarget({ dayNumber: "all", seq: Date.now() });
     setMapRequest({ placeId: place.id, seq: Date.now() });
@@ -263,10 +285,27 @@ export default function ItineraryApp() {
       setMapReturnTab(activeTab === "map" ? mapReturnTab : activeTab);
       setMapDayTarget({ dayNumber: "all", seq: Date.now() });
       setMapRequest(null);
-    } else if (tab === "chengdu" || tab === "chongqing" || tab === "yunnan") {
-      setMapRegionId(tab);
+    } else if (
+      tab === "chengdu" ||
+      tab === "chongqing" ||
+      tab === "yunnan" ||
+      tab === "thailand"
+    ) {
+      setActiveCity(tab);
+      if (tab !== "thailand") {
+        setMapRegionId(tab);
+      }
     }
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleCitySwitch = (city: ActiveCity) => {
+    setActiveCity(city);
+    if (city !== "thailand") {
+      setMapRegionId(city);
+    }
+    setActiveTab(city);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -275,29 +314,13 @@ export default function ItineraryApp() {
     dayNumber: number | "all" = "all"
   ) => {
     setMapReturnTab(activeTab === "map" ? "overview" : activeTab);
+    setActiveCity(regionId);
     setMapRegionId(regionId);
     setMapRequest(null);
     setMapDayTarget({ dayNumber, seq: Date.now() });
     setActiveTab("map");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  const handleOpenPlacesImport = () => {
-    setAutoOpenImport(true);
-    setActiveTab("places");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const navItems: { id: TabId; label: string }[] = [
-    { id: "overview", label: "Explore" },
-    { id: "map", label: "Map" },
-    { id: "chengdu", label: "Chengdu (3n)" },
-    { id: "chongqing", label: "Chongqing (3n)" },
-    { id: "yunnan", label: "Yunnan (5n)" },
-    { id: "places", label: `Places (${savedPlaces.length})` },
-    { id: "bookings", label: "Bookings" },
-    { id: "thailand", label: "Thailand" },
-  ];
 
   const activeRegion = chinaItineraryData.regions.find(
     (r) => r.id === activeTab
@@ -312,37 +335,67 @@ export default function ItineraryApp() {
   const mapRegionDays = chinaItineraryData.days.filter(
     (d) => d.regionId === mapRegion.id
   );
-  const hideFloatingDock = activeTab === "map";
+
+  const isOnTripTab =
+    activeTab === "chengdu" ||
+    activeTab === "chongqing" ||
+    activeTab === "yunnan" ||
+    activeTab === "thailand";
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] pb-24 text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
-      {/* Uncluttered Sticky Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[var(--it-border)] bg-[var(--it-bg)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5 lg:px-6">
-          <div className="min-w-0 flex-1">
-            <FadeScrollTrack showIndicator={false}>
-              <MorphTabs
-                layoutId="top-phase-tabs"
-                tone="lime"
-                activeId={activeTab}
-                onChange={handleTabSelect}
-                items={navItems}
-              />
-            </FadeScrollTrack>
+    <div className="min-h-dvh overflow-x-clip bg-[var(--it-bg)] text-[var(--it-ink)] selection:bg-[var(--it-accent)] selection:text-[var(--it-accent-fg)]">
+      {/* Top Bar: Unclipped City Switcher + Halal Quick Card + Search */}
+      {activeTab !== "map" ? (
+        <header className="sticky top-0 z-30 border-b border-[var(--it-border)] bg-[#F7F4EF]/95 backdrop-blur-md"> {/* design-ok */}
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2 sm:px-5 lg:px-6">
+            <nav
+              aria-label="Destination switcher"
+              className="itinerary-scroll-hide flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto"
+            >
+              {CITY_TABS.map((city) => {
+                const isSelected = isOnTripTab && activeCity === city.id;
+                return (
+                  <button
+                    key={city.id}
+                    type="button"
+                    onClick={() => handleCitySwitch(city.id)}
+                    className={`relative shrink-0 rounded-full px-2 py-1.5 text-[12px] font-medium transition-colors sm:px-3.5 sm:text-[13px] ${
+                      isSelected
+                        ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
+                        : "text-[var(--it-muted)] hover:bg-[var(--it-soft)] hover:text-[var(--it-ink)]"
+                    }`}
+                  >
+                    {city.label}
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setWaiterOpen(true)}
+                aria-label="Open No-Pork Halal Waiter Card"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--it-terra)]/25 bg-[var(--it-terra-soft)] px-2 text-[11px] font-semibold text-[var(--it-terra)] transition-colors hover:bg-[var(--it-terra)] hover:text-white"
+              >
+                <LuMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>清真</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search spots and Chinese names"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] transition-colors hover:bg-[var(--it-soft)]"
+              >
+                <LuSearch className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
+        </header>
+      ) : null}
 
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search spots and Chinese names"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
-          >
-            <FiSearch className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-3 pt-4 sm:px-5 lg:px-6">
+      <main className={activeTab === "map" ? "" : "mx-auto max-w-7xl px-3 pb-28 pt-3.5 sm:px-5 lg:px-6"}>
         {activeTab === "overview" ? (
           <OverviewHub
             onSelectTab={handleTabSelect}
@@ -363,8 +416,11 @@ export default function ItineraryApp() {
             focusedSavedId={mapRequest?.placeId || null}
             dayRequest={mapDayTarget}
             fullScreen
-            onClose={() => setActiveTab(mapReturnTab === "map" ? "overview" : mapReturnTab)}
+            onClose={() =>
+              setActiveTab(mapReturnTab === "map" ? "overview" : mapReturnTab)
+            }
             onSwitchRegion={(nextReg) => {
+              setActiveCity(nextReg);
               setMapRegionId(nextReg);
               setMapRequest(null);
               setMapDayTarget({ dayNumber: "all", seq: Date.now() });
@@ -405,39 +461,79 @@ export default function ItineraryApp() {
         {activeTab === "thailand" ? <ThailandPlaceholderView /> : null}
       </main>
 
-      {/* Compact Floating Bottom-Right Actions (hidden during full-screen map) */}
-      {!hideFloatingDock ? (
-        <div className="fixed bottom-4 right-3 z-40 flex items-center gap-2 sm:right-5">
-        <button
-          type="button"
-          onClick={handleOpenPlacesImport}
-          aria-label="Add TikTok or Instagram spot link"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[var(--it-ink)] px-3.5 text-xs font-semibold text-white shadow-sm hover:opacity-95"
+      {/* Fixed Frosted-Warm Bottom Navigation Bar (Explore | Map | Trip | Saved) */}
+      {activeTab !== "map" ? (
+        <nav
+          aria-label="Primary itinerary navigation"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--it-border)] bg-[#FCFBF8]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md" /* design-ok */
         >
-          {activeTab === "places" ? (
-            <FiPlus className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <FiBookmark className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          <span>Save Link</span>
-          {savedPlaces.length > 0 ? (
-            <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px]">
-              {savedPlaces.length}
-            </span>
-          ) : null}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setWaiterOpen(true)}
-          aria-label="Open No-Pork Waiter Card"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-semibold text-[var(--it-accent-fg)] shadow-sm hover:opacity-95"
-        >
-          <FiMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">Waiter Card</span>
-          <span className="sm:hidden">清真</span>
-        </button>
-        </div>
+          <div className="mx-auto grid max-w-xl grid-cols-4 px-2 py-1.5">
+            {[
+              {
+                id: "overview" as const,
+                label: "Explore",
+                active: activeTab === "overview" || activeTab === "bookings",
+                icon: LuCompass,
+                onClick: () => handleTabSelect("overview"),
+              },
+              {
+                id: "map" as const,
+                label: "Map",
+                active: false,
+                icon: LuMap,
+                onClick: () => handleTabSelect("map"),
+              },
+              {
+                id: "trip" as const,
+                label: "Trip",
+                active: isOnTripTab,
+                icon: LuCalendarDays,
+                onClick: () => handleTabSelect(activeCity),
+              },
+              {
+                id: "places" as const,
+                label: "Saved",
+                active: activeTab === "places",
+                icon: LuBookmark,
+                onClick: () => handleTabSelect("places"),
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  aria-current={item.active ? "page" : undefined}
+                  className={`flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[12px] text-[11px] font-medium transition-colors ${
+                    item.active
+                      ? "text-[var(--it-accent)]"
+                      : "text-[var(--it-muted)] hover:text-[var(--it-ink)]"
+                  }`}
+                >
+                  <span className="relative flex h-6 w-10 items-center justify-center rounded-full">
+                    {item.active ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-[var(--it-accent)]/12"
+                      />
+                    ) : null}
+                    <Icon
+                      className={`relative h-[18px] w-[18px] ${item.active ? "stroke-[2.2]" : "stroke-[1.75]"}`}
+                      aria-hidden="true"
+                    />
+                    {item.id === "places" && savedPlaces.length > 0 ? (
+                      <span className="absolute right-1.5 top-0.5 h-1.5 w-1.5 rounded-full bg-[var(--it-terra)]" />
+                    ) : null}
+                  </span>
+                  <span className={item.active ? "font-semibold" : ""}>
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       ) : null}
 
       <SpotDetailSheet

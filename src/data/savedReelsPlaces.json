@@ -131,32 +131,6 @@
     "createdAt": "2026-11-30T20:49:45.929Z"
   },
   {
-    "id": "reel-1796071789656-2-v3rn",
-    "name": "Bake No Title",
-    "chineseName": "bake no title",
-    "regionId": "chengdu",
-    "category": "cafe",
-    "neighborhood": "Lu Lake CPI / South Chengdu",
-    "note": "Architectural lakeside bakery-cafe at Lu Lake CPI serving flaky laminated pastries and pour-over coffee.",
-    "bestTime": "11:00–15:30 (pastries sell fast)",
-    "estCost": "~¥45–80",
-    "transitTip": "Metro Line 1 to Hongshi Park (红石公园), then ~10m walk/DiDi into Luxelakes CPI.",
-    "halalHint": false,
-    "coords": [
-      104.0762,
-      30.4618
-    ],
-    "image": "/itinerary/images/spot-bake-no-title-1.jpg",
-    "images": [
-      "/itinerary/images/spot-bake-no-title-1.jpg",
-      "/itinerary/images/spot-bake-no-title-2.jpg"
-    ],
-    "imageStatus": "seeded",
-    "sourceUrl": "https://www.instagram.com/reel/DgV-AQQxgml/?avpt=MWticzZ2cDd2b2x3bg==",
-    "sourcePlatform": "instagram",
-    "createdAt": "2026-11-30T20:49:45.929Z"
-  },
-  {
     "id": "reel-1796071790971-3-vd8w",
     "name": "Nautilus Co.",
     "chineseName": "nautilus co.",
@@ -404,30 +378,6 @@
     "image": "/itinerary/images/chengdu-hotel-1.jpg",
     "images": [
       "/itinerary/images/chengdu-hotel-1.jpg"
-    ],
-    "imageStatus": "seeded",
-    "sourcePlatform": "manual",
-    "createdAt": "2026-12-13T00:00:00.000Z"
-  },
-  {
-    "id": "cd-master-fulicheng",
-    "name": "Fulicheng Optical Wholesale Market",
-    "chineseName": "富丽城国际眼镜城",
-    "regionId": "chengdu",
-    "category": "shopping",
-    "neighborhood": "North / Hehuachi",
-    "note": "Wholesale optical market near Hehuachi for lowest frame & lens prices (~¥200–¥450); visit Day 1 if skipping Ciniao/JINS.",
-    "bestTime": "09:30–17:30",
-    "estCost": "~¥200–¥450",
-    "transitTip": "~20m DiDi north from Chunxi Rd.",
-    "halalHint": false,
-    "coords": [
-      104.0718,
-      30.6925
-    ],
-    "image": "/itinerary/images/spot-yulin-market-1.jpg",
-    "images": [
-      "/itinerary/images/spot-yulin-market-1.jpg"
     ],
     "imageStatus": "seeded",
     "sourcePlatform": "manual",
@@ -692,8 +642,8 @@
     "transitTip": "4m walk from Kaiman Top Floor; arrive around 11:30 or 17:00 to beat queues.",
     "halalHint": false,
     "coords": [
-      104.0840,
-      30.6520
+      104.084,
+      30.652
     ],
     "image": "/itinerary/images/chengdu-sichuan-food-3.jpg",
     "images": [
@@ -718,7 +668,7 @@
     "halalHint": true,
     "coords": [
       104.0825,
-      30.6530
+      30.653
     ],
     "image": "/itinerary/images/chengdu-halal-lamb.jpg",
     "images": [
@@ -766,7 +716,7 @@
     "transitTip": "No. 51 Sangui Qianjie in the Qingyang Halal Cluster.",
     "halalHint": true,
     "coords": [
-      104.0540,
+      104.054,
       30.6658
     ],
     "image": "/itinerary/images/chengdu-mapo-tofu.jpg",
@@ -792,7 +742,7 @@
     "halalHint": true,
     "coords": [
       104.0728,
-      30.6750
+      30.675
     ],
     "image": "/itinerary/images/chengdu-heming-tea.jpg",
     "images": [

@@ -46,7 +46,7 @@ export default function CopyChineseChip({
         type="button"
         onClick={handleCopy}
         aria-label={`Copy ${text} for DiDi or Amap`}
-        className={`inline-flex min-h-[36px] max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors ${
+        className={`inline-flex min-h-[36px] min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors ${
           copied
             ? "border-[var(--it-accent)] bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
             : dark

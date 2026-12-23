@@ -2,13 +2,12 @@
 
 import { useState, useMemo } from "react";
 import {
-  FiCloud,
-  FiChevronDown,
-  FiChevronUp,
-  FiArrowUpRight,
-  FiAlertTriangle,
-  FiMapPin,
-} from "react-icons/fi";
+  LuArrowRight,
+  LuChevronDown,
+  LuChevronUp,
+  LuCloud,
+  LuTriangleAlert,
+} from "react-icons/lu";
 import {
   chinaItineraryData,
   DayBackup,
@@ -22,7 +21,6 @@ import ItineraryImage from "./ItineraryImage";
 import PhotoCard from "./PhotoCard";
 import CopyChineseChip from "./CopyChineseChip";
 import { DetailTarget } from "./SpotDetailSheet";
-import MorphTabs from "./skiper/MorphTabs";
 import FadeScrollTrack from "./skiper/FadeScrollTrack";
 import SnakeDayTimeline from "./skiper/SnakeDayTimeline";
 
@@ -34,19 +32,17 @@ interface CityLegViewProps {
   onOpenMap: (regionId: RegionId, dayNumber?: number | "all") => void;
 }
 
-type CitySectionTab = "days" | "map" | "stays" | "alerts";
+type CitySectionTab = "days" | "stays" | "alerts";
 
 /**
- * Clean Region View featuring Image 1 charcoal photo hero + thumbnail strip,
- * two clean controls (MorphTabs + Day Picker), All Days overview,
- * and Skiper19 curving Citron Lime SVG snake timeline on single-day selection.
+ * Editorial Region View: deep-scrim serif hero card, clean unified day/section selector
+ * (no duplicate Map buttons), overview day grids, and TripLinq-style hairline day timeline.
  */
 export default function CityLegView({
   region,
   days,
   onOpenDetail,
   visitedIds,
-  onOpenMap,
 }: CityLegViewProps) {
   const [heroIdx, setHeroIdx] = useState(0);
   const [packingOpen, setPackingOpen] = useState(false);
@@ -74,15 +70,15 @@ export default function CityLegView({
 
   return (
     <div className="space-y-5">
-      {/* IMAGE 1 Style Showcase Card */}
-      <section className="rounded-[20px] bg-[var(--it-ink)] p-3 text-white sm:p-5">
-        <div className="relative overflow-hidden rounded-[20px] bg-black/25">
+      {/* Editorial Region Hero Card */}
+      <section className="overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)] text-white">
+        <div className="relative">
           <ItineraryImage
             src={heroPhotos[safeHeroIdx]}
             alt={region.name}
             chineseLabel={region.chineseName}
-            aspectClass="aspect-[4/3] sm:aspect-[21/8]"
-            radiusClass="rounded-[20px]"
+            aspectClass="aspect-[16/10] sm:aspect-[21/8]"
+            radiusClass="rounded-none"
             priority
           />
           <div
@@ -90,37 +86,44 @@ export default function CityLegView({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.16) 55%, rgba(16,16,16,0.14) 100%)",
+                "linear-gradient(to top, rgba(15,24,20,0.92) 0%, rgba(15,24,20,0.34) 48%, rgba(15,24,20,0.12) 100%)",
             }}
           />
 
           <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
-              <FiCloud className="h-3.5 w-3.5 text-white/85" aria-hidden="true" />
-              {region.weather.tempRangeC}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/95">
+              <LuCloud className="h-3.5 w-3.5 text-white/85" aria-hidden="true" />
+              <span>{region.weather.tempRangeC}</span>
             </span>
 
             <button
               type="button"
-              onClick={() => setHeroIdx((i) => (i + 1) % heroPhotos.length)}
-              aria-label="Next city photo"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)] transition-transform hover:scale-105"
+              onClick={() => setPackingOpen((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white/95 hover:bg-black/70"
             >
-              <FiArrowUpRight className="h-4 w-4" />
+              <span>Packing</span>
+              {packingOpen ? (
+                <LuChevronUp className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <LuChevronDown className="h-3 w-3" aria-hidden="true" />
+              )}
             </button>
           </div>
 
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
+          <div className="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
             <div>
-              <p className="text-xs font-medium text-white/80">
-                {region.dateRange} / {region.nights} Nights
+              <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-white/80">
+                <span>{region.dateRange}</span>
+                <span aria-hidden="true" className="opacity-50">
+                  ·
+                </span>
+                <span>{region.nights} nights</span>
               </p>
-              <h1 className="mt-0.5 text-3xl font-semibold leading-none text-white sm:text-4xl">
+              <h1 className="font-editorial mt-0.5 text-3xl font-medium leading-tight text-white sm:text-4xl">
                 {region.name} ({region.chineseName})
               </h1>
             </div>
 
-            {/* Clickable City Hero Thumbnail Strip */}
             <div className="flex items-center gap-1.5">
               {heroPhotos.map((img, i) => (
                 <button
@@ -128,10 +131,10 @@ export default function CityLegView({
                   type="button"
                   onClick={() => setHeroIdx(i)}
                   aria-label={`City photo ${i + 1}`}
-                  className={`h-11 w-14 overflow-hidden rounded-[10px] border-2 transition-all sm:h-12 sm:w-16 ${
+                  className={`h-9 w-12 overflow-hidden rounded-[8px] border-2 transition-all sm:h-11 sm:w-14 ${
                     i === safeHeroIdx
-                      ? "border-[var(--it-accent)] ring-1 ring-white/40"
-                      : "border-white/25 opacity-70 hover:opacity-100"
+                      ? "border-[var(--it-surface)] opacity-100"
+                      : "border-white/25 opacity-65 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -145,58 +148,64 @@ export default function CityLegView({
           </div>
         </div>
 
-        {/* Compact Weather & Packing Bar */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-white/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-2.5 text-[11px] text-white/75">
+          <span>{region.weather.conditions}</span>
           <span>
-            {region.weather.conditions} / Sun {region.weather.sunrise}-{region.weather.sunset}
+            Sun {region.weather.sunrise} to {region.weather.sunset}
           </span>
-          <button
-            type="button"
-            onClick={() => setPackingOpen((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white hover:bg-white/20"
-          >
-            <span>Packing Note</span>
-            {packingOpen ? <FiChevronUp /> : <FiChevronDown />}
-          </button>
         </div>
 
         {packingOpen ? (
-          <p className="mt-2.5 rounded-[14px] bg-white/10 px-3.5 py-2.5 text-xs leading-relaxed text-white/90">
+          <p className="border-t border-white/10 bg-white/5 px-4 py-2.5 text-xs leading-relaxed text-white/90">
             {region.weather.packingNote}
           </p>
         ) : null}
       </section>
 
-      {/* Clean Two Controls: MorphTabs + Day Picker */}
-      <div className="min-w-0 space-y-3">
-        <div className="min-w-0">
-          <FadeScrollTrack showIndicator={false}>
-            <MorphTabs
-              layoutId={`city-tabs-${region.id}`}
-              activeId={sectionTab}
-              onChange={(nextTab) => {
-                if (nextTab === "map") {
-                  onOpenMap(region.id, focusedDayNum);
-                  return;
-                }
-                setSectionTab(nextTab);
-              }}
-              items={[
-                { id: "days", label: "Days" },
-                { id: "map", label: "Map" },
-                { id: "stays", label: `Stays (${region.hotels.length})` },
-                { id: "alerts", label: `Alerts (${regionAlerts.length})` },
-              ]}
-            />
-          </FadeScrollTrack>
+      {/* Single Clean Control Bar: Days / Stays / Alerts + Day Rail */}
+      <div className="space-y-3">
+        <div
+          role="tablist"
+          aria-label="Region sections"
+          className="flex items-center gap-5 border-b border-[var(--it-border)]"
+        >
+          {[
+            { id: "days" as const, label: "Days" },
+            { id: "stays" as const, label: `Stays (${region.hotels.length})` },
+            { id: "alerts" as const, label: `Alerts (${regionAlerts.length})` },
+          ].map((tab) => {
+            const active = sectionTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSectionTab(tab.id)}
+                className={`relative pb-2.5 text-[13px] font-medium transition-colors ${
+                  active
+                    ? "text-[var(--it-ink)]"
+                    : "text-[var(--it-muted)] hover:text-[var(--it-ink)]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[var(--it-accent)]"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
         </div>
 
         {sectionTab === "days" ? (
-          <FadeScrollTrack showIndicator className="gap-1.5 pb-0.5">
+          <FadeScrollTrack showIndicator={false} className="gap-1.5">
             <button
               type="button"
               onClick={() => setFocusedDayNum("all")}
-              className={`min-h-[36px] shrink-0 rounded-full px-3.5 text-xs font-medium transition-colors ${
+              className={`min-h-[34px] shrink-0 rounded-full px-3.5 text-xs font-medium transition-colors ${
                 focusedDayNum === "all"
                   ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
                   : "border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
@@ -209,13 +218,14 @@ export default function CityLegView({
                 key={day.dayNumber}
                 type="button"
                 onClick={() => setFocusedDayNum(day.dayNumber)}
-                className={`min-h-[36px] shrink-0 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                className={`min-h-[34px] shrink-0 rounded-full px-3.5 text-xs font-medium transition-colors ${
                   focusedDayNum === day.dayNumber
                     ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
                     : "border border-[var(--it-border)] bg-[var(--it-surface)] text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
                 }`}
               >
-                Day {day.dayNumber} ({day.weekdayLabel})
+                D{day.dayNumber}{" "}
+                <span className="opacity-75">{day.weekdayLabel}</span>
               </button>
             ))}
           </FadeScrollTrack>
@@ -236,36 +246,37 @@ export default function CityLegView({
             visitedIds={visitedIds}
           />
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-7">
             {days.map((day) => (
               <section key={day.dayNumber} className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <p className="text-xs font-medium text-[var(--it-accent-deep)]">
-                      Day {day.dayNumber} / {day.weekdayLabel}
+                <div className="flex flex-wrap items-end justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-[var(--it-accent)]">
+                      <span>Day {day.dayNumber}</span>
+                      <span aria-hidden="true" className="opacity-45">
+                        ·
+                      </span>
+                      <span>{day.weekdayLabel}</span>
+                      <span aria-hidden="true" className="opacity-45">
+                        ·
+                      </span>
+                      <span className="text-[var(--it-muted)]">
+                        {day.baseLocation}
+                      </span>
                     </p>
-                    <h2 className="text-xl font-semibold text-[var(--it-ink)]">
+                    <h2 className="font-editorial mt-0.5 text-2xl font-medium leading-tight text-[var(--it-ink)]">
                       {day.headline}
                     </h2>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenMap(region.id, day.dayNumber)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--it-border)] bg-[var(--it-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--it-ink)] hover:bg-[var(--it-soft)]"
-                    >
-                      <FiMapPin className="h-3 w-3" aria-hidden="true" />
-                      <span>Map</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setFocusedDayNum(day.dayNumber)}
-                      className="rounded-full bg-[var(--it-accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90"
-                    >
-                      Open Snake Path
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFocusedDayNum(day.dayNumber)}
+                    className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-3.5 text-xs font-medium text-[var(--it-accent-fg)] transition-opacity hover:opacity-90"
+                  >
+                    <span>Open Day {day.dayNumber} Timeline</span>
+                    <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
@@ -282,13 +293,11 @@ export default function CityLegView({
                         badgeText={
                           step.halalStatus === "halal-bonus"
                             ? "Halal 清真"
-                            : step.stepType === "free-time"
-                            ? "Free Time"
                             : undefined
                         }
                         badgeVariant={
                           step.halalStatus === "halal-bonus"
-                            ? "lime"
+                            ? "halal"
                             : "default"
                         }
                         aspectClass="aspect-[4/5]"
@@ -308,7 +317,7 @@ export default function CityLegView({
       {sectionTab === "stays" ? (
         <section aria-label="Where to stay" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] border border-[var(--it-border)] bg-[var(--it-surface)] px-4 py-3 text-xs text-[var(--it-muted)]">
-            <span>Recommended base: {region.baseNeighborhood}</span>
+            <span>Base area: {region.baseNeighborhood}</span>
             <CopyChineseChip text={region.chineseName} compact />
           </div>
 
@@ -320,8 +329,12 @@ export default function CityLegView({
                 subtitle={hotel.area}
                 chineseName={hotel.chineseName}
                 images={hotel.images}
-                badgeText={`${hotel.estNokPerPersonNight} pp`}
-                badgeVariant="dark"
+                badgeText={
+                  hotel.status === "booked"
+                    ? "Booked"
+                    : `${hotel.estNokPerPersonNight} pp`
+                }
+                badgeVariant={hotel.status === "booked" ? "forest" : "dark"}
                 aspectClass="aspect-[4/5]"
                 onClick={() => onOpenDetail({ kind: "hotel", item: hotel })}
               />
@@ -334,35 +347,33 @@ export default function CityLegView({
       {sectionTab === "alerts" ? (
         <section aria-label="Region pacing alerts" className="space-y-3">
           {regionAlerts.length === 0 ? (
-            <div className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-5 text-sm text-[var(--it-muted)]">
-              No special timing alerts on this region.
+            <div className="rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-5 text-sm text-[var(--it-muted)]">
+              No timing alerts for this region.
             </div>
           ) : (
             regionAlerts.map((alert) => (
               <div
                 key={alert.id}
-                className="rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 sm:p-5"
+                className="rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 sm:p-5"
               >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                      alert.severity === "critical"
-                        ? "bg-[#FCEEE8] text-[#B94122]"
-                        : "bg-[var(--it-soft)] text-[var(--it-accent-deep)]"
-                    }`}
-                  >
-                    <FiAlertTriangle className="h-3 w-3" aria-hidden="true" />
-                    {alert.dayRef}
-                  </span>
-                </div>
-                <h3 className="mt-2 text-base font-semibold text-[var(--it-ink)]">
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                    alert.severity === "critical"
+                      ? "bg-[var(--it-terra-soft)] text-[var(--it-terra)]"
+                      : "bg-[var(--it-soft)] text-[var(--it-accent)]"
+                  }`}
+                >
+                  <LuTriangleAlert className="h-3 w-3" aria-hidden="true" />
+                  <span>{alert.dayRef}</span>
+                </span>
+                <h3 className="font-editorial mt-2 text-lg font-medium text-[var(--it-ink)]">
                   {alert.title}
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--it-muted)]">
                   {alert.detail}
                 </p>
-                <p className="mt-2 rounded-[12px] bg-[var(--it-soft)] px-3 py-2 text-xs font-medium text-[var(--it-ink)]">
-                  Applied fix: {alert.fixApplied}
+                <p className="mt-2.5 rounded-[12px] bg-[var(--it-soft)] px-3 py-2 text-xs text-[var(--it-ink)]">
+                  {alert.fixApplied}
                 </p>
               </div>
             ))

@@ -258,7 +258,8 @@ export const TRIP_CHECKLIST_ITEMS: TripChecklistItem[] = [
     steps: [
       "Watches (Sanda, Pagani Design, Addiesdive, San Martin): order in-stock listings ONLY (avoid 预售 pre-sale) via Taobao/Tmall/JD.",
       "Ship Jan 6–7 to Kaiman Top Floor (Chengdu) OR Jan 9–10 to S·island (Chongqing). Use the hotel front desk phone + anti-locker delivery note.",
-      "Photochromic glasses take 1–5 days: visit Ciniao Optical (刺鸟眼镜, First City Bldg B 2505) on Day 1 afternoon (Jan 12).",
+      "Photochromic glasses take 1–5 days: visit Ciniao Optical (刺鸟眼镜, First City Bldg B 2505) on Day 1 afternoon (Jan 12). Bring Oslo prescription + PD; ask for grey in-stock blanks (现片, Essilor Transitions Gen S or Zeiss PhotoFusion X) and scan sealed packets (片袋) in person.",
+      "Counter script: 你好，我的度数比较常规，想配一副灰色变色镜片（比如依视路全视线 Gen S 或蔡司焕色视界 X）。我1月15日离开成都，请问你们店里有我度数的现片吗？最晚1月14日前能不能拿到？可以当面扫码验真吗？",
       "Pick up strictly before 20:00 on Jan 14, or arrange SF Express (顺丰速运) shipping to S·island Chongqing.",
     ],
     chineseRef: "刺鸟眼镜 (第一城B座2505) / 顺丰速运",

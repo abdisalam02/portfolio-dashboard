@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { FiArrowUpRight, FiCompass } from "react-icons/fi";
-import { MdFlight } from "react-icons/md";
+import { LuArrowRight, LuCompass, LuPlane } from "react-icons/lu";
 import {
   chinaItineraryData,
   RegionId,
@@ -25,8 +24,8 @@ interface OverviewHubProps {
 }
 
 /**
- * Image-heavy Overview modeled directly after Image 1 (charcoal & citron-lime hero card
- * with thumbnail strip) and Image 3 (asymmetric big-image bento + flight & sun-arc widgets).
+ * Editorial Explore hub modeled after TripGlide warm paper & forest-green hierarchy:
+ * compact 3-task readiness card, deep-scrim serif hero card, snapshot bento, and highlights.
  */
 export default function OverviewHub({
   onSelectTab,
@@ -45,21 +44,21 @@ export default function OverviewHub({
         regionId: "chengdu" as RegionId,
         label: "Chengdu",
         zh: "成都",
-        sub: "3 Nights / Pandas & Neon Towers",
+        sub: "3 nights, teahouses & street culture",
         src: regions[0].heroImages[0],
       },
       {
         regionId: "chongqing" as RegionId,
         label: "Chongqing",
         zh: "重庆",
-        sub: "3 Nights / 8D Skyline & Wulong",
+        sub: "3 nights, 8D skyline & Wulong",
         src: regions[1].heroImages[0],
       },
       {
         regionId: "yunnan" as RegionId,
         label: "Yunnan",
         zh: "云南",
-        sub: "5 Nights / Snow Peaks & TLG Gorge",
+        sub: "5 nights, snow peaks & TLG Gorge",
         src: regions[2].heroImages[0],
       },
     ],
@@ -87,7 +86,7 @@ export default function OverviewHub({
     ...regions.map((region) => ({
       id: region.id,
       title: `${region.name} (${region.chineseName})`,
-      subtitle: `${region.dateRange} / ${region.nights}n`,
+      subtitle: `${region.dateRange} (${region.nights}n)`,
       badgeText: region.weather.tempRangeC,
       image: region.heroImages[0],
       onClick: () => onSelectTab(region.id),
@@ -110,34 +109,14 @@ export default function OverviewHub({
         onOpenBookings={() => onSelectTab("bookings")}
       />
 
-      {/* IMAGE 1: Deep Ink Hero Showcase + Accent Circular Action + Thumb Strip */}
-      <section className="rounded-[20px] bg-[var(--it-ink)] p-3 text-white sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-          <div>
-            <p className="text-xs font-medium text-white/70">
-              {meta.dateRange}
-            </p>
-            <h1 className="mt-0.5 text-2xl font-semibold text-white sm:text-4xl">
-              China Winter Run
-            </h1>
-          </div>
-          <button
-            type="button"
-            onClick={() => onSelectTab("bookings")}
-            aria-label="Open bookings and checklist"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--it-accent)] text-[var(--it-accent-fg)] transition-transform hover:scale-105"
-          >
-            <FiArrowUpRight className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Hero Photo Card */}
-        <div className="relative overflow-hidden rounded-[20px] bg-black/25">
+      {/* Editorial Destination Hero Card */}
+      <section className="overflow-hidden rounded-[20px] border border-[var(--it-border)] bg-[var(--it-ink)] text-white">
+        <div className="relative">
           <ItineraryImage
             src={activeHero.src}
             alt={activeHero.label}
-            aspectClass="aspect-[16/10] sm:aspect-[21/8]"
-            radiusClass="rounded-[20px]"
+            aspectClass="aspect-[4/3] sm:aspect-[21/9]"
+            radiusClass="rounded-none"
             priority
           />
           <div
@@ -145,42 +124,59 @@ export default function OverviewHub({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(16,16,16,0.88) 0%, rgba(16,16,16,0.18) 55%, rgba(16,16,16,0.12) 100%)",
+                "linear-gradient(to top, rgba(15,24,20,0.92) 0%, rgba(15,24,20,0.42) 45%, rgba(15,24,20,0.12) 100%)",
             }}
           />
 
-          <div className="absolute left-3.5 top-3.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
-              <span className="h-2 w-2 rounded-full bg-[var(--it-accent)] ring-1 ring-white/50" />
-              {meta.totalChinaNights} Nights / 30d Visa-Free (NO)
+          <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 text-[11px] font-medium text-white/95">
+              <span>{meta.dateRange}</span>
+              <span aria-hidden="true" className="opacity-50">
+                ·
+              </span>
+              <span>30d Visa-Free</span>
             </span>
           </div>
 
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-end justify-between gap-3 sm:bottom-5 sm:left-5 sm:right-5">
-            <div>
-              <p className="text-xs font-medium text-white/80">
-                {activeHero.sub}
-              </p>
+          <div className="absolute bottom-4 left-4 right-4 space-y-3 sm:bottom-5 sm:left-6 sm:right-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-white/80">
+                  {activeHero.sub}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onSelectTab(activeHero.regionId)}
+                  className="mt-0.5 text-left hover:opacity-90"
+                >
+                  <h1 className="font-editorial text-3xl font-medium leading-tight text-white sm:text-4xl">
+                    {activeHero.label} ({activeHero.zh})
+                  </h1>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => onSelectTab(activeHero.regionId)}
-                className="mt-0.5 text-left text-2xl font-semibold text-white hover:opacity-85 sm:text-3xl"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--it-accent)] px-4 text-xs font-semibold text-[var(--it-accent-fg)] transition-opacity hover:opacity-90"
               >
-                {activeHero.label} ({activeHero.zh})
+                <span>Open</span>
+                <LuArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Image 1 Bottom Thumbnail Strip */}
+            {/* Clean Bottom Thumbnail Switcher */}
             <div className="flex items-center gap-2">
               {heroItems.map((item, idx) => (
                 <button
                   key={item.regionId}
                   type="button"
                   onClick={() => setHeroIdx(idx)}
-                  className={`relative h-12 w-16 overflow-hidden rounded-[12px] border-2 transition-all sm:h-14 sm:w-20 ${
+                  aria-label={`Preview ${item.label}`}
+                  className={`relative h-11 w-16 overflow-hidden rounded-[10px] border-2 transition-all sm:h-12 sm:w-20 ${
                     idx === heroIdx
-                      ? "border-[var(--it-accent)] ring-1 ring-white/40"
-                      : "border-white/25 opacity-75 hover:opacity-100"
+                      ? "border-[var(--it-surface)] opacity-100"
+                      : "border-white/25 opacity-70 hover:opacity-100"
                   }`}
                 >
                   <img
@@ -190,176 +186,119 @@ export default function OverviewHub({
                   />
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => onSelectTab(activeHero.regionId)}
-                className="flex h-12 items-center justify-center rounded-[12px] bg-[var(--it-accent)] px-3 text-xs font-semibold text-[var(--it-accent-fg)] hover:opacity-90 sm:h-14"
-              >
-                Open
-              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* IMAGE 3: Big Image Asymmetric Bento Grid (7 cols photo + 5 cols flight & sun-arc cards) */}
-      <section aria-label="Trip Snapshot Bento" className="grid gap-3 md:grid-cols-12">
-        {/* Left: Giant Photo Showcase */}
-        <div
-          onClick={() => onSelectTab(bentoRegion.id)}
-          className="group relative cursor-pointer overflow-hidden rounded-[20px] bg-[var(--it-ink)] md:col-span-7"
+      {/* Quiet Flight & Daylight Snapshot */}
+      <section aria-label="Trip Snapshot" className="grid gap-3 md:grid-cols-12">
+        <button
+          type="button"
+          onClick={() => onSelectTab("bookings")}
+          className="flex flex-col justify-between rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 text-left transition-colors hover:border-[var(--it-accent)] md:col-span-6"
         >
-          <ItineraryImage
-            src={bentoRegion.heroImages[1] || bentoRegion.heroImage}
-            alt={bentoRegion.name}
-            aspectClass="aspect-[4/3] md:h-full md:aspect-auto"
-            radiusClass="rounded-[20px]"
-            className="h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(16,16,16,0.86) 0%, rgba(16,16,16,0.12) 55%, rgba(16,16,16,0.15) 100%)",
-            }}
-          />
+          <div className="flex items-center justify-between gap-2 text-xs text-[var(--it-muted)]">
+            <span className="font-medium text-[var(--it-ink)]">
+              China Entry to Exit ({meta.totalChinaNights}n)
+            </span>
+            <span className="font-medium text-[var(--it-accent)]">
+              {chinaItineraryData.bookByDeadlines.length} bookings
+            </span>
+          </div>
 
-          <div
-            className="absolute left-3.5 right-3.5 top-3.5 flex flex-wrap items-center justify-between gap-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-1.5">
+          <div className="my-3.5 flex items-center justify-between gap-3">
+            <span className="font-editorial text-2xl font-medium text-[var(--it-ink)] sm:text-3xl">
+              TFU
+            </span>
+            <div className="flex flex-1 items-center gap-2 text-[var(--it-accent)]">
+              <span className="h-px flex-1 border-t border-dashed border-[var(--it-accent)]/45" />
+              <LuPlane className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="h-px flex-1 border-t border-dashed border-[var(--it-accent)]/45" />
+            </div>
+            <span className="font-editorial text-2xl font-medium text-[var(--it-ink)] sm:text-3xl">
+              KMG
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-[var(--it-muted)]">
+            <span>In: Jan 12, 13:55</span>
+            <span>Out: Jan 23, 13:00 (KBV)</span>
+          </div>
+        </button>
+
+        <div className="flex flex-col justify-between rounded-[18px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 md:col-span-6">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[var(--it-ink)]">
+              {bentoRegion.name} January Sky
+            </span>
+            <div className="flex items-center gap-1">
               {regions.map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   onClick={() => setBentoRegionId(r.id)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
                     bentoRegionId === r.id
                       ? "bg-[var(--it-accent)] text-[var(--it-accent-fg)]"
-                      : "bg-black/65 text-white hover:bg-black/85"
+                      : "text-[var(--it-muted)] hover:bg-[var(--it-soft)]"
                   }`}
                 >
                   {r.name}
                 </button>
               ))}
             </div>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--it-surface)] text-[var(--it-ink)]">
-              <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
           </div>
 
-          <div className="absolute bottom-4 left-4 right-4">
-            <p className="text-xs font-medium text-white/80">
-              {bentoRegion.dateRange} / {bentoRegion.baseNeighborhood}
-            </p>
-            <h2 className="mt-0.5 text-2xl font-semibold text-white sm:text-3xl">
-              {bentoRegion.name} ({bentoRegion.chineseName})
-            </h2>
-          </div>
-        </div>
-
-        {/* Right: Stacked Flight & Daylight Arc Cards (Image 3) */}
-        <div className="grid gap-3 md:col-span-5">
-          {/* Top Card: Flight & Exit Anchor */}
-          <button
-            type="button"
-            onClick={() => onSelectTab("bookings")}
-            className="flex flex-col justify-between rounded-[20px] border border-[var(--it-border)] bg-[var(--it-soft)] p-4 text-left transition-colors hover:border-[var(--it-ink)] sm:p-5"
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 220 52"
+            className="my-1.5 h-12 w-full"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-[var(--it-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--it-ink)]">
-                China Entry to Exit ({meta.totalChinaNights}n)
-              </span>
-              <span className="text-xs font-medium text-[var(--it-accent-deep)]">
-                {chinaItineraryData.bookByDeadlines.length} Deadlines
-              </span>
-            </div>
+            <path
+              d="M 12 44 Q 110 -6 208 44"
+              fill="none"
+              stroke="var(--it-track)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 12 44 Q 80 12 135 20"
+              fill="none"
+              stroke="var(--it-accent)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="135"
+              cy="20"
+              r="4.5"
+              fill="var(--it-surface)"
+              stroke="var(--it-accent)"
+              strokeWidth="2.5"
+            />
+          </svg>
 
-            <div className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-2xl font-semibold text-[var(--it-ink)] sm:text-3xl">
-                TFU
-              </span>
-              <div className="flex flex-1 items-center justify-center gap-1.5 px-2 text-[var(--it-accent-deep)]">
-                <span className="h-px flex-1 border-t border-dashed border-[var(--it-accent-deep)] opacity-50" />
-                <MdFlight className="h-5 w-5 shrink-0 rotate-90" aria-hidden="true" />
-                <span className="h-px flex-1 border-t border-dashed border-[var(--it-accent-deep)] opacity-50" />
-              </div>
-              <span className="text-2xl font-semibold text-[var(--it-ink)] sm:text-3xl">
-                KMG
-              </span>
-            </div>
-
-            <div className="mt-3 flex items-center justify-between text-xs text-[var(--it-muted)]">
-              <span>In: Jan 12, 13:55</span>
-              <span>Out: Jan 23, ~13:00 (KBV)</span>
-            </div>
-          </button>
-
-          {/* Bottom Card: Weather & SVG Daylight Arc */}
-          <div className="flex flex-col justify-between rounded-[20px] border border-[var(--it-border)] bg-[var(--it-surface)] p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--it-muted)]">
-                {bentoRegion.name} January Sky
-              </span>
-              <span className="rounded-full bg-[var(--it-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--it-accent-deep)]">
-                {bentoRegion.weather.conditions.split(",")[0]}
-              </span>
-            </div>
-
-            <div className="my-2">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 58"
-                className="h-14 w-full"
-              >
-                <path
-                  d="M 12 48 Q 110 -8 208 48"
-                  fill="none"
-                  stroke="var(--it-track)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 12 48 Q 80 12 135 21"
-                  fill="none"
-                  stroke="var(--it-accent)"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-                <circle
-                  cx="135"
-                  cy="21"
-                  r="5"
-                  fill="var(--it-surface)"
-                  stroke="var(--it-accent)"
-                  strokeWidth="3"
-                />
-              </svg>
-            </div>
-
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-2xl font-semibold text-[var(--it-ink)]">
-                {bentoRegion.weather.tempRangeC}
-              </p>
-              <p className="text-xs text-[var(--it-muted)]">
-                {bentoRegion.weather.sunrise} to {bentoRegion.weather.sunset}
-              </p>
-            </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="font-editorial text-2xl font-medium text-[var(--it-ink)]">
+              {bentoRegion.weather.tempRangeC}
+            </p>
+            <p className="text-xs text-[var(--it-muted)]">
+              {bentoRegion.weather.sunrise} to {bentoRegion.weather.sunset}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Skiper52 ExpandOnHover Route Showcase */}
+      {/* Explore Route */}
       <section aria-label="Explore Route" className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-[var(--it-ink)]">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-editorial text-2xl font-medium text-[var(--it-ink)]">
             Explore Route
           </h2>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--it-muted)]">
-            <FiCompass className="h-3.5 w-3.5" aria-hidden="true" />
-            Hover or tap a region
+          <span className="inline-flex items-center gap-1 text-xs text-[var(--it-muted)]">
+            <LuCompass className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Tap a region</span>
           </span>
         </div>
 
@@ -371,10 +310,10 @@ export default function OverviewHub({
               <div key={region.id} className="w-44 shrink-0">
                 <PhotoCard
                   title={`${region.name} (${region.chineseName})`}
-                  subtitle={region.dateRange}
+                  subtitle={`${region.dateRange}`}
                   images={region.heroImages}
                   badgeText={`${region.nights} Nights`}
-                  badgeVariant="lime"
+                  badgeVariant="forest"
                   aspectClass="aspect-[4/5]"
                   onClick={() => onSelectTab(region.id)}
                 />
@@ -385,8 +324,8 @@ export default function OverviewHub({
                 title="Thailand Part 2"
                 subtitle={part2ThailandPlaceholder.dateRange}
                 images={part2ThailandPlaceholder.heroImages}
-                badgeText={`${part2ThailandPlaceholder.nights} Nights / 4/4 Booked`}
-                badgeVariant="default"
+                badgeText={`${part2ThailandPlaceholder.nights} Nights`}
+                badgeVariant="dark"
                 aspectClass="aspect-[4/5]"
                 onClick={() => onSelectTab("thailand")}
               />
@@ -395,14 +334,14 @@ export default function OverviewHub({
         </div>
       </section>
 
-      {/* Big Image Highlights Grid */}
+      {/* Visual Highlights */}
       <section aria-label="Key China Highlights" className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-[var(--it-ink)]">
-            Visual Highlights
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-editorial text-2xl font-medium text-[var(--it-ink)]">
+            Highlights
           </h2>
-          <span className="text-xs font-medium text-[var(--it-muted)]">
-            Tap any photo for tips &amp; DiDi name
+          <span className="text-xs text-[var(--it-muted)]">
+            Tap any stop for details
           </span>
         </div>
 
@@ -418,7 +357,7 @@ export default function OverviewHub({
                 step.halalStatus === "halal-bonus" ? "Halal 清真" : regionName
               }
               badgeVariant={
-                step.halalStatus === "halal-bonus" ? "lime" : "dark"
+                step.halalStatus === "halal-bonus" ? "halal" : "dark"
               }
               aspectClass="aspect-[4/5]"
               onClick={() => onOpenDetail({ kind: "step", item: step })}
