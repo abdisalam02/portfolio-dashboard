@@ -751,5 +751,561 @@
     "imageStatus": "seeded",
     "sourcePlatform": "manual",
     "createdAt": "2026-12-13T03:00:00.000Z"
+  },
+  {
+    "id": "cq-spot-pride-of-times",
+    "name": "Pride of Times 32F Rooftop",
+    "chineseName": "时代天骄 (新华路4号附1号 RT32)",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Chaotianmen / Jiefangbei",
+    "note": "Open-air rooftop wedged inside high-rises facing Raffles City directly ahead. Top cyberpunk photo frame and Saturday backup if the drone show is paused.",
+    "bestTime": "19:00–23:00",
+    "estCost": "~¥58",
+    "transitTip": "10m walk from S·island to No. 4 Attached No. 1 Xinhua Rd, take lift to 32F RT32.",
+    "halalHint": false,
+    "coords": [
+      106.5808,
+      29.5612
+    ],
+    "image": "/itinerary/images/chongqing-skyline-4.jpg",
+    "images": [
+      "/itinerary/images/chongqing-skyline-4.jpg",
+      "/itinerary/images/chongqing-skyline-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-xiahaoli",
+    "name": "Xiahaoli Old Street",
+    "chineseName": "下浩里老街",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "South Bank / Nanbin Rd",
+    "note": "Restored lantern-lit hillside alleys with stone steps, independent lifestyle studios, and the archway framing Dongshuimen Bridge.",
+    "bestTime": "18:00–21:30",
+    "estCost": "Free",
+    "transitTip": "Metro Line 6 to Shangxinjie or Danzishi; pair with Changjiahui drone show.",
+    "halalHint": false,
+    "coords": [
+      106.5916,
+      29.5605
+    ],
+    "image": "/itinerary/images/chongqing-shibati-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-shibati-2.jpg",
+      "/itinerary/images/chongqing-hongyadong-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-commune-changjiahui",
+    "name": "COMMUNE 2F Changjiahui",
+    "chineseName": "COMMUNE幻师 (长嘉汇店2楼)",
+    "regionId": "chongqing",
+    "category": "food",
+    "neighborhood": "Changjiahui / Nanbin Rd",
+    "note": "Top drone-show dining pick: Western menu (easiest pork-free dishes) plus panoramic 2F river windows facing Raffles City.",
+    "bestTime": "19:00–21:30 (Sat)",
+    "estCost": "¥100–180",
+    "transitTip": "Metro Line 6 to Danzishi (Nanbin Rd closes to cars ~16:00 on show nights). Reserve 2F window early.",
+    "halalHint": false,
+    "coords": [
+      106.5821,
+      29.5813
+    ],
+    "image": "/itinerary/images/chongqing-skyline-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-skyline-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-sparkling-sky-bar",
+    "name": "Sparkling Sky Bar L6",
+    "chineseName": "北纬30°重庆之眼 (长嘉汇L6)",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Changjiahui / Nanbin Rd",
+    "note": "Open-air L6 terrace beside Sisyphe Books with 270-degree river panorama, Sky Mirror, and crystal wall. Opens 19:30; physical passport required.",
+    "bestTime": "19:30–22:30",
+    "estCost": "¥80–160 drink",
+    "transitTip": "No. 69 Taichang Rd, Changjiahui Shopping Park L6 (Metro Line 6 Danzishi).",
+    "halalHint": false,
+    "coords": [
+      106.5824,
+      29.5816
+    ],
+    "image": "/itinerary/images/chongqing-skyline-view.jpg",
+    "images": [
+      "/itinerary/images/chongqing-skyline-view.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-yinghuadu",
+    "name": "Ying Hua Du Hotpot 3F",
+    "chineseName": "莺花渡火锅 (长嘉汇店3楼)",
+    "regionId": "chongqing",
+    "category": "food",
+    "neighborhood": "Changjiahui / Nanbin Rd",
+    "note": "River-view beef-tallow hotpot overlooking Raffles City; high minimum spend on drone show window tables. Skip pork buns.",
+    "bestTime": "19:00–22:00",
+    "estCost": "¥150–300+",
+    "transitTip": "Changjiahui 3F (Metro Line 6 Danzishi). Qingshu Chinese is another scenic option if verifying dish by dish.",
+    "halalHint": false,
+    "coords": [
+      106.5819,
+      29.581
+    ],
+    "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-hotpot-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-chongqing-zoo",
+    "name": "Chongqing Zoo Pandas (East Gate 2)",
+    "chineseName": "重庆动物园 (东二门)",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Jiulongpo / Yangjiaping",
+    "note": "Active morning giant pandas at the famous four-panda table plus overhead red panda walkways. Enter East Gate 2 to skip uphill detours.",
+    "bestTime": "08:30–10:30",
+    "estCost": "¥25",
+    "transitTip": "Metro Line 2 to Zoo Station; 10m DiDi afterward to Huangjueping Graffiti Street.",
+    "halalHint": false,
+    "coords": [
+      106.5022,
+      29.5066
+    ],
+    "image": "/itinerary/images/chengdu-panda-valley.jpg",
+    "images": [
+      "/itinerary/images/chengdu-panda-valley.jpg",
+      "/itinerary/images/chengdu-red-panda.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-huangjueping",
+    "name": "Huangjueping Graffiti Street",
+    "chineseName": "黄桷坪涂鸦艺术街",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Jiulongpo / Art District",
+    "note": "Long mural-covered residential avenue outside Sichuan Fine Arts Institute. Pair directly with Jiaotong Teahouse and Jun Ge Bunker Bookstore.",
+    "bestTime": "10:30–13:00",
+    "estCost": "Free",
+    "transitTip": "10m DiDi east from Chongqing Zoo East Gate 2.",
+    "halalHint": false,
+    "coords": [
+      106.5403,
+      29.4908
+    ],
+    "image": "/itinerary/images/saved-park-1.jpg",
+    "images": [
+      "/itinerary/images/saved-park-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-jiaotong-tea",
+    "name": "Jiaotong Teahouse",
+    "chineseName": "交通茶馆",
+    "regionId": "chongqing",
+    "category": "cafe",
+    "neighborhood": "Huangjueping / Jiulongpo",
+    "note": "Old-school 1987 timber-beam local teahouse with wooden benches, thermos flasks, and covered-bowl jasmine tea.",
+    "bestTime": "10:30–15:00",
+    "estCost": "~¥10–15",
+    "transitTip": "Steps off Huangjueping main mural street.",
+    "halalHint": false,
+    "coords": [
+      106.5408,
+      29.4912
+    ],
+    "image": "/itinerary/images/chengdu-heming-tea.jpg",
+    "images": [
+      "/itinerary/images/chengdu-heming-tea.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-junge-bookstore",
+    "name": "Jun Ge Bunker Bookstore",
+    "chineseName": "军哥书屋",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Huangjueping / Jiulongpo",
+    "note": "Atmospheric independent second-hand bookstore tucked inside an old brick house near railway tracks.",
+    "bestTime": "10:30–16:30",
+    "estCost": "Free entry",
+    "transitTip": "Short downhill walk from Jiaotong Teahouse in Huangjueping.",
+    "halalHint": false,
+    "coords": [
+      106.5422,
+      29.4895
+    ],
+    "image": "/itinerary/images/chengdu-zhongshuge.jpg",
+    "images": [
+      "/itinerary/images/chengdu-zhongshuge.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-huguang",
+    "name": "Huguang Guild Hall",
+    "chineseName": "湖广会馆",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Yuzhong / Dongshuimen",
+    "note": "Mustard-yellow Qing-dynasty guild courtyards and carved opera stages resting directly under the red Dongshuimen Bridge.",
+    "bestTime": "09:00–17:00",
+    "estCost": "¥32",
+    "transitTip": "10m walk east from Jiefangbei / S·island. Open 09:00–18:00.",
+    "halalHint": false,
+    "coords": [
+      106.5834,
+      29.5611
+    ],
+    "image": "/itinerary/images/chongqing-shibati.jpg",
+    "images": [
+      "/itinerary/images/chongqing-shibati.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-shancheng-lane",
+    "name": "Shancheng Lane Cliff Walk",
+    "chineseName": "山城巷",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Qixinggang / Yuzhong",
+    "note": "Historic cliffside plankway linking old brick houses down toward Shibati with open Yangtze river viewpoints.",
+    "bestTime": "09:30–17:00",
+    "estCost": "Free",
+    "transitTip": "Start uphill at Metro Line 1/10 Qixinggang Exit 1 and walk downhill into Shibati.",
+    "halalHint": false,
+    "coords": [
+      106.5653,
+      29.5529
+    ],
+    "image": "/itinerary/images/chongqing-shibati-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-shibati-2.jpg",
+      "/itinerary/images/chongqing-shibati.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-baixiangju",
+    "name": "Baixiangju 24F Skybridge Building",
+    "chineseName": "白象居",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Jiefangbei / Chaotianmen",
+    "note": "24-story residential block without elevators connecting multiple road levels and framing passing Yangtze Cableway cabins.",
+    "bestTime": "10:00–17:00",
+    "estCost": "Free",
+    "transitTip": "6m walk south from Luohan Temple / S·island. Respect residents.",
+    "halalHint": false,
+    "coords": [
+      106.5802,
+      29.5572
+    ],
+    "image": "/itinerary/images/chongqing-jiefangbei-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-jiefangbei-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-capybara-house",
+    "name": "Capybara House (Huixing Rd)",
+    "chineseName": "卡皮巴拉之家 (汇星路2号)",
+    "regionId": "chongqing",
+    "category": "cafe",
+    "neighborhood": "Yubei / Liangjiang New Area",
+    "note": "Active capybara cafe in Jinshan Subdistrict (skip closed Beibin Rd branch). Pair with The Ring Mall en route north to CKG Airport.",
+    "bestTime": "15:00–18:00",
+    "estCost": "~¥68–108",
+    "transitTip": "No. 2 Huixing Rd, Liangjiang New Area; ~25m DiDi from there/The Ring to CKG T3.",
+    "halalHint": false,
+    "coords": [
+      106.5595,
+      29.6315
+    ],
+    "image": "/itinerary/images/saved-cafe-2.jpg",
+    "images": [
+      "/itinerary/images/saved-cafe-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-the-ring",
+    "name": "The Ring Indoor Forest Mall",
+    "chineseName": "重庆光环购物公园",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Yubei / Chongguang",
+    "note": "7-story glass botanical atrium with waterfalls, floating walkways, SND branch, luggage desk, and airport-side dining.",
+    "bestTime": "15:30–19:00",
+    "estCost": "Free entry",
+    "transitTip": "Metro Line 5 Chongguang Station; ~25m DiDi to CKG Terminal 3.",
+    "halalHint": false,
+    "coords": [
+      106.5266,
+      29.6516
+    ],
+    "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-raffles-skywalk",
+    "name": "Raffles City Crystal Skywalk",
+    "chineseName": "重庆来福士探索舱",
+    "regionId": "chongqing",
+    "category": "sight",
+    "neighborhood": "Chaotianmen / Yuzhong",
+    "note": "Optional cantilevered glass-bottom skybridge thrill (¥198). Skip the standard ¥128 indoor deck.",
+    "bestTime": "14:00–18:30",
+    "estCost": "¥198",
+    "transitTip": "10m walk from S·island to Chaotianmen Raffles City.",
+    "halalHint": false,
+    "coords": [
+      106.5831,
+      29.5676
+    ],
+    "image": "/itinerary/images/chongqing-skyline-3.jpg",
+    "images": [
+      "/itinerary/images/chongqing-skyline-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-liyan-baguo",
+    "name": "Liyan Baguo Palace Banquet",
+    "chineseName": "华礼宴·礼宴巴国",
+    "regionId": "chongqing",
+    "category": "food",
+    "neighborhood": "Jiulongpo / Baguocheng",
+    "note": "Immersive Ba-Yu palace lunch banquet with costumed performances. Book 1–2 weeks ahead and request strictly no pork and no lard.",
+    "bestTime": "12:00 Lunch",
+    "estCost": "~¥280–580",
+    "transitTip": "Bldg 15, No. 6 Hongshi Ave, Baguocheng Park (Jiulongpo).",
+    "halalHint": false,
+    "coords": [
+      106.4725,
+      29.4988
+    ],
+    "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-hotpot-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-shancheng-lamb",
+    "name": "Shancheng Lamb Restaurant",
+    "chineseName": "山城羊肉馆 (民生路9号阳光星座2楼)",
+    "regionId": "chongqing",
+    "category": "food",
+    "neighborhood": "Jiefangbei / Minsheng Rd",
+    "note": "Classic local spot serving clear lamb broth, braised lamb platters, and rice noodles right opposite Shihuishi market.",
+    "bestTime": "11:30–14:00 / 18:00–20:30",
+    "estCost": "¥35–75",
+    "transitTip": "6m walk west from S·island / Metro Line 2 Jiaochangkou.",
+    "halalHint": false,
+    "coords": [
+      106.5738,
+      29.5562
+    ],
+    "image": "/itinerary/images/saved-noodles-1.jpg",
+    "images": [
+      "/itinerary/images/saved-noodles-1.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-bunker-hotpot",
+    "name": "Underground City Bunker Hotpot",
+    "chineseName": "地下之城老火锅 (吉安路临5号4号洞)",
+    "regionId": "chongqing",
+    "category": "food",
+    "neighborhood": "Liangjiang / Longtousi",
+    "note": "Air-raid shelter tunnel beef-tallow hotpot near Longtousi Park South Gate. Order beef, lamb, and veggies; double-check no pork.",
+    "bestTime": "17:00–22:00",
+    "estCost": "¥90–140",
+    "transitTip": "No. 5 Attached Tunnel 4, Ji'an Rd, Longtousi, Liangjiang New Area.",
+    "halalHint": false,
+    "coords": [
+      106.546,
+      29.6197
+    ],
+    "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+    "images": [
+      "/itinerary/images/chongqing-hotpot-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-snd-wfc",
+    "name": "SND Concept Store (WFC)",
+    "chineseName": "SND (重庆环球金融中心1-2楼)",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Jiefangbei Core",
+    "note": "Flagship avant-garde menswear and unisex select shop (Jil Sander, Lemaire, Wooyoungmi) inside a brutalist two-level showroom.",
+    "bestTime": "11:00–21:00",
+    "estCost": "Designer tier",
+    "transitTip": "3m walk from S·island at No. 188 Minzu Rd, WFC 1F–2F.",
+    "halalHint": false,
+    "coords": [
+      106.578,
+      29.558
+    ],
+    "image": "/itinerary/images/chongqing-jiefangbei.jpg",
+    "images": [
+      "/itinerary/images/chongqing-jiefangbei.jpg",
+      "/itinerary/images/chengdu-taikooli-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-daijia-vintage",
+    "name": "Daijia Alley & 3RE CLOSET Vintage",
+    "chineseName": "戴家巷 / 3RE CLOSET古着",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Jiefangbei / Hongyadong Cliff",
+    "note": "Cliffside street above Hongyadong with second-hand circulation shops, vintage work jackets, and silver accessories (3RE CLOSET at No. 25 Unit 1).",
+    "bestTime": "13:00–19:00",
+    "estCost": "¥80–450",
+    "transitTip": "5m walk north from Chopsticks Museum / Jiefangbei.",
+    "halalHint": false,
+    "coords": [
+      106.5788,
+      29.5618
+    ],
+    "image": "/itinerary/images/chongqing-hongyadong-3.jpg",
+    "images": [
+      "/itinerary/images/chongqing-hongyadong-3.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-beicang-fangyuan",
+    "name": "Beicang Cultural Park & Fangyuan LIVE",
+    "chineseName": "北仓文创街区 / 观音桥方圆LIVE",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Guanyinqiao / Jiangbei",
+    "note": "Converted textile warehouse district (vintage studios, Beicang Library, indie cafes) paired with underground streetwear mall Fangyuan LIVE (YESCCI).",
+    "bestTime": "13:00–20:30",
+    "estCost": "Free entry",
+    "transitTip": "Metro Line 3 to Guanyinqiao Station.",
+    "halalHint": false,
+    "coords": [
+      106.5325,
+      29.5785
+    ],
+    "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+    "images": [
+      "/itinerary/images/chengdu-taikooli-2.jpg",
+      "/itinerary/images/saved-cafe-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "cq-spot-testbed2",
+    "name": "TESTBED 2 Creative Park (Eling)",
+    "chineseName": "鹅岭二厂文创公园",
+    "regionId": "chongqing",
+    "category": "shopping",
+    "neighborhood": "Eling Hill / Yuzhong",
+    "note": "Industrial printing-factory park perched high above Yuzhong with rooftops, independent print tees, workwear shops, and coffee.",
+    "bestTime": "14:00–18:00",
+    "estCost": "Free entry",
+    "transitTip": "Short uphill walk or 10m DiDi from Liziba Station.",
+    "halalHint": false,
+    "coords": [
+      106.532,
+      29.5525
+    ],
+    "image": "/itinerary/images/chongqing-liziba-2.jpg",
+    "images": [
+      "/itinerary/images/chongqing-liziba-2.jpg"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-25T03:20:00.000Z"
   }
 ]

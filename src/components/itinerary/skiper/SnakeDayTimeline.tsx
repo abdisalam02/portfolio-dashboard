@@ -47,6 +47,7 @@ function resolveStepCategory(step: TimelineStep): CategoryMeta {
   if (t.includes("optical") || t.includes("glasses") || t.includes("ciniao") || t.includes("jins")) {
     return { label: "Optical", kind: "optical" };
   }
+  if (step.stepType === "sight") return { label: "Sight", kind: "sight" };
   if (
     t.includes("shopping") ||
     t.includes("vintage") ||
@@ -57,7 +58,13 @@ function resolveStepCategory(step: TimelineStep): CategoryMeta {
     t.includes("dongjiao") ||
     t.includes("skp") ||
     t.includes("taikoo li") ||
-    t.includes("yulin")
+    t.includes("yulin") ||
+    t.includes("snd") ||
+    t.includes("3re") ||
+    t.includes("fangyuan") ||
+    t.includes("beicang") ||
+    t.includes("the ring") ||
+    t.includes("daijia")
   ) {
     return { label: "Shopping", kind: "shopping" };
   }
@@ -68,11 +75,13 @@ function resolveStepCategory(step: TimelineStep): CategoryMeta {
     t.includes("heming") ||
     t.includes("coffee") ||
     t.includes("cafe") ||
-    t.includes("bakery")
+    t.includes("bakery") ||
+    t.includes("wadingding") ||
+    t.includes("jiaotong") ||
+    t.includes("capybara")
   ) {
     return { label: "Tea & Cafe", kind: "cafe" };
   }
-  if (step.stepType === "sight") return { label: "Sight", kind: "sight" };
   return { label: "Activity", kind: "activity" };
 }
 
@@ -88,7 +97,16 @@ function CategoryIcon({ kind }: { kind: CategoryMeta["kind"] }) {
 
 function UtilityIcon({ step }: { step: TimelineStep }) {
   const t = step.title.toLowerCase();
-  if (t.includes("flight") || t.includes("land") || t.includes("airport") || t.includes("tfu") || t.includes("kmg")) {
+  if (
+    t.includes("flight") ||
+    t.includes("land") ||
+    t.includes("airport") ||
+    t.includes("tfu") ||
+    t.includes("kmg") ||
+    t.includes("ckg") ||
+    t.includes("ljg") ||
+    t.includes("3u8011")
+  ) {
     return <LuPlane className="h-4 w-4" aria-hidden="true" />;
   }
   if (t.includes("train") || t.includes("metro") || t.includes("xipu") || t.includes("dujiangyan station")) {

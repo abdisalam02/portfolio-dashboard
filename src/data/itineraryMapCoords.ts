@@ -20,10 +20,12 @@ export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
     { id: "yulin", label: "Yulin", center: [104.056, 30.633], zoom: 14.2, pitch: 0 },
   ],
   chongqing: [
-    { id: "all", label: "All Chongqing", center: [107.15, 29.5], zoom: 8.3, pitch: 0 },
-    { id: "yuzhong", label: "Jiefangbei & Hongyadong", center: [106.577, 29.56], zoom: 13.6, pitch: 45 },
-    { id: "west", label: "Ciqikou & Liziba", center: [106.495, 29.566], zoom: 12.2, pitch: 25 },
-    { id: "wulong", label: "Wulong Karst", center: [107.792, 29.425], zoom: 11.8, pitch: 20 },
+    { id: "all", label: "Urban Chongqing", center: [106.565, 29.565], zoom: 12.1, pitch: 0 },
+    { id: "yuzhong", label: "Jiefangbei & Raffles", center: [106.579, 29.561], zoom: 14.4, pitch: 0 },
+    { id: "southbank", label: "Xiahaoli & Changjiahui", center: [106.587, 29.571], zoom: 13.7, pitch: 0 },
+    { id: "zoo", label: "Zoo & Graffiti St", center: [106.521, 29.499], zoom: 13.2, pitch: 0 },
+    { id: "north", label: "Beicang & The Ring", center: [106.535, 29.615], zoom: 12.2, pitch: 0 },
+    { id: "wulong", label: "Wulong Karst", center: [107.792, 29.425], zoom: 12.1, pitch: 0 },
   ],
   yunnan: [
     { id: "all", label: "All Yunnan", center: [101.4, 26.2], zoom: 6.5, pitch: 0 },
@@ -61,27 +63,27 @@ export const STEP_COORDS: Record<string, [number, number]> = {
   "d3-s4": [104.0762, 30.6548],
   "d3-s5": [104.0458, 30.6598],
 
-  // Chongqing Day 4
+  // Chongqing Day 4 (Arrival, Temple Mist Cafe, Daijia Vintage & Hongyadong)
   "d4-s1": [106.5495, 29.6095],
   "d4-s2": [106.5772, 29.5572],
   "d4-s3": [106.5821, 29.5605],
   "d4-s4": [106.5785, 29.5588],
-  "d4-s5": [106.5774, 29.5582],
+  "d4-s5": [106.5792, 29.5602],
   "d4-s6": [106.5792, 29.5628],
   "d4-s7": [106.6095, 29.5522],
 
-  // Chongqing Day 5
-  "d5-s1": [106.5732, 29.5528],
+  // Chongqing Day 5 (Shancheng/Shibati, 1949, Liziba, Kuixinglou, Cloud Eye, Deyi, Changjiahui, Halal)
+  "d5-s1": [106.5688, 29.5529],
   "d5-s2": [106.4508, 29.5812],
   "d5-s3": [106.4472, 29.5785],
   "d5-s4": [106.5378, 29.5535],
   "d5-s5": [106.5742, 29.5618],
   "d5-s6": [106.5795, 29.5592],
   "d5-s7": [106.5748, 29.5542],
-  "d5-s8": [106.5882, 29.5665],
+  "d5-s8": [106.5855, 29.5745],
   "d5-s9": [106.5718, 29.5522],
 
-  // Chongqing Day 6 (Wulong)
+  // Chongqing Day 6 (Wulong Karst & Bayi Haochi)
   "d6-s1": [106.678, 29.476],
   "d6-s2": [107.7918, 29.431],
   "d6-s3": [107.8045, 29.4292],
@@ -90,10 +92,12 @@ export const STEP_COORDS: Record<string, [number, number]> = {
   "d6-s6": [107.752, 29.326],
   "d6-s7": [106.5762, 29.5562],
 
-  // Yunnan Day 7 (Chongqing to Lijiang & Shuhe late arrival)
-  "d7-s1": [106.5772, 29.5572],
-  "d7-s2": [100.246, 26.6792],
-  "d7-s3": [100.2055, 26.9218],
+  // Chongqing Day 7 (Zoo, Graffiti St, Shancheng Lamb, Capybara & The Ring; d7-s5 flight excluded as edge chip)
+  "d7-s1": [106.5022, 29.5066],
+  "d7-s2": [106.5403, 29.4908],
+  "d7-s3": [106.5768, 29.5568],
+  "d7-s4": [106.5286, 29.6540],
+  "d7-s5": [100.2460, 26.6792],
 
   // Yunnan Day 8 (Shuhe & Lijiang Old Town)
   "d8-s1": [100.2055, 26.9218],
@@ -137,11 +141,12 @@ export const BACKUP_COORDS: Record<string, [number, number]> = {
   "d2-b1": [104.0695, 30.5808],
   "d2-b2": [103.6138, 30.9958],
   "d3-b1": [103.6535, 31.0285],
-  "d4-b1": [106.5782, 29.5585],
+  "d4-b1": [106.5325, 29.5785],
   "d4-b2": [106.5768, 29.5578],
-  "d5-b1": [106.5762, 29.5618],
+  "d5-b1": [106.5808, 29.5612],
   "d5-b2": [106.5838, 29.5588],
-  "d6-b1": [106.574, 29.5535],
+  "d6-b1": [106.5916, 29.5605],
+  "d6-b2": [106.5775, 29.5572],
   "d7-b1": [100.2055, 26.9218],
   "d8-b1": [100.2338, 26.883],
   "d9-b1": [100.215, 26.9602],

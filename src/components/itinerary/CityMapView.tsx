@@ -140,9 +140,27 @@ const REGION_OPTIONS: { id: RegionId; label: string }[] = [
   { id: "yunnan", label: "Yunnan" },
 ];
 
-// Exclude remote airport arrival pins from urban bounds & city routes
-function isOutlierAirportPin(regionId: RegionId, stepId: string): boolean {
-  return regionId === "chengdu" && stepId === "d1-s1";
+// Exclude remote airport arrival/departure & (on All view) far-east Wulong pins from urban bounds
+function isOutlierStepPin(
+  regionId: RegionId,
+  stepId: string,
+  dayFilter: number | "all"
+): boolean {
+  if (regionId === "chengdu" && stepId === "d1-s1") return true;
+  if (regionId === "chongqing") {
+    if (stepId === "d7-s5") return true;
+    if (
+      dayFilter === "all" &&
+      (stepId === "d6-s2" ||
+        stepId === "d6-s3" ||
+        stepId === "d6-s4" ||
+        stepId === "d6-s5" ||
+        stepId === "d6-s6")
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function lucideSvg(inner: string, size = 15): string {
@@ -242,7 +260,11 @@ function resolvePinCategory(item: PinnedItem): PinCategoryKey {
     t.includes("tea garden") ||
     t.includes("teahouse") ||
     t.includes("heming") ||
-    t.includes("bakery")
+    t.includes("bakery") ||
+    t.includes("wadingding") ||
+    t.includes("dede") ||
+    t.includes("jiaotong") ||
+    t.includes("capybara")
   ) {
     return "cafe";
   }
@@ -255,7 +277,15 @@ function resolvePinCategory(item: PinnedItem): PinCategoryKey {
     t.includes("dongjiao") ||
     t.includes("skp") ||
     t.includes("dachuan") ||
-    t.includes("taikoo li")
+    t.includes("taikoo li") ||
+    t.includes("snd") ||
+    t.includes("3re") ||
+    t.includes("fangyuan") ||
+    t.includes("beicang") ||
+    t.includes("the ring") ||
+    t.includes("testbed") ||
+    t.includes("daijia") ||
+    t.includes("streetwear")
   ) {
     return "shopping";
   }
@@ -408,7 +438,19 @@ function matchesCategoryStep(step: TimelineStep, cat: MapCategoryFilter): boolea
   if (cat === "saved") return false;
   const t = `${step.title} ${step.winterTip}`.toLowerCase();
   if (cat === "food") return step.stepType === "food" || step.halalStatus === "halal-bonus";
-  if (cat === "cafe") return t.includes("cafe") || t.includes("coffee") || t.includes("tea") || t.includes("bakery") || t.includes("heming");
+  if (cat === "cafe") {
+    return (
+      t.includes("cafe") ||
+      t.includes("coffee") ||
+      t.includes("tea") ||
+      t.includes("bakery") ||
+      t.includes("heming") ||
+      t.includes("wadingding") ||
+      t.includes("dede") ||
+      t.includes("jiaotong") ||
+      t.includes("capybara")
+    );
+  }
   if (cat === "sight") return step.stepType === "sight";
   if (cat === "shopping") {
     return (
@@ -421,7 +463,15 @@ function matchesCategoryStep(step: TimelineStep, cat: MapCategoryFilter): boolea
       t.includes("dongjiao") ||
       t.includes("skp") ||
       t.includes("shopping") ||
-      t.includes("dachuan")
+      t.includes("dachuan") ||
+      t.includes("snd") ||
+      t.includes("3re") ||
+      t.includes("fangyuan") ||
+      t.includes("beicang") ||
+      t.includes("the ring") ||
+      t.includes("testbed") ||
+      t.includes("daijia") ||
+      t.includes("streetwear")
     );
   }
   return true;
@@ -552,11 +602,19 @@ export default function CityMapView({
     [days, dayFilter]
   );
 
-  // Remote airport arrival step shown as compact edge chip on Chengdu Day 1
-  const airportEdgeStep = useMemo(() => {
-    if (region.id !== "chengdu" || dayFilter !== 1) return null;
-    const d1 = days.find((d) => d.dayNumber === 1);
-    return d1?.steps.find((s) => s.id === "d1-s1") || null;
+  // Remote airport arrival/departure step shown as compact edge chip
+  const airportEdgeInfo = useMemo(() => {
+    if (region.id === "chengdu" && dayFilter === 1) {
+      const d1 = days.find((d) => d.dayNumber === 1);
+      const step = d1?.steps.find((s) => s.id === "d1-s1");
+      return step ? { step, label: "TFU Airport to Kaiman", sub: "60m DiDi" } : null;
+    }
+    if (region.id === "chongqing" && dayFilter === 7) {
+      const d7 = days.find((d) => d.dayNumber === 7);
+      const step = d7?.steps.find((s) => s.id === "d7-s5");
+      return step ? { step, label: "CKG T3 to Lijiang (3U8011)", sub: "20:30 flight" } : null;
+    }
+    return null;
   }, [region.id, days, dayFilter]);
 
   const dayTrailSteps = useMemo<Extract<PinnedItem, { kind: "step" }>[]>(() => {
@@ -566,7 +624,7 @@ export default function CityMapView({
     const list: Extract<PinnedItem, { kind: "step" }>[] = [];
     let counter = 1;
     for (const step of targetDay.steps) {
-      if (isOutlierAirportPin(region.id, step.id)) continue;
+      if (isOutlierStepPin(region.id, step.id, dayFilter)) continue;
       const coords = STEP_COORDS[step.id];
       if (!coords) continue;
       list.push({ id: step.id, kind: "step", order: counter++, day: targetDay, step, coords });
@@ -579,7 +637,7 @@ export default function CityMapView({
     let counter = 1;
     for (const day of filteredDays) {
       for (const step of day.steps) {
-        if (isOutlierAirportPin(region.id, step.id)) continue;
+        if (isOutlierStepPin(region.id, step.id, dayFilter)) continue;
         const coords = STEP_COORDS[step.id];
         if (!coords) continue;
         const ord = counter++;
@@ -588,7 +646,7 @@ export default function CityMapView({
       }
     }
     return out;
-  }, [filteredDays, catFilter, region.id]);
+  }, [filteredDays, catFilter, region.id, dayFilter]);
 
   const stayPins = useMemo<Extract<PinnedItem, { kind: "hotel" }>[]>(() => {
     if (dayFilter !== "all" && catFilter !== "stay") return [];
@@ -681,7 +739,10 @@ export default function CityMapView({
 
     for (const day of filteredDays) {
       const urbanSteps = day.steps.filter(
-        (s) => !isOutlierAirportPin(region.id, s.id) && visibleStepIdSet.has(s.id) && Boolean(STEP_COORDS[s.id])
+        (s) =>
+          !isOutlierStepPin(region.id, s.id, dayFilter) &&
+          visibleStepIdSet.has(s.id) &&
+          Boolean(STEP_COORDS[s.id])
       );
       for (let i = 0; i + 1 < urbanSteps.length; i++) {
         const s1 = urbanSteps[i];
@@ -1236,19 +1297,19 @@ export default function CityMapView({
           ) : null}
         </div>
 
-        {/* Remote Airport Arrival Edge Chip (Day 1 Chengdu only) */}
-        {airportEdgeStep ? (
+        {/* Remote Airport Arrival / Departure Edge Chip */}
+        {airportEdgeInfo ? (
           <button
             type="button"
-            onClick={() => onOpenDetail({ kind: "step", item: airportEdgeStep })}
+            onClick={() => onOpenDetail({ kind: "step", item: airportEdgeInfo.step })}
             className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--it-border)] bg-[#FCFBF8]/95 px-3 py-1 text-[11px] font-medium text-[var(--it-ink)] shadow-sm backdrop-blur-md" /* design-ok */
           >
             <LuPlane className="h-3 w-3 text-[var(--it-accent)]" aria-hidden="true" />
-            <span>TFU Airport to Kaiman</span>
+            <span>{airportEdgeInfo.label}</span>
             <span aria-hidden="true" className="opacity-45">
               ·
             </span>
-            <span className="text-[var(--it-muted)]">60m DiDi</span>
+            <span className="text-[var(--it-muted)]">{airportEdgeInfo.sub}</span>
           </button>
         ) : null}
       </div>

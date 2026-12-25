@@ -362,7 +362,27 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "/itinerary/images/chongqing-skyline-view.jpg",
             "/itinerary/images/chongqing-skyline-2.jpg",
           ],
-        },
+                  videoPreviews: [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: S·island 43F",
+              "url": "https://www.tiktok.com/search?q=S%20island%20high%20altitude%20hotel%20Chongqing%20Jiefangbei%20%E9%87%8D%E5%BA%86S%20island%E9%AB%98%E7%A9%BA%E6%B1%9F%E6%99%AF%E9%85%92%E5%BA%97",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Jiefangbei high-rise",
+              "url": "https://www.youtube.com/results?search_query=Chongqing%20high%20altitude%20river%20view%20hotel%20Jiefangbei%20%E9%87%8D%E5%BA%86%E8%A7%A3%E6%94%BE%E7%A2%91%E9%AB%98%E7%A9%BA%E9%85%92%E5%BA%97%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          shotList: [
+            "43F floor-to-ceiling night river and Jiefangbei skyline window view.",
+            "High-rise lobby arrival inside Xinhua International, No. 27 Minquan Rd.",
+            "Walkable street-level distance: 170m to Jiefangbei, 8m to Deyi World, 560m to Shibati."
+          ],
+          lookForNote: "Reception sits on 43F of Xinhua International. Confirm front-desk parcel holding for Jan 9–10 watch orders and any SF Express optical shipment from Chengdu.",
+},
       ],
     },
     {
@@ -1644,703 +1664,1906 @@ export const chinaItineraryData: ChinaItineraryConfig = {
 
     // ===================== CHONGQING =====================
     {
-      dayNumber: 4,
-      date: "2027-01-15",
-      weekdayLabel: "Fri Jan 15",
-      regionId: "chongqing",
-      headline: "Bullet Train Arrival, Temple Cafe & River Cyberpunk",
-      baseLocation: "Jiefangbei / Chaotianmen",
-      steps: [
+      "dayNumber": 4,
+      "date": "2027-01-15",
+      "weekdayLabel": "Fri Jan 15",
+      "regionId": "chongqing",
+      "headline": "Bullet Train Arrival, Temple Mist Cafe, Cliff Vintage & Hongyadong",
+      "baseLocation": "Jiefangbei / Xinhua International",
+      "steps": [
         {
-          id: "d4-s1",
-          timeSlot: "08:30–11:30",
-          duration: "3h 00m",
-          title: "Bullet Train: Chengdu East to Chongqing North/West",
-          chineseName: "成都东站 → 重庆北站 / 重庆西站",
-          stepType: "transit",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "Chongqing North/West to Jiefangbei hotel (after 25m Metro ¥4 + 1h 15m CRH ¥154)",
-            estMinutes: 25,
-            estRmb: "¥35",
+          "id": "d4-s1",
+          "timeSlot": "08:30–11:30",
+          "duration": "3h 00m",
+          "title": "Bullet Train: Chengdu East to Chongqing North/West",
+          "chineseName": "成都东站 -> 重庆北站 / 重庆西站",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "25m DiDi to S·island 43F",
+            "routeDetail": "Chongqing North/West to Xinhua International (after 25m Metro ¥4 + 1h 15m CRH ¥154)",
+            "estMinutes": 25,
+            "estRmb": "¥35"
           },
-          winterTip:
-            "Target a 09:15–09:45 G-train so you reach Jiefangbei smoothly before midday rush.",
-          image: "/itinerary/images/chongqing-skyline-view.jpg",
-          images: [
+          "winterTip": "Target a 09:15–09:45 G-train so you reach Jiefangbei smoothly before midday rush. Passport scans directly at the gate.",
+          "image": "/itinerary/images/chongqing-skyline-view.jpg",
+          "images": [
             "/itinerary/images/chongqing-skyline-view.jpg",
-            "/itinerary/images/chongqing-skyline-2.jpg",
+            "/itinerary/images/chongqing-skyline-2.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Shorts: Chengdu to CQ train",
+              "url": "https://www.youtube.com/results?search_query=Chengdu%20East%20to%20Chongqing%20bullet%20train%20%E6%88%90%E9%83%BD%E4%B8%9C%E5%88%B0%E9%87%8D%E5%BA%86%E9%AB%98%E9%93%81%20%23shorts",
+              "isSearch": true
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Chongqing arrival",
+              "url": "https://www.tiktok.com/search?q=Chengdu%20to%20Chongqing%20high%20speed%20train%20tips",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Platform view boarding CRH high-speed train at Chengdu East.",
+            "Arrival exit signs at Chongqing North or West toward DiDi pickup zone.",
+            "First river-bridge skyline glimpse entering Yuzhong Peninsula."
+          ],
+          "lookForNote": "Book 15 days prior (Jan 1, 2027). Follow DiDi signage inside station garages rather than street-level unlicensed drivers."
         },
         {
-          id: "d4-s2",
-          timeSlot: "11:30–13:00",
-          duration: "1h 30m",
-          title: "Check-In at S·island (43F) & Xiaomian Lunch Near Jiefangbei",
-          chineseName: "S·island高空江景酒店 / 渝小穆重庆清真小面",
-          stepType: "hotel",
-          halalStatus: "halal-bonus",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Luohan Temple",
-            estMinutes: 10,
-            estRmb: "¥0",
+          "id": "d4-s2",
+          "timeSlot": "11:30–13:05",
+          "duration": "1h 35m",
+          "title": "Check-In S·island 43F & Yu Xiao Mu Halal Xiaomian",
+          "chineseName": "S·island高空江景酒店 / 渝小穆重庆清真小面",
+          "stepType": "hotel",
+          "halalStatus": "halal-bonus",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 10m to Luohan Temple",
+            "routeDetail": "Xinhua Rd north-east toward Xiaoshizi and Luohan Temple",
+            "estMinutes": 10,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Lobby is on 43F of Xinhua International (No. 27 Minquan Rd). Drop bags and grab halal spicy Chongqing xiaomian at Yu Xiao Mu (No. 78-1 Xinhua Rd).",
-          image: "/itinerary/images/gen-sisland-43f.jpg",
-          images: [
+          "winterTip": "Lobby sits on 43F of Xinhua International (No. 27 Minquan Rd). Drop bags, check front desk for watch parcels or SF Express glasses from Chengdu, and eat halal spicy Chongqing xiaomian at Yu Xiao Mu (No. 78-1 Xinhua Rd).",
+          "image": "/itinerary/images/gen-sisland-43f.jpg",
+          "images": [
             "/itinerary/images/gen-sisland-43f.jpg",
             "/itinerary/images/chongqing-hotpot-3.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg",
+            "/itinerary/images/chongqing-jiefangbei.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d4-s2-swap-lamb",
+              "title": "Shancheng Lamb Restaurant",
+              "chineseName": "山城羊肉馆 (民生路9号阳光星座2楼)",
+              "category": "food",
+              "transitFromPath": "6m walk west",
+              "notes": "Historic Jiefangbei spot serving clear lamb broth, rice noodles, and lamb dishes with no pork.",
+              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "images": [
+                "/itinerary/images/saved-noodles-1.jpg",
+                "/itinerary/images/chengdu-halal-lamb.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Shancheng Lamb",
+                  "url": "https://www.tiktok.com/search?q=Shancheng%20Lamb%20Chongqing%20Jiefangbei%20%E9%87%8D%E5%BA%86%E5%B1%B1%E5%9F%8E%E7%BE%8A%E8%82%89%E9%A6%86",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Steaming bowl of clear lamb broth rice noodles with chili oil.",
+                "Sliced braised lamb platter topped with scallions and sesame.",
+                "Second-floor old-school hall opposite Shihuishi market."
+              ],
+              "lookForNote": "Ask for less spice if easing into Chongqing heat; arrive before 12:15 for quick seating."
+            },
+            {
+              "id": "d4-s2-swap-kaya",
+              "title": "Kaya Turkish Halal Restaurant",
+              "chineseName": "卡亚土耳其餐厅 (英利大融城6楼)",
+              "category": "food",
+              "transitFromPath": "3m walk, Yingli IFC 6F",
+              "notes": "Reliable non-spicy 100% halal comfort backup right in the center of Jiefangbei.",
+              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "images": [
+                "/itinerary/images/chengdu-halal-lamb.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Kaya Turkish CQ",
+                  "url": "https://www.tiktok.com/search?q=Kaya%20Turkish%20restaurant%20Chongqing%20Jiefangbei%20%E5%8D%A1%E4%BA%9A%E5%9C%9F%E8%80%B3%E5%85%B6%E9%A4%90%E5%8E%85",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Charcoal-grilled lamb kebab platter with blistered flatbread.",
+                "Warm hummus and mezze starters.",
+                "6F mall dining room steps from Jiefangbei monument."
+              ],
+              "lookForNote": "Zero spice, zero pork, easy fallback whenever hotpot fatigue hits."
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d4-s2-n1",
+              "title": "SND Concept Store (WFC)",
+              "chineseName": "SND (环球金融中心WFC 1-2楼)",
+              "category": "shopping",
+              "transitFromPath": "3m walk, WFC",
+              "notes": "Chongqing's flagship avant-garde menswear and unisex select shop (Jil Sander, Lemaire, Wooyoungmi, deconstructed pieces).",
+              "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+              "images": [
+                "/itinerary/images/chengdu-taikooli-3.jpg",
+                "/itinerary/images/chongqing-jiefangbei.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: SND WFC Chongqing",
+                  "url": "https://www.tiktok.com/search?q=SND%20concept%20store%20Chongqing%20WFC%20%E9%87%8D%E5%BA%86SND%E4%B9%B0%E6%89%8B%E5%BA%97",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Concrete viaduct-inspired 2-level showroom interior.",
+                "Sharp minimalist menswear racks and structured outerwear.",
+                "WFC glass facade beside Jiefangbei pedestrian street."
+              ],
+              "lookForNote": "Designer pricing; go for architectural browsing and high-fashion sizing checks."
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Chongqing Xiaomian",
+              "url": "https://www.youtube.com/watch?v=XKrpbSG_27Q",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Yu Xiao Mu Halal",
+              "url": "https://www.tiktok.com/search?q=Yu%20Xiao%20Mu%20halal%20Chongqing%20xiaomian%20%E6%B8%9D%E5%B0%8F%E7%A9%86%E9%87%8D%E5%BA%86%E6%B8%85%E7%9C%9F%E5%B0%8F%E9%9D%A2",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "43F skyline window view right after dropping bags at S·island.",
+            "Bowl of halal beef xiaomian slick with chili oil and Sichuan peppercorn.",
+            "Street storefront of Yu Xiao Mu at No. 78-1 Xinhua Rd."
+          ],
+          "lookForNote": "Ask for 微辣 (mild spicy) on day one unless you already handle numbing mala heat."
         },
         {
-          id: "d4-s3",
-          timeSlot: "13:15–14:15",
-          duration: "1h 00m",
-          title: "Luohan Temple",
-          chineseName: "罗汉寺",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Right next door to S95 Chaociyuan Center",
-            estMinutes: 2,
-            estRmb: "¥0",
+          "id": "d4-s3",
+          "timeSlot": "13:15–14:15",
+          "duration": "1h 00m",
+          "title": "Luohan Temple",
+          "chineseName": "罗汉寺",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 2m next door to S95 5F",
+            "routeDetail": "Exit Luohan Temple straight into S95 Chaociyuan Center",
+            "estMinutes": 2,
+            "estRmb": "Free"
           },
-          winterTip:
-            "¥20 entry; 1,000-year-old Buddhist temple boxed in by skyscrapers. Quietest early afternoon.",
-          image: "/itinerary/images/chongqing-luohan.jpg",
-          images: [
+          "winterTip": "¥20 entry. 1,000-year-old Buddhist temple boxed in tightly by modern glass skyscrapers. Quietest in the early afternoon.",
+          "image": "/itinerary/images/chongqing-luohan.jpg",
+          "images": [
             "/itinerary/images/chongqing-luohan.jpg",
             "/itinerary/images/chongqing-luohan-2.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg",
+            "/itinerary/images/chongqing-jiefangbei.jpg"
           ],
+          "nearbySpots": [
+            {
+              "id": "d4-s3-n1",
+              "title": "Baixiangju (24F No-Elevator Block)",
+              "chineseName": "白象居 (白象街)",
+              "category": "sight",
+              "transitFromPath": "6m walk south",
+              "notes": "Iconic 24-story residential complex without elevators, linking multiple street levels with Yangtze Cableway views.",
+              "image": "/itinerary/images/chongqing-jiefangbei-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-jiefangbei-2.jpg",
+                "/itinerary/images/chongqing-skyline-3.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: Baixiangju 24F",
+                  "url": "https://www.youtube.com/results?search_query=Baixiangju%20Chongqing%20building%20cable%20car%20%E7%99%BD%E8%B1%A1%E5%B1%85%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93%20%23shorts",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Exposed concrete skybridge corridors framing the Yangtze Cableway.",
+                "Street-level 1F vs 10F vs 15F exit illusions.",
+                "Local laundry lines and retro stairwell perspective."
+              ],
+              "lookForNote": "Residential building: keep voices low and skip knocking on private apartment doors."
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Luohan Temple Showcase",
+              "url": "https://www.youtube.com/watch?v=Dt84GF1zAg4",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Inside Luohan Temple",
+              "url": "https://www.youtube.com/watch?v=iqNwQdQ7eTM",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Luohan Temple",
+              "url": "https://www.tiktok.com/search?q=Luohan%20Temple%20Chongqing%20skyscrapers%20%E9%87%8D%E5%BA%86%E7%BD%97%E6%B1%89%E5%AF%BA",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Golden temple eaves stacked directly against glass office towers.",
+            "Incense courtyard and row of 500 carved Arhat statues.",
+            "High-angle roof silhouette shot visible later from S95 5F."
+          ],
+          "lookForNote": "Pay ¥20 at the gate (cash/Alipay). Skip aggressive incense vendors outside the archway."
         },
         {
-          id: "d4-s4",
-          timeSlot: "14:20–15:40",
-          duration: "1h 20m",
-          title: "Cafe Wadingding (S95 Chaociyuan Center 5F)",
-          chineseName: "S95超次元中心5楼 瓦丁丁咖啡",
-          stepType: "free-time",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Jiefangbei & Chongqing Art Museum",
-            estMinutes: 8,
-            estRmb: "¥0",
+          "id": "d4-s4",
+          "timeSlot": "14:20–15:35",
+          "duration": "1h 15m",
+          "title": "Cafe Wadingding (S95 5F Temple Roof Mist)",
+          "chineseName": "S95超次元中心5楼 瓦丁丁咖啡",
+          "stepType": "free-time",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 8m to Art Museum & Daijia",
+            "routeDetail": "S95 center north-west past Jiefangbei to Chopsticks Museum and Daijia Alley",
+            "estMinutes": 8,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Dry-ice mist runs every 20–30m by the far-left window overlooking temple roofs (~¥40/drink). Backup 1 floor down: 4F DeDe Cafe.",
-          image: "/itinerary/images/gen-wadingding-cafe.jpg",
-          images: [
+          "winterTip": "Dry-ice mist runs every 20–30m by the far-left window overlooking Luohan Temple roofs (~¥40/drink).",
+          "image": "/itinerary/images/gen-wadingding-cafe.jpg",
+          "images": [
             "/itinerary/images/gen-wadingding-cafe.jpg",
             "/itinerary/images/chongqing-luohan-2.jpg",
-            "/itinerary/images/chongqing-luohan.jpg",
+            "/itinerary/images/chongqing-luohan.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d4-s4-swap-dede",
+              "title": "DeDe Cafe (S95 4F)",
+              "chineseName": "S95超次元中心4楼 DeDe咖啡",
+              "category": "cafe",
+              "transitFromPath": "1 floor below Wadingding",
+              "notes": "Same temple-roof framing angle with shorter wait times if 5F window seats are full.",
+              "image": "/itinerary/images/saved-cafe-1.jpg",
+              "images": [
+                "/itinerary/images/saved-cafe-1.jpg",
+                "/itinerary/images/chongqing-luohan.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Wadingding Cafe",
+              "url": "https://www.tiktok.com/search?q=Cafe%20Wadingding%20Chongqing%20Luohan%20Temple%20%E9%87%8D%E5%BA%86%E7%93%A6%E4%B8%81%E4%B8%81%E5%92%96%E5%95%A1%E7%BD%97%E6%B1%89%E5%AF%BA",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Temple view cafe CQ",
+              "url": "https://www.youtube.com/results?search_query=Chongqing%20cafe%20Luohan%20temple%20view%20%E9%87%8D%E5%BA%86%E7%BD%97%E6%B1%89%E5%AF%BA%E5%92%96%E5%95%A1%E9%A6%86%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Far-left window seat framed with rolling dry-ice mist over tiled temple roofs.",
+            "Specialty pour-over or cold brew resting on the timber sill.",
+            "Warm low-ceiling cafe seating looking straight down onto Luohan Temple."
+          ],
+          "lookForNote": "Ask staff when the next dry-ice mist cycle triggers; if the 5F line exceeds 20m, drop straight down to 4F DeDe Cafe."
         },
         {
-          id: "d4-s5",
-          timeSlot: "15:50–17:00",
-          duration: "1h 10m",
-          title: "Jiefangbei & Chopsticks Building Exterior",
-          chineseName: "解放碑 / 重庆美术馆",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Metro",
-            routeDetail:
-              "Line 6 Xiaoshizi to Grand Theatre (1 stop, 10m) + 8m walk to riverside",
-            estMinutes: 18,
-            estRmb: "¥2",
+          "id": "d4-s5",
+          "timeSlot": "15:45–17:15",
+          "duration": "1h 30m",
+          "title": "Chopsticks Museum, Daijia Alley Cliff Vintage & SND",
+          "chineseName": "重庆美术馆 / 戴家巷古着(3RE CLOSET) / SND",
+          "stepType": "free-time",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Metro",
+            "shortInstruction": "Metro L6 Xiaoshizi to Grand Theatre (18m)",
+            "routeDetail": "Line 6 one stop across Jialing River + 8m walk down to riverside park",
+            "estMinutes": 18,
+            "estRmb": "¥2"
           },
-          winterTip:
-            "Snap the red interlocking timber facade of the Art Museum outside; optional quick stop at your hotel before sunset.",
-          image: "/itinerary/images/chongqing-chopsticks.jpg",
-          images: [
+          "winterTip": "Snap the red interlocking facade of the Art Museum, browse cliffside vintage and independent streetwear along Daijia Alley (3RE CLOSET at No. 25 Unit 1, retro jackets and silver accessories above Jialing River), and peek into SND WFC if skipped at lunch.",
+          "image": "/itinerary/images/chongqing-chopsticks.jpg",
+          "images": [
             "/itinerary/images/chongqing-chopsticks.jpg",
             "/itinerary/images/chongqing-jiefangbei-2.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg",
+            "/itinerary/images/chongqing-jiefangbei.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d4-s5-swap-huguang",
+              "title": "Huguang Guild Hall",
+              "chineseName": "湖广会馆",
+              "category": "sight",
+              "transitFromPath": "10m walk east",
+              "notes": "Bright yellow Qing-dynasty courtyards and carved opera stages right beneath Dongshuimen Bridge (¥32, 09:00–18:00).",
+              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "images": [
+                "/itinerary/images/chongqing-shibati.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Huguang Guild Hall",
+                  "url": "https://www.youtube.com/watch?v=EdQTrUBIfKY",
+                  "isSearch": false
+                },
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Guild Hall Walk",
+                  "url": "https://www.youtube.com/watch?v=gylhRgPpyek",
+                  "isSearch": false
+                }
+              ],
+              "shotList": [
+                "Mustard-yellow Qing walls contrasting under the red cable-stayed bridge.",
+                "Tiered wooden opera stage inside the central courtyard.",
+                "Elevated stone corridor view overlooking the Yangtze bend."
+              ],
+              "lookForNote": "Last entry is around 17:30 in winter; bring passport for ticketing."
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d4-s5-n1",
+              "title": "Raffles City Crystal Skywalk",
+              "chineseName": "重庆来福士探索舱",
+              "category": "sight",
+              "transitFromPath": "10m walk to Chaotianmen",
+              "notes": "Cantilevered outdoor glass skywalk atop the horizontal skybridge (¥198 thrill option; skip the standard ¥128 indoor deck).",
+              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-3.jpg",
+                "/itinerary/images/chongqing-skyline-2.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Raffles Skywalk",
+                  "url": "https://www.youtube.com/watch?v=3uVlETC7Hyg",
+                  "isSearch": false
+                },
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Dare to Skywalk",
+                  "url": "https://www.youtube.com/watch?v=XdOKaD6LUhU",
+                  "isSearch": false
+                }
+              ],
+              "shotList": [
+                "Harnessed outdoor walk directly across the glass crystal corridor.",
+                "Two-river confluence view looking down from 250m height.",
+                "Night reflection of Raffles sail towers from the plaza below."
+              ],
+              "lookForNote": "Book the ¥198 Crystal Skywalk slot or skip entirely; Cloud Eye offers a better open panorama for ¥68."
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Daijia Alley vintage",
+              "url": "https://www.tiktok.com/search?q=Daijia%20Alley%20Chongqing%20vintage%203RE%20CLOSET%20%E9%87%8D%E5%BA%86%E6%88%B4%E5%AE%B6%E5%B7%B7%E5%8F%A4%E7%9D%80",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Daijia cliff walk",
+              "url": "https://www.youtube.com/results?search_query=Daijia%20Alley%20Chongqing%20cliffside%20walk%20%E9%87%8D%E5%BA%86%E6%88%B4%E5%AE%B6%E5%B7%B7%E5%B4%96%E5%A3%81%E6%AD%A5%E9%81%93%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Red interlocking beam exterior of Chongqing Art Museum (Chopsticks Bldg).",
+            "Vintage work jackets, Y2K outerwear, and second-hand racks inside 3RE CLOSET.",
+            "Cliffside catwalk deck framing Hongyadong stilt roofs below."
+          ],
+          "lookForNote": "3RE CLOSET sits at Daijia Alley No. 25 Unit 1 above Guaguajun Cafe. Inspect zips and linings carefully on vintage jackets."
         },
         {
-          id: "d4-s6",
-          timeSlot: "17:30–19:45",
-          duration: "2h 15m",
-          title:
-            "Hongyadong Night Lights from Grand Theatre Riverside / Qiansimen Bridge",
-          chineseName: "大剧院江滩公园 / 千厮门大桥 / 洪崖洞",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "Grand Theatre to Zhang San De Kao Rou or Nanshan Cliff Hotpot",
-            estMinutes: 25,
-            estRmb: "¥30–40",
+          "id": "d4-s6",
+          "timeSlot": "17:30–19:45",
+          "duration": "2h 15m",
+          "title": "Hongyadong & Qiansimen Bridge from Grand Theatre Riverside",
+          "chineseName": "大剧院江滩公园 / 千厮门大桥 / 洪崖洞",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "25m DiDi to Nanshan BBQ / Hotpot",
+            "routeDetail": "Grand Theatre north bank across Yangtze to Nanshan hillside",
+            "estMinutes": 25,
+            "estRmb": "¥30–40"
           },
-          winterTip:
-            "Winter Hongyadong lights turn on at 18:00–18:30 while Qiansimen Bridge lights up ~19:30. Stay until 19:35 to catch both lit together. Ignore fast-track scalpers.",
-          image: "/itinerary/images/chongqing-hongyadong.jpg",
-          images: [
+          "winterTip": "Winter Hongyadong lights turn on 18:00–18:30 while Qiansimen Bridge lights up ~19:30. Stay until 19:35 to catch both glowing together. Ignore fast-track scalpers.",
+          "image": "/itinerary/images/chongqing-hongyadong.jpg",
+          "images": [
             "/itinerary/images/chongqing-hongyadong.jpg",
             "/itinerary/images/chongqing-hongyadong-2.jpg",
-            "/itinerary/images/chongqing-hongyadong-3.jpg",
+            "/itinerary/images/chongqing-hongyadong-3.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d4-s6-swap-pride",
+              "title": "Pride of Times 32F Cyberpunk Rooftop",
+              "chineseName": "时代天骄 (新华路4号附1号 RT32)",
+              "category": "sight",
+              "transitFromPath": "10m walk, Chaotianmen",
+              "notes": "Open-air rooftop wedged inside skyscrapers facing Raffles City (19:00–23:00, ~¥58). Top cyberpunk portrait angle.",
+              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-4.jpg",
+                "/itinerary/images/chongqing-skyline-2.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Shorts: Pride of Times CQ",
+                  "url": "https://www.youtube.com/results?search_query=Pride%20of%20Times%20building%20Chongqing%20Raffles%20City%20%E6%97%B6%E4%BB%A3%E5%A4%A9%E9%AA%84%E9%87%8D%E5%BA%86%20%23shorts",
+                  "isSearch": true
+                },
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Pride of Times",
+                  "url": "https://www.tiktok.com/search?q=Pride%20of%20Times%20Chongqing%2032F%20rooftop%20%E9%87%8D%E5%BA%86%E6%97%B6%E4%BB%A3%E5%A4%A9%E9%AA%84%E6%9C%BA%E4%BD%8D",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Centered rooftop portrait looking directly at lit Raffles City sails.",
+                "Dense flanking skyscraper canyon framing the sky.",
+                "32F RT32 entrance terrace glow at blue hour."
+              ],
+              "lookForNote": "No. 4 Attached No. 1 Xinhua Rd, Chaotianmen (32F RT32 Cloud Deck). Arrive after 19:00 once Raffles lights are fully on."
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Grand Theatre Night",
+              "url": "https://www.youtube.com/watch?v=GTYmum1gqd4",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Hongyadong Night",
+              "url": "https://www.youtube.com/watch?v=RKC1U8uJuw4",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Hongyadong riverside",
+              "url": "https://www.tiktok.com/search?q=Grand%20Theatre%20Riverside%20Chongqing%20Hongyadong%20night%20%E5%A4%A7%E5%89%A7%E9%99%A2%E6%B1%9F%E6%BB%A9%E5%85%AC%E5%9B%AD%E6%B4%AA%E5%B4%96%E6%B4%9E",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Full river reflection shot of golden Hongyadong stilt houses from Grand Theatre beach.",
+            "Qiansimen Bridge cable arches lit after 19:30 alongside Hongyadong.",
+            "Wide skyline panorama across the Jialing River with passing cruise boats."
+          ],
+          "lookForNote": "Never pay ¥20–50 fast-track elevator scalpers inside Hongyadong; the opposite riverside park is free and gives the far better photo."
         },
         {
-          id: "d4-s7",
-          timeSlot: "20:15–22:00",
-          duration: "1h 45m",
-          title:
-            "Skyline BBQ / Hotpot: Zhang San De Kao Rou or Nanshan Cliff Hotpot",
-          chineseName: "张三的烤肉 / 南山琵琶园 / 黄桷垭烤肉",
-          stepType: "food",
-          halalStatus: "no-pork-ok",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail: "Return to Jiefangbei hotel",
-            estMinutes: 25,
-            estRmb: "¥35",
+          "id": "d4-s7",
+          "timeSlot": "20:15–22:00",
+          "duration": "1h 45m",
+          "title": "Nanshan Skyline BBQ: Zhang San De Kao Rou (or Cliff Hotpot)",
+          "chineseName": "张三的烤肉 / 南山琵琶园",
+          "stepType": "food",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "25m DiDi back to S·island 43F",
+            "routeDetail": "Nanshan hill back across river to Jiefangbei",
+            "estMinutes": 25,
+            "estRmb": "¥35"
           },
-          winterTip:
-            "Order beef, lamb, chicken, squid, and veggies (skip pork belly/sausage; Chongqing hotpot base is beef tallow niuyou).",
-          image: "/itinerary/images/chongqing-hotpot.jpg",
-          images: [
+          "winterTip": "Order beef, lamb, chicken, squid, and veggies (skip pork belly and sausage; Chongqing hotpot base is beef tallow niuyou). Confirm 不要猪肉，不要猪油.",
+          "image": "/itinerary/images/chongqing-hotpot.jpg",
+          "images": [
             "/itinerary/images/chongqing-hotpot.jpg",
             "/itinerary/images/chongqing-hotpot-2.jpg",
-            "/itinerary/images/chongqing-skyline-4.jpg",
+            "/itinerary/images/chongqing-skyline-4.jpg"
           ],
-        },
+          "swaps": [
+            {
+              "id": "d4-s7-swap-kaya",
+              "title": "Kaya Turkish Halal Restaurant",
+              "chineseName": "卡亚土耳其餐厅 (英利大融城6楼)",
+              "category": "food",
+              "transitFromPath": "3m walk from S·island",
+              "notes": "Skip the Nanshan hill ride and eat 100% halal kebabs and flatbread right by Jiefangbei.",
+              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "images": [
+                "/itinerary/images/chengdu-halal-lamb.jpg"
+              ]
+            },
+            {
+              "id": "d4-s7-swap-pride",
+              "title": "Quick Halal Noodles + Pride of Times 32F",
+              "chineseName": "时代天骄 (19:00–23:00)",
+              "category": "sight",
+              "transitFromPath": "10m walk, Chaotianmen",
+              "notes": "Swap the Nanshan dinner ride for a crisp ~¥58 late rooftop photo session facing Raffles City.",
+              "image": "/itinerary/images/chongqing-skyline-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-2.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Nanshan Pipa Yuan",
+              "url": "https://www.youtube.com/watch?v=jADtXlvY6rA",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Hilltop Hotpot Tour",
+              "url": "https://www.youtube.com/watch?v=h5IQ2KNBE44",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Zhang San De BBQ",
+              "url": "https://www.tiktok.com/search?q=Chongqing%20Nanshan%20skyline%20BBQ%20hotpot%20%E9%87%8D%E5%BA%86%E5%8D%97%E5%B1%B1%E5%BC%A0%E4%B8%89%E7%9A%84%E7%83%A4%E8%82%89",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Outdoor charcoal BBQ grill framed against glittering Yuzhong skyline.",
+            "Beef brisket, spiced lamb skewers, squid, and roasted mushrooms (zero pork).",
+            "Stepped hillside lantern terraces climbing Nanshan at night."
+          ],
+          "lookForNote": "Ask specifically for a clean grill grate or beef-only station; skip pork belly/bacon platters and double-check dipping oil."
+        }
       ],
-      dayBackups: [
+      "dayBackups": [
         {
-          id: "d4-b1",
-          title: "DeDe Cafe (S95 4F)",
-          chineseName: "S95超次元中心4楼 DeDe咖啡",
-          transitFromPath: "1 floor below Wadingding",
-          notes:
-            "Same temple-roof angle with shorter wait times if 5F is full.",
-          image: "/itinerary/images/chongqing-luohan.jpg",
-          images: ["/itinerary/images/chongqing-luohan.jpg"],
+          "id": "d4-b1",
+          "title": "Beicang Cultural Park & Guanyinqiao Fangyuan LIVE",
+          "chineseName": "北仓文创街区 / 观音桥方圆LIVE",
+          "category": "shopping",
+          "transitFromPath": "18m Metro L3 to Guanyinqiao",
+          "notes": "Former textile warehouse alleys packed with independent menswear studios, vintage shops, and cafes, linked to Fangyuan LIVE underground streetwear mall (YESCCI, graphic labels).",
+          "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+          "images": [
+            "/itinerary/images/chengdu-taikooli-2.jpg",
+            "/itinerary/images/saved-cafe-2.jpg"
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Beicang Walk",
+              "url": "https://www.youtube.com/watch?v=pkhczOEwNA0",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Beicang 4K Tour",
+              "url": "https://www.youtube.com/watch?v=C6HJ9H5l1MI",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Fangyuan LIVE CQ",
+              "url": "https://www.tiktok.com/search?q=Guanyinqiao%20Fangyuan%20LIVE%20Chongqing%20streetwear%20%E8%A7%82%E9%9F%B3%E6%A1%A5%E6%96%B9%E5%9C%86LIVE",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Underground neon streetwear corridors and indie stalls inside Fangyuan LIVE.",
+            "Brick-and-ivy courtyard boutiques and Beicang Library staircase.",
+            "Independent coffee counters tucked down Taping residential lanes."
+          ],
+          "lookForNote": "Best weekday afternoon detour if arriving early or wanting heavier streetwear browsing than Daijia Alley."
         },
         {
-          id: "d4-b2",
-          title: "Kaya Turkish Restaurant (Halal Backup)",
-          chineseName: "卡亚土耳其餐厅(英利大融城6楼)",
-          transitFromPath: "3m walk from Jiefangbei",
-          notes: "Great low-effort non-spicy halal dinner if you skip Nanshan.",
-          image: "/itinerary/images/chengdu-halal-lamb.jpg",
-          images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
-        },
-      ],
+          "id": "d4-b2",
+          "title": "Kaya Turkish Restaurant (Halal Backup)",
+          "chineseName": "卡亚土耳其餐厅 (英利大融城6楼)",
+          "category": "food",
+          "transitFromPath": "3m walk from Jiefangbei",
+          "notes": "Low-effort non-spicy 100% halal dinner right beside S·island if skipping Nanshan.",
+          "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+          "images": [
+            "/itinerary/images/chengdu-halal-lamb.jpg"
+          ]
+        }
+      ]
     },
 
     {
-      dayNumber: 5,
-      date: "2027-01-16",
-      weekdayLabel: "Sat Jan 16",
-      regionId: "chongqing",
-      headline:
-        "1949 Theatre, 8D Transit, Cloud Eye Dusk & Drone Show Night",
-      baseLocation: "Jiefangbei / Chaotianmen",
-      steps: [
+      "dayNumber": 5,
+      "date": "2027-01-16",
+      "weekdayLabel": "Sat Jan 16",
+      "regionId": "chongqing",
+      "headline": "Shancheng-Shibati, 1949 Matinee, Cloud Eye Dusk & Drone Night",
+      "baseLocation": "Jiefangbei / South Bank",
+      "steps": [
         {
-          id: "d5-s1",
-          timeSlot: "10:00–11:30",
-          duration: "1h 30m",
-          title: "Slow Morning Coffee & Optional Shibati Walk",
-          chineseName: "十八梯 / 咖啡休息",
-          stepType: "free-time",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Metro",
-            routeDetail: "Line 1 Xiaoshizi to Ciqikou (~35m, ¥4) or DiDi (~30m, ¥35)",
-            estMinutes: 35,
-            estRmb: "¥4",
+          "id": "d5-s1",
+          "timeSlot": "09:45–11:25",
+          "duration": "1h 40m",
+          "title": "Shancheng Lane Downhill Cliff Walk into Shibati",
+          "chineseName": "山城巷 -> 十八梯",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Metro",
+            "shortInstruction": "Metro L1 to Ciqikou (35m)",
+            "routeDetail": "Line 1 Xiaoshizi to Ciqikou (~35m, ¥4) or DiDi (~30m, ¥35)",
+            "estMinutes": 35,
+            "estRmb": "¥4"
           },
-          winterTip: "Keep Saturday morning light; tonight runs past 22:30.",
-          image: "/itinerary/images/chongqing-shibati.jpg",
-          images: [
+          "winterTip": "Start uphill at Qixinggang Metro Exit 1 and walk strictly downhill along the cliffside plankways and lantern stairs straight into Shibati for morning coffee. Keeps Saturday legs fresh before a late night.",
+          "image": "/itinerary/images/chongqing-shibati.jpg",
+          "images": [
             "/itinerary/images/chongqing-shibati.jpg",
-            "/itinerary/images/chongqing-shibati-2.jpg",
+            "/itinerary/images/chongqing-shibati-2.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d5-s1-swap-beicang",
+              "title": "Beicang Cultural Park & Fangyuan LIVE Streetwear",
+              "chineseName": "北仓文创街区 / 观音桥方圆LIVE",
+              "category": "shopping",
+              "transitFromPath": "18m Metro L3 to Guanyinqiao",
+              "notes": "Swap the morning cliff walk for Chongqing's top indie streetwear, warehouse cafe, and underground mall block.",
+              "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+              "images": [
+                "/itinerary/images/chengdu-taikooli-2.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Beicang Park",
+                  "url": "https://www.youtube.com/watch?v=pkhczOEwNA0",
+                  "isSearch": false
+                }
+              ]
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d5-s1-n1",
+              "title": "Shancheng Lamb Restaurant",
+              "chineseName": "山城羊肉馆 (民生路9号阳光星座2楼)",
+              "category": "food",
+              "transitFromPath": "5m walk north of Shibati",
+              "notes": "Warm pork-free lamb soup and rice noodles opposite Shihuishi market.",
+              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "images": [
+                "/itinerary/images/saved-noodles-1.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Shancheng & Shibati",
+              "url": "https://www.youtube.com/watch?v=MoNiRdGBl84",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Shancheng Lane",
+              "url": "https://www.tiktok.com/search?q=Shancheng%20Lane%20downhill%20walk%20Shibati%20Chongqing%20%E5%B1%B1%E5%9F%8E%E5%B7%B7%E5%8D%81%E5%85%AB%E6%A2%AF",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Elevated cliff plankway hugging old brick residences above the Yangtze.",
+            "Tiered wooden eaves and red lantern staircases descending into Shibati.",
+            "Quiet mid-morning indie coffee terrace perched halfway down the slope."
+          ],
+          "lookForNote": "Always start from Qixinggang (top) down to Shibati (bottom); doing it in reverse means climbing hundreds of steep steps."
         },
         {
-          id: "d5-s2",
-          timeSlot: "12:00–13:15",
-          duration: "1h 15m",
-          title: "Quick Ciqikou Stroll & Early Lunch",
-          chineseName: "磁器口古镇",
-          stepType: "food",
-          halalStatus: "no-pork-ok",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Chongqing 1949 Grand Theatre lobby",
-            estMinutes: 10,
-            estRmb: "¥0",
+          "id": "d5-s2",
+          "timeSlot": "12:00–13:20",
+          "duration": "1h 20m",
+          "title": "Quick Ciqikou Stroll & Early Pork-Free Lunch",
+          "chineseName": "磁器口古镇",
+          "stepType": "food",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 10m to 1949 Theatre lobby",
+            "routeDetail": "Ciqikou west exit toward Chongqing 1949 Grand Theatre (arrive 13:30)",
+            "estMinutes": 10,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Grab beef noodles or skewers near Ciqikou and reach the 1949 lobby by 13:30 for the English audio headset.",
-          image: "/itinerary/images/fix-ciqikou-oldtown.jpg",
-          images: [
+          "winterTip": "Grab beef noodles or lamb skewers near Ciqikou side lanes and reach the 1949 lobby by 13:30 to collect English audio headsets.",
+          "image": "/itinerary/images/fix-ciqikou-oldtown.jpg",
+          "images": [
             "/itinerary/images/fix-ciqikou-oldtown.jpg",
             "/itinerary/images/chongqing-shibati-2.jpg",
-            "/itinerary/images/chongqing-hotpot-3.jpg",
+            "/itinerary/images/chongqing-hotpot-3.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Ciqikou food",
+              "url": "https://www.tiktok.com/search?q=Ciqikou%20ancient%20town%20Chongqing%20beef%20noodles%20%E7%A3%81%E5%99%A8%E5%8F%A3%E5%8F%A4%E9%95%87%E7%BE%8E%E9%A3%9F",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Traditional carved timber storefronts along the main cobble lane.",
+            "Hot bowl of braised beef noodles (牛肉面) before the matinee.",
+            "Calm upper riverside tea terrace away from the main souvenir crush."
+          ],
+          "lookForNote": "Skip twisted fried dough stalls cooked in shared lard/oil unless confirmed vegetable oil; stick to clear beef noodle shops."
         },
         {
-          id: "d5-s3",
-          timeSlot: "14:00–15:15",
-          duration: "1h 15m",
-          title: "Chongqing 1949 Rotating Theatre",
-          chineseName: "重庆1949大剧院",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "1949 Theatre to Liziba / Metro Line 2 boarding stop (~20m, ¥25)",
-            estMinutes: 20,
-            estRmb: "¥25",
+          "id": "d5-s3",
+          "timeSlot": "14:00–15:15",
+          "duration": "1h 15m",
+          "title": "Chongqing 1949 Rotating Theatre (14:00 Matinee)",
+          "chineseName": "重庆1949大剧院",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "20m DiDi to Liziba / Line 2",
+            "routeDetail": "1949 Theatre east to Metro Line 2 boarding station before Liziba",
+            "estMinutes": 20,
+            "estRmb": "¥25"
           },
-          winterTip:
-            "Book the 14:00 matinee (not 16:00) to fit Cloud Eye sunset + Deyi World + 20:30 Drone Show. Latecomers barred from rotating seats.",
-          image: "/itinerary/images/gen-1949-theatre.jpg",
-          images: [
+          "winterTip": "Book the 14:00 matinee (not 16:00) so Cloud Eye sunset, Deyi World, and the 20:30 Drone Show all fit comfortably. Latecomers are barred from rotating seats.",
+          "image": "/itinerary/images/gen-1949-theatre.jpg",
+          "images": [
             "/itinerary/images/gen-1949-theatre.jpg",
-            "/itinerary/images/chongqing-shibati-2.jpg",
+            "/itinerary/images/chongqing-shibati-2.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: 1949 Full Performance",
+              "url": "https://www.youtube.com/watch?v=DCy-SomAE0I",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Rotating Stage Clip",
+              "url": "https://www.youtube.com/watch?v=i02WnZm8w8U",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Chongqing 1949",
+              "url": "https://www.tiktok.com/search?q=Chongqing%201949%20rotating%20theatre%20review%20%E9%87%8D%E5%BA%861949%E5%A4%A7%E5%89%A7%E9%99%A2",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Massive 360-degree rotating concentric stage rings and multi-story jailhouse sets.",
+            "Red-brick architectural theatre facade beside Ciqikou.",
+            "Circular seating deck perspective before the lights drop."
+          ],
+          "lookForNote": "Strictly non-refundable and non-changeable. Be seated before 13:50; doors lock once rings start turning."
         },
         {
-          id: "d5-s4",
-          timeSlot: "15:40–16:15",
-          duration: "35m",
-          title: "Ride Metro Line 2 Through Liziba Station",
-          chineseName: "李子坝轻轨站",
-          stepType: "transit",
-          halalStatus: "n/a",
-          visualMode: "photo",
-          transitToNext: {
-            mode: "Metro",
-            routeDetail: "Stay on Line 2 to Linjiangmen (~12m, ¥2) + 6m walk",
-            estMinutes: 18,
-            estRmb: "¥2",
+          "id": "d5-s4",
+          "timeSlot": "15:40–16:15",
+          "duration": "35m",
+          "title": "Ride Metro Line 2 Through Liziba Station",
+          "chineseName": "李子坝轻轨站",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "visualMode": "photo",
+          "transitToNext": {
+            "mode": "Metro",
+            "shortInstruction": "Stay on L2 to Linjiangmen (18m)",
+            "routeDetail": "Line 2 east to Linjiangmen (~12m, ¥2) + 6m walk to Kuixinglou",
+            "estMinutes": 18,
+            "estRmb": "¥2"
           },
-          winterTip:
-            "Stand at the front/rear glass window to film riding straight through the building; skip the crowded ground viewing deck.",
-          image: "/itinerary/images/chongqing-liziba.jpg",
-          images: [
+          "winterTip": "Stand right at the front or rear cab glass to film entering directly through the apartment building; skip the crowded street viewing deck.",
+          "image": "/itinerary/images/chongqing-liziba.jpg",
+          "images": [
             "/itinerary/images/chongqing-liziba.jpg",
             "/itinerary/images/chongqing-liziba-2.jpg",
-            "/itinerary/images/chongqing-skyline-3.jpg",
+            "/itinerary/images/chongqing-skyline-3.jpg"
           ],
+          "nearbySpots": [
+            {
+              "id": "d5-s4-n1",
+              "title": "TESTBED 2 Creative Park (Eling)",
+              "chineseName": "鹅岭二厂文创公园",
+              "category": "shopping",
+              "transitFromPath": "1 stop / 10m DiDi uphill",
+              "notes": "Converted printing factory at Yuzhong's highest point with industrial rooftops, indie graphic tee studios, workwear racks, and coffee.",
+              "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+              "images": [
+                "/itinerary/images/chengdu-taikooli-3.jpg",
+                "/itinerary/images/saved-cafe-2.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "youtube",
+                  "label": "Watch: Testbed 2 Guide",
+                  "url": "https://www.youtube.com/watch?v=rMxwITGbIEw",
+                  "isSearch": false
+                },
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Testbed 2 Eling",
+                  "url": "https://www.tiktok.com/search?q=Testbed%202%20Eling%20Chongqing%20%E9%B9%85%E5%B2%AD%E4%BA%8C%E5%8E%82%E6%96%87%E5%88%9B%E5%85%AC%E5%9B%AD",
+                  "isSearch": true
+                }
+              ],
+              "shotList": [
+                "Exposed red-brick and steel catwalk terraces looking across both rivers.",
+                "Indie workwear, vintage denim, and local print-tee boutiques.",
+                "Rooftop concrete sign walls in late-afternoon haze."
+              ],
+              "lookForNote": "Worth a quick swing only if ahead of schedule; do not delay Cloud Eye sunset (18:17)."
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Riding Liziba Train",
+              "url": "https://www.youtube.com/watch?v=3Iur2dihcZw",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Liziba Deck",
+              "url": "https://www.youtube.com/watch?v=TORuCxWvBRw",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Liziba POV",
+              "url": "https://www.tiktok.com/search?q=Liziba%20monorail%20through%20building%20POV%20Chongqing%20%E6%9D%8E%E5%AD%90%E5%9D%9D%E8%BD%BB%E8%BD%A8",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "POV video through front monorail window approaching the residential tunnel.",
+            "Riverside cliff track curving beside the Jialing River.",
+            "Classic wide shot of the train emerging from floors 6–8."
+          ],
+          "lookForNote": "Skip the ground-floor selfie pack; filming from inside the first carriage beats standing on the platform sidewalk."
         },
         {
-          id: "d5-s5",
-          timeSlot: "16:25–17:00",
-          duration: "35m",
-          title: "Kuixinglou Square (22F Optical Illusion)",
-          chineseName: "魁星楼",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Cloud Eye (United International Building)",
-            estMinutes: 12,
-            estRmb: "¥0",
+          "id": "d5-s5",
+          "timeSlot": "16:25–17:00",
+          "duration": "35m",
+          "title": "Kuixinglou Square (22F Optical Illusion)",
+          "chineseName": "魁星楼",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 12m to Cloud Eye 67F",
+            "routeDetail": "Linjiangmen south-east to United International Bldg (Cloud Eye)",
+            "estMinutes": 12,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Walk off a flat street plaza straight onto what turns out to be a 22nd-floor rooftop. Free.",
-          image: "/itinerary/images/fix-kuixinglou.jpg",
-          images: [
+          "winterTip": "Walk directly off a flat street plaza straight onto what turns out to be a 22nd-floor rooftop skybridge. Free.",
+          "image": "/itinerary/images/fix-kuixinglou.jpg",
+          "images": [
             "/itinerary/images/fix-kuixinglou.jpg",
             "/itinerary/images/chongqing-jiefangbei.jpg",
-            "/itinerary/images/chongqing-jiefangbei-2.jpg",
+            "/itinerary/images/chongqing-jiefangbei-2.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: 22F Ground Floor",
+              "url": "https://www.youtube.com/watch?v=C1IJw9cwctY",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Kuixinglou 22F",
+              "url": "https://www.tiktok.com/search?q=Kuixinglou%2022nd%20floor%20Chongqing%20%E9%AD%81%E6%98%9F%E6%A5%BC22%E6%A5%BC",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Walk-on shot panning from flat plaza directly over the 22-story drop.",
+            "Twin steel skybridges connecting the high-rise residential towers.",
+            "Street-level angle looking straight up from the lower road."
+          ],
+          "lookForNote": "Free 20-minute architectural photo stop right on the walking line to Cloud Eye."
         },
         {
-          id: "d5-s6",
-          timeSlot: "17:15–18:25",
-          duration: "1h 10m",
-          title: "Cloud Eye Observatory (67F Sunset & Blue Hour)",
-          chineseName: "云端之眼",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Deyi World",
-            estMinutes: 10,
-            estRmb: "¥0",
+          "id": "d5-s6",
+          "timeSlot": "17:15–18:25",
+          "duration": "1h 10m",
+          "title": "Cloud Eye Observatory (67F Sunset & Blue Hour)",
+          "chineseName": "云端之眼 (联合国际67楼)",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 10m to Deyi World",
+            "routeDetail": "United International Bldg west to Deyi World neon plaza",
+            "estMinutes": 10,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Sunset is 18:17. Arrive at 17:15 for daylight-to-neon transition on the 360° open rooftop (~¥68, best value in Chongqing).",
-          image: "/itinerary/images/chongqing-skyline-view.jpg",
-          images: [
+          "winterTip": "Sunset is 18:17. Arrive at 17:15 for daylight-to-neon blue hour across the 360-degree open rooftop (~¥68, open until 23:00).",
+          "image": "/itinerary/images/chongqing-skyline-view.jpg",
+          "images": [
             "/itinerary/images/chongqing-skyline-view.jpg",
             "/itinerary/images/chongqing-skyline-2.jpg",
-            "/itinerary/images/chongqing-skyline-3.jpg",
+            "/itinerary/images/chongqing-skyline-3.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d5-s6-swap-pride",
+              "title": "Pride of Times 32F Rooftop",
+              "chineseName": "时代天骄 (新华路4号附1号)",
+              "category": "sight",
+              "transitFromPath": "8m walk, Chaotianmen",
+              "notes": "19:00–23:00 (~¥58). Street-level cyberpunk skyline framing Raffles City straight ahead.",
+              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-4.jpg"
+              ]
+            },
+            {
+              "id": "d5-s6-swap-cableway",
+              "title": "Yangtze River Cableway",
+              "chineseName": "长江索道",
+              "category": "sight",
+              "transitFromPath": "Next door to Cloud Eye",
+              "notes": "¥30 one-way. Only worth boarding if the live WeChat queue shows under 30 minutes.",
+              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-3.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Cloud Eye 67F",
+              "url": "https://www.youtube.com/watch?v=uFd_lmhvr9o",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Ticket Guide",
+              "url": "https://www.youtube.com/watch?v=5zsPiEh7-rY",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Cloud Eye sunset",
+              "url": "https://www.tiktok.com/search?q=Cloud%20Eye%20Chongqing%2067F%20sunset%20%E4%BA%91%E7%AB%AF%E4%B9%8B%E7%9C%BC%E9%87%8D%E5%BA%86",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "360-degree open helipad sunset shot framing both rivers and Yuzhong spires.",
+            "Blue-hour transition as Raffles City and bridges ignite below.",
+            "Glass guardrail corner overlooking the Yangtze Cableway cables."
+          ],
+          "lookForNote": "Windy on the 67F open roof in January: keep a shell jacket and gloves handy. Check visibility before buying if heavy fog settles."
         },
         {
-          id: "d5-s7",
-          timeSlot: "18:35–19:20",
-          duration: "45m",
-          title: "Deyi World Neon Cyberpunk Alley",
-          chineseName: "得意世界",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "Deyi World to Nanbin Rd Changjiahui (~15m, ¥20) or walk 15m to Chaotianmen",
-            estMinutes: 15,
-            estRmb: "¥20",
+          "id": "d5-s7",
+          "timeSlot": "18:35–19:15",
+          "duration": "40m",
+          "title": "Deyi World Neon Cyberpunk Alley",
+          "chineseName": "得意世界",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Metro",
+            "shortInstruction": "Metro L6 to Danzishi (Nanbin closed)",
+            "routeDetail": "Line 6 Xiaoshizi to Danzishi Station + walk to Xiahaoli / Changjiahui (Nanbin Rd closes to cars ~16:00)",
+            "estMinutes": 25,
+            "estRmb": "¥3"
           },
-          winterTip:
-            "Shoot Deyi World BEFORE the drone show; winter neon facades switch off around 21:30.",
-          image: "/itinerary/images/gen-deyi-world.jpg",
-          images: [
+          "winterTip": "Shoot Deyi World BEFORE crossing the river for the drone show; winter neon facades switch off around 21:30. Only 8m walk from S·island.",
+          "image": "/itinerary/images/gen-deyi-world.jpg",
+          "images": [
             "/itinerary/images/gen-deyi-world.jpg",
             "/itinerary/images/chongqing-hero.jpg",
-            "/itinerary/images/chongqing-hongyadong-3.jpg",
+            "/itinerary/images/chongqing-hongyadong-3.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Cyberpunk CQ Tour",
+              "url": "https://www.youtube.com/watch?v=H1MdvcpIZHA",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Deyi World neon",
+              "url": "https://www.tiktok.com/search?q=Deyi%20World%20Chongqing%20cyberpunk%20neon%20%E5%BE%97%E6%84%8F%E4%B8%96%E7%95%8C%E9%87%8D%E5%BA%86",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Vertical stacked red/blue Chinese neon signboards along the narrow lane.",
+            "Wet-pavement reflections underneath stacked pedestrian walkways.",
+            "Multi-story storefront contrast looking back toward Jiefangbei towers."
+          ],
+          "lookForNote": "Leave by 19:15 sharp so you ride Metro Line 6 to Danzishi calmly; Nanbin Rd blocks DiDi cars from ~16:00 on drone nights."
         },
         {
-          id: "d5-s8",
-          timeSlot: "19:45–21:00",
-          duration: "1h 15m",
-          title: "20:30 Saturday Drone Show (Verify Jan 2027 Notice)",
-          chineseName: "南滨路长嘉汇 / 朝天门",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "Nanbin Rd to Jiaochangkou Muslim Building (No. 5 Zhongxing Rd)",
-            estMinutes: 15,
-            estRmb: "¥20",
+          "id": "d5-s8",
+          "timeSlot": "19:40–21:00",
+          "duration": "1h 20m",
+          "title": "Xiahaoli Lantern Archway & 20:30 Changjiahui Drone Show",
+          "chineseName": "下浩里老街 / 长嘉汇无人机表演",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Metro",
+            "shortInstruction": "Metro L6 / DiDi to Jiaochangkou",
+            "routeDetail": "Return from Danzishi across river to No. 5 Zhongxing Rd (Muslim Bldg)",
+            "estMinutes": 20,
+            "estRmb": "¥3–20"
           },
-          winterTip:
-            "CHECK JAN 2027 OFFICIAL SCHEDULE on Jan 3–5 (Jan 2026 paused mid-month Saturday shows). If confirmed, claim railing by 19:45.",
-          image: "/itinerary/images/chongqing-skyline-4.jpg",
-          images: [
+          "winterTip": "VERIFY JAN 2027 OFFICIAL SCHEDULE on Jan 3–5 (Jan 2026 paused mid-month Saturday shows). Pair lantern-lit Xiahaoli hillside alleys with Changjiahui riverfront (Metro L6 Danzishi — Nanbin Rd closes to cars ~16:00).",
+          "image": "/itinerary/images/chongqing-skyline-4.jpg",
+          "images": [
             "/itinerary/images/chongqing-skyline-4.jpg",
             "/itinerary/images/chongqing-skyline-2.jpg",
-            "/itinerary/images/chongqing-hongyadong-2.jpg",
+            "/itinerary/images/chongqing-hongyadong-2.jpg"
           ],
+          "swaps": [
+            {
+              "id": "d5-s8-swap-commune",
+              "title": "COMMUNE 2F Changjiahui (Top Pick)",
+              "chineseName": "COMMUNE幻师 (长嘉汇店2楼)",
+              "category": "food",
+              "transitFromPath": "Changjiahui 2F window",
+              "notes": "Western menu (easiest pork-free options) plus panoramic river and drone windows. Reserve a 2F window table early.",
+              "image": "/itinerary/images/chongqing-skyline-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-2.jpg"
+              ]
+            },
+            {
+              "id": "d5-s8-swap-sparkling",
+              "title": "Sparkling Sky Bar (Changjiahui L6)",
+              "chineseName": "北纬30°重庆之眼 (长嘉汇L6)",
+              "category": "sight",
+              "transitFromPath": "Changjiahui L6 terrace",
+              "notes": "Opens 19:30 (69 Taichang Rd, beside Sisyphe Books). 270-degree river terrace, Sky Mirror, and crystal wall. Physical passport required.",
+              "image": "/itinerary/images/chongqing-skyline-view.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-view.jpg"
+              ]
+            },
+            {
+              "id": "d5-s8-swap-yinghuadu",
+              "title": "Ying Hua Du Hotpot (3F) or Qingshu Chinese",
+              "chineseName": "莺花渡火锅(3楼) / 情书·中餐厅",
+              "category": "food",
+              "transitFromPath": "Changjiahui 3F riverfront",
+              "notes": "Ying Hua Du serves beef-tallow hotpot with high window minimum spend on show nights (skip pork buns). At Qingshu verify no-pork and no-lard dish by dish.",
+              "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-hotpot-2.jpg"
+              ]
+            },
+            {
+              "id": "d5-s8-swap-nodrone",
+              "title": "No-Drone Backup: Xiahaoli + Pride of Times 32F",
+              "chineseName": "下浩里老街 + 时代天骄",
+              "category": "sight",
+              "transitFromPath": "10m walk from S·island",
+              "notes": "If Jan 16 has no drone show, take your time through Xiahaoli lantern lanes then shoot Pride of Times rooftop (19:00–23:00, ~¥58).",
+              "image": "/itinerary/images/chongqing-hongyadong-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-hongyadong-2.jpg"
+              ]
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d5-s8-n1",
+              "title": "Free Viewpoints: Changjiahui 4F/6F & Clock Tower Sq",
+              "chineseName": "长嘉汇4/6楼观景台 / 南滨路钟楼广场",
+              "category": "sight",
+              "transitFromPath": "On-site Nanbin Rd",
+              "notes": "Free unobstructed angles facing Raffles City confluence. Arrive 1.5–2h early to hold railing space on confirmed show nights.",
+              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-4.jpg"
+              ]
+            },
+            {
+              "id": "d5-s8-n2",
+              "title": "Xiahaoli Indie Shops & Hillside Cafes",
+              "chineseName": "下浩里老街买手杂货与江景咖啡",
+              "category": "shopping",
+              "transitFromPath": "10m walk south along bank",
+              "notes": "Restored stone alleys featuring Pllipala / BoomCup design studios, slow-fashion shops, and the archway framing Dongshuimen Bridge.",
+              "image": "/itinerary/images/chongqing-shibati-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-shibati-2.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: CQ Drone Show",
+              "url": "https://www.youtube.com/watch?v=lOgTKtcrbHs",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Xiahaoli Old St",
+              "url": "https://www.youtube.com/watch?v=pNtSVIC0QYY",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Xiahaoli Walk",
+              "url": "https://www.youtube.com/watch?v=wbsybm4iIzY",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Changjiahui drones",
+              "url": "https://www.tiktok.com/search?q=Chongqing%20drone%20show%20Changjiahui%20COMMUNE%20%E9%95%BF%E5%98%89%E6%B1%87%E6%97%A0%E4%BA%BA%E6%9C%BA%E8%A1%A8%E6%BC%94",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Thousand-drone light formations hovering directly over Raffles City confluence.",
+            "Warm lantern archway in Xiahaoli Old Street framing Dongshuimen Bridge.",
+            "Panoramic 2F window seating at COMMUNE or L6 terrace at Sparkling Sky Bar."
+          ],
+          "lookForNote": "Bring physical passport if choosing Sparkling Sky Bar L6. Nanbin Rd shuts to cars ~16:00 on drone nights — always use Metro Line 6 to Danzishi."
         },
         {
-          id: "d5-s9",
-          timeSlot: "21:15–22:45",
-          duration: "1h 30m",
-          title: "Jiaochangkou Halal Hotpot Dinner",
-          chineseName: "真伊顺重庆火锅 (中兴路5号)",
-          stepType: "food",
-          halalStatus: "halal-bonus",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk back to Jiefangbei hotel",
-            estMinutes: 8,
-            estRmb: "¥0",
+          "id": "d5-s9",
+          "timeSlot": "21:20–22:45",
+          "duration": "1h 25m",
+          "title": "Jiaochangkou Halal Hotpot Dinner",
+          "chineseName": "真伊顺重庆火锅 (中兴路5号)",
+          "stepType": "food",
+          "halalStatus": "halal-bonus",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 8m back to S·island 43F",
+            "routeDetail": "Zhongxing Rd Muslim Building north to Xinhua International",
+            "estMinutes": 8,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Eating after 21:00 avoids dinner rush and removes pre-show stress; Chongqing hotpot spots stay lively past midnight.",
-          image: "/itinerary/images/chongqing-hotpot-2.jpg",
-          images: [
+          "winterTip": "100% halal Chongqing hotpot inside the Jiaochangkou Muslim Building (open past midnight). Eating after 21:00 skips dinner queues and keeps drone night stress-free.",
+          "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+          "images": [
             "/itinerary/images/chongqing-hotpot-2.jpg",
             "/itinerary/images/chongqing-hotpot.jpg",
-            "/itinerary/images/chengdu-halal-lamb.jpg",
+            "/itinerary/images/chengdu-halal-lamb.jpg"
           ],
-        },
+          "swaps": [
+            {
+              "id": "d5-s9-swap-bunker",
+              "title": "Underground City Bunker Hotpot",
+              "chineseName": "地下之城老火锅 (吉安路临5号4号洞)",
+              "category": "food",
+              "transitFromPath": "18m DiDi north, Liangjiang",
+              "notes": "Air-raid tunnel beef-tallow hotpot near Longtousi Park South Gate. Order beef, lamb, and veggies; double-check no pork on table.",
+              "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+              "images": [
+                "/itinerary/images/chongqing-hotpot-3.jpg"
+              ],
+              "videoPreviews": [
+                {
+                  "platform": "tiktok",
+                  "label": "TikTok: Bunker hotpot CQ",
+                  "url": "https://www.tiktok.com/search?q=Underground%20City%20Bunker%20hotpot%20Chongqing%20%E9%87%8D%E5%BA%86%E5%9C%B0%E4%B8%8B%E4%B9%8B%E5%9F%8E%E8%80%81%E7%81%AB%E9%94%85",
+                  "isSearch": true
+                }
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Halal hotpot CQ",
+              "url": "https://www.tiktok.com/search?q=Jiaochangkou%20halal%20hotpot%20Chongqing%20%E7%9C%9F%E4%BC%8A%E9%A1%BA%E9%87%8D%E5%BA%86%E6%B8%85%E7%9C%9F%E7%81%AB%E9%94%85",
+              "isSearch": true
+            },
+            {
+              "platform": "youtube",
+              "label": "Shorts: Chongqing halal food",
+              "url": "https://www.youtube.com/results?search_query=Chongqing%20halal%20hotpot%20Jiefangbei%20%E9%87%8D%E5%BA%86%E6%B8%85%E7%9C%9F%E7%81%AB%E9%94%85%20%23shorts",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Split yuan-yang pot (half red chili beef tallow, half clear bone broth).",
+            "Thin-sliced halal beef, lamb rolls, lotus root, and potato ribbons.",
+            "Lively Muslim Building interior still buzzing past 22:00."
+          ],
+          "lookForNote": "Ask for a split pot (鸳鸯锅) so you have a mild side when the Sichuan pepper kicks in."
+        }
       ],
-      dayBackups: [
+      "dayBackups": [
         {
-          id: "d5-b1",
-          title: "No-Drone-Show Plan: Early Hotpot + Daijia Alley Cliffside Walk",
-          chineseName: "戴家巷崖壁步道 / 来福士",
-          transitFromPath: "10–15m walk from Jiaochangkou",
-          notes:
-            "If Jan 16 has no drone show, eat Halal Hotpot at 19:30 then stroll Daijia Alley & Raffles City Chaotianmen.",
-          image: "/itinerary/images/chongqing-hongyadong-2.jpg",
-          images: ["/itinerary/images/chongqing-hongyadong-2.jpg"],
+          "id": "d5-b1",
+          "title": "No-Drone Plan: Pride of Times 32F + Xiahaoli Old Street",
+          "chineseName": "时代天骄 / 下浩里老街",
+          "category": "sight",
+          "transitFromPath": "10m walk from S·island",
+          "notes": "If Jan 16 drone show is unscheduled, eat Halal Hotpot at 19:30 then stroll lantern-lit Xiahaoli lanes or shoot Pride of Times 32F rooftop (~¥58).",
+          "image": "/itinerary/images/chongqing-hongyadong-2.jpg",
+          "images": [
+            "/itinerary/images/chongqing-hongyadong-2.jpg"
+          ]
         },
         {
-          id: "d5-b2",
-          title: "Yangtze River Cableway",
-          chineseName: "长江索道",
-          transitFromPath: "Next door to Cloud Eye",
-          notes:
-            "¥30 one-way; only worth doing if live WeChat queue is under 30 minutes.",
-          image: "/itinerary/images/chongqing-skyline-3.jpg",
-          images: ["/itinerary/images/chongqing-skyline-3.jpg"],
-        },
-      ],
+          "id": "d5-b2",
+          "title": "Yangtze River Cableway",
+          "chineseName": "长江索道",
+          "category": "sight",
+          "transitFromPath": "Next door to Cloud Eye",
+          "notes": "¥30 one-way; only worth doing if live WeChat queue is under 30 minutes.",
+          "image": "/itinerary/images/chongqing-skyline-3.jpg",
+          "images": [
+            "/itinerary/images/chongqing-skyline-3.jpg"
+          ]
+        }
+      ]
     },
 
     {
-      dayNumber: 6,
-      date: "2027-01-17",
-      weekdayLabel: "Sun Jan 17",
-      regionId: "chongqing",
-      headline: "Wulong Karst Gorges Full Day & Bayi Haochi Snacks",
-      baseLocation: "Jiefangbei / Chaotianmen",
-      steps: [
+      "dayNumber": 6,
+      "date": "2027-01-17",
+      "weekdayLabel": "Sun Jan 17",
+      "regionId": "chongqing",
+      "headline": "Wulong Karst Gorges Full Day & Bayi Haochi / Pride of Times",
+      "baseLocation": "Jiefangbei / Wulong Karst",
+      "steps": [
         {
-          id: "d6-s1",
-          timeSlot: "07:15–08:00",
-          duration: "45m",
-          title: "Jiefangbei to Chongqing East Railway Station",
-          chineseName: "解放碑 → 重庆东站",
-          stepType: "transit",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Bullet Train",
-            routeDetail: "Chongqing East to Wulong South (CRH)",
-            estMinutes: 40,
-            estRmb: "¥55–70",
+          "id": "d6-s1",
+          "timeSlot": "07:15–08:00",
+          "duration": "45m",
+          "title": "Jiefangbei to Chongqing East Railway Station",
+          "chineseName": "解放碑 -> 重庆东站",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Bullet Train",
+            "shortInstruction": "40m CRH train to Wulong South",
+            "routeDetail": "Chongqing East to Wulong South (武隆南站) — not old Wulong Station",
+            "estMinutes": 40,
+            "estRmb": "¥55–70"
           },
-          winterTip:
-            "Take a DiDi (~25m, ¥50) instead of Metro Line 6 (~40m) at 07:15 to save sleep and station walking.",
-          image: "/itinerary/images/chongqing-wulong-2.jpg",
-          images: ["/itinerary/images/chongqing-wulong-2.jpg"],
+          "winterTip": "Take a DiDi (~25m, ¥50) instead of Metro Line 6 (~40m) at 07:15 to save sleep and station walking.",
+          "image": "/itinerary/images/chongqing-wulong-2.jpg",
+          "images": [
+            "/itinerary/images/chongqing-wulong-2.jpg"
+          ]
         },
         {
-          id: "d6-s2",
-          timeSlot: "08:15–09:55",
-          duration: "1h 40m",
-          title:
-            "Bullet Train to Wulong South + Scenic Shuttle to Visitor Center",
-          chineseName: "重庆东站 → 武隆南站 → 仙女山游客中心",
-          stepType: "transit",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Park Shuttle",
-            routeDetail: "Visitor Center to Three Natural Bridges entry",
-            estMinutes: 15,
-            estRmb: "Included in park pass",
+          "id": "d6-s2",
+          "timeSlot": "08:15–09:55",
+          "duration": "1h 40m",
+          "title": "Bullet Train to Wulong South + Scenic Shuttle",
+          "chineseName": "重庆东站 -> 武隆南站 -> 仙女山游客中心",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Park Shuttle",
+            "shortInstruction": "15m internal bus to Three Bridges",
+            "routeDetail": "Fairy Mountain Visitor Center down to Three Natural Bridges gate",
+            "estMinutes": 15,
+            "estRmb": "Included"
           },
-          winterTip:
-            "CRITICAL: Book Wulong South (武隆南站), NOT old Wulong Station. Official shuttle to Fairy Mountain Visitor Center takes 45–60m (¥16).",
-          image: "/itinerary/images/chongqing-wulong-3.jpg",
-          images: ["/itinerary/images/chongqing-wulong-3.jpg"],
+          "winterTip": "CRITICAL: Book Wulong South (武隆南站), NOT old Wulong Station. Official shuttle to Fairy Mountain Visitor Center takes 45–60m (¥16).",
+          "image": "/itinerary/images/chongqing-wulong-3.jpg",
+          "images": [
+            "/itinerary/images/chongqing-wulong-3.jpg"
+          ]
         },
         {
-          id: "d6-s3",
-          timeSlot: "10:00–13:00",
-          duration: "3h 00m",
-          title: "Wulong Three Natural Bridges",
-          chineseName: "武隆天生三桥",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Park Shuttle",
-            routeDetail: "Internal shuttle transfer to Longshuixia Gorge",
-            estMinutes: 15,
-            estRmb: "¥15",
+          "id": "d6-s3",
+          "timeSlot": "10:00–13:00",
+          "duration": "3h 00m",
+          "title": "Wulong Three Natural Bridges",
+          "chineseName": "武隆天生三桥",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Park Shuttle",
+            "shortInstruction": "15m shuttle to Longshuixia Gorge",
+            "routeDetail": "Internal park transfer from Three Bridges exit to Longshuixia entrance",
+            "estMinutes": 15,
+            "estRmb": "¥15"
           },
-          winterTip:
-            "Winter hours: 08:30–16:30. Canyon floor sits around 2–5°C and stays damp; wear warm gloves and grippy shoes.",
-          image: "/itinerary/images/chongqing-wulong-bridges.jpg",
-          images: [
+          "winterTip": "Winter hours: 08:30–16:30. Canyon floor sits around 2–5°C and stays damp; wear warm gloves and grippy shoes.",
+          "image": "/itinerary/images/chongqing-wulong-bridges.jpg",
+          "images": [
             "/itinerary/images/chongqing-wulong-bridges.jpg",
             "/itinerary/images/chongqing-wulong-2.jpg",
-            "/itinerary/images/chongqing-wulong-3.jpg",
+            "/itinerary/images/chongqing-wulong-3.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Three Natural Bridges",
+              "url": "https://www.youtube.com/watch?v=UaJ129LTFPM",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Wulong Day Trip",
+              "url": "https://www.youtube.com/watch?v=yp9fN2vq20I",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Wulong Karst",
+              "url": "https://www.tiktok.com/search?q=Wulong%20Three%20Natural%20Bridges%20Chongqing%20%E6%AD%A6%E9%9A%86%E5%A4%A9%E7%94%9F%E4%B8%89%E6%A1%A5",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Glass elevator descent looking directly down onto the ancient stone courtyard inn.",
+            "Three colossal limestone karst arches framed with mist and emerald pools.",
+            "Pathway looking straight back up through Tianlong and Qinglong stone spans."
+          ],
+          "lookForNote": "Bring physical passports for park gates. Wear waterproof trail shoes or shells — constant canyon drip wets every stone stair."
         },
         {
-          id: "d6-s4",
-          timeSlot: "13:00–13:35",
-          duration: "35m",
-          title: "Trail Lunch / Hot Coffee Break",
-          chineseName: "仙女山游客中心简餐",
-          stepType: "free-time",
-          halalStatus: "no-pork-ok",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk to Longshuixia Gorge entrance",
-            estMinutes: 5,
-            estRmb: "¥0",
+          "id": "d6-s4",
+          "timeSlot": "13:00–13:35",
+          "duration": "35m",
+          "title": "Trail Lunch / Hot Coffee Break",
+          "chineseName": "仙女山游客中心简餐",
+          "stepType": "free-time",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 5m to Longshuixia gate",
+            "routeDetail": "Cross from Visitor Center lunch stop into Longshuixia queue",
+            "estMinutes": 5,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Bring bakery buns/snacks from Chongqing and keep lunch grab-and-go so you beat the 16:30 winter cutoff.",
-          image: "/itinerary/images/chongqing-wulong-2.jpg",
-          images: ["/itinerary/images/chongqing-wulong-2.jpg"],
+          "winterTip": "Bring bakery buns and snacks from Chongqing so lunch stays grab-and-go and you clear Longshuixia well ahead of the 16:30 winter cutoff.",
+          "image": "/itinerary/images/chongqing-wulong-2.jpg",
+          "images": [
+            "/itinerary/images/chongqing-wulong-2.jpg"
+          ]
         },
         {
-          id: "d6-s5",
-          timeSlot: "13:40–15:25",
-          duration: "1h 45m",
-          title: "Longshuixia Fissure Gorge",
-          chineseName: "龙水峡地缝",
-          stepType: "sight",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "Park Shuttle",
-            routeDetail:
-              "Park shuttle (15m) to Visitor Center to Station Shuttle (55m, ¥16) to Wulong South",
-            estMinutes: 75,
-            estRmb: "¥16",
+          "id": "d6-s5",
+          "timeSlot": "13:40–15:25",
+          "duration": "1h 45m",
+          "title": "Longshuixia Fissure Gorge",
+          "chineseName": "龙水峡地缝",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "Park Shuttle",
+            "shortInstruction": "75m shuttle buffer to Wulong South",
+            "routeDetail": "Park shuttle (15m) to Visitor Center + Station shuttle (55m, ¥16) to Wulong South",
+            "estMinutes": 75,
+            "estRmb": "¥16"
           },
-          winterTip:
-            "Steep, wet limestone staircases inside a narrow vertical crack with waterfalls.",
-          image: "/itinerary/images/chongqing-gorge-1.jpg",
-          images: [
+          "winterTip": "Steep, wet limestone staircases inside a narrow vertical crack lined with waterfalls.",
+          "image": "/itinerary/images/chongqing-gorge-1.jpg",
+          "images": [
             "/itinerary/images/chongqing-gorge-1.jpg",
             "/itinerary/images/chongqing-wulong-3.jpg",
-            "/itinerary/images/chongqing-wulong-2.jpg",
+            "/itinerary/images/chongqing-wulong-2.jpg"
           ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Longshuixia Guide",
+              "url": "https://www.youtube.com/watch?v=ThEAB6o0skE",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Fissure Gorge Walk",
+              "url": "https://www.youtube.com/watch?v=r9W1BVLZXfY",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Longshuixia",
+              "url": "https://www.tiktok.com/search?q=Longshuixia%20Fissure%20Gorge%20Wulong%20%E9%BE%99%E6%B0%B4%E5%B3%A1%E5%9C%B0%E7%BC%9D",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Narrow cliff walkway hugging rushing turquoise gorge streams.",
+            "80-meter mist waterfall cascading past steel cliff stairs.",
+            "Shaft of daylight peering down between vertical mossy limestone walls."
+          ],
+          "lookForNote": "Keep one hand on the wet railing throughout. Skip the final exit detour if running close to 15:30 return shuttle time."
         },
         {
-          id: "d6-s6",
-          timeSlot: "15:45–18:45",
-          duration: "3h 00m",
-          title:
-            "Return Buffer: Visitor Center to Wulong South to Chongqing East",
-          chineseName: "武隆南站 → 重庆东站 → 解放碑",
-          stepType: "transit",
-          halalStatus: "n/a",
-          winterTip:
-            "Be at the Visitor Center bus stop 1.5–2h before your ~17:30–18:00 CRH train. Sunday return trains sell out; book 15 days ahead.",
-          image: "/itinerary/images/chongqing-skyline-3.jpg",
-          images: ["/itinerary/images/chongqing-skyline-3.jpg"],
+          "id": "d6-s6",
+          "timeSlot": "15:45–18:45",
+          "duration": "3h 00m",
+          "title": "Return Buffer: Visitor Center to Wulong South to Chongqing East",
+          "chineseName": "武隆南站 -> 重庆东站 -> 解放碑",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "winterTip": "Reach the Visitor Center bus stop 1.5–2h before your ~17:30–18:00 CRH train. Sunday evening return trains sell out; book 15 days ahead (Jan 2).",
+          "image": "/itinerary/images/chongqing-skyline-3.jpg",
+          "images": [
+            "/itinerary/images/chongqing-skyline-3.jpg"
+          ]
         },
         {
-          id: "d6-s7",
-          timeSlot: "19:15–21:00",
-          duration: "1h 45m",
-          title: "Bayi Haochi Street Snacks & Recovery Dinner",
-          chineseName: "八一好吃街",
-          stepType: "food",
-          halalStatus: "no-pork-ok",
-          transitToNext: {
-            mode: "Walk",
-            routeDetail: "Walk back to hotel",
-            estMinutes: 5,
-            estRmb: "¥0",
+          "id": "d6-s7",
+          "timeSlot": "19:15–21:30",
+          "duration": "2h 15m",
+          "title": "Bayi Haochi Street Snacks & Optional Pride of Times",
+          "chineseName": "八一好吃街 / 时代天骄",
+          "stepType": "food",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "Walk",
+            "shortInstruction": "Walk 5m back to S·island 43F",
+            "routeDetail": "Bayi Food St back up to Xinhua International",
+            "estMinutes": 5,
+            "estRmb": "Free"
           },
-          winterTip:
-            "Reward tired legs right beside Jiefangbei with grilled squid, halal beef skewers, iced jelly (冰粉), and brown sugar rice cakes (红糖糍粑).",
-          image: "/itinerary/images/fix-bayi-street.jpg",
-          images: [
+          "winterTip": "Reward tired legs right beside Jiefangbei with grilled squid, halal beef skewers, iced jelly (冰粉), and brown sugar rice cakes (红糖糍粑). Avoid pork buns and sausage.",
+          "image": "/itinerary/images/fix-bayi-street.jpg",
+          "images": [
             "/itinerary/images/fix-bayi-street.jpg",
             "/itinerary/images/chongqing-hotpot-3.jpg",
-            "/itinerary/images/chongqing-hotpot.jpg",
+            "/itinerary/images/chongqing-hotpot.jpg"
           ],
-        },
+          "swaps": [
+            {
+              "id": "d6-s7-swap-lamb",
+              "title": "Shancheng Lamb Restaurant",
+              "chineseName": "山城羊肉馆 (民生路9号)",
+              "category": "food",
+              "transitFromPath": "6m walk west",
+              "notes": "Warm pork-free lamb soup recovery dinner after a chilly gorge day.",
+              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "images": [
+                "/itinerary/images/saved-noodles-1.jpg"
+              ]
+            },
+            {
+              "id": "d6-s7-swap-kaya",
+              "title": "Kaya Turkish Halal",
+              "chineseName": "卡亚土耳其餐厅 (英利大融城6楼)",
+              "category": "food",
+              "transitFromPath": "3m walk",
+              "notes": "Easy sit-down halal kebabs with zero spice.",
+              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "images": [
+                "/itinerary/images/chengdu-halal-lamb.jpg"
+              ]
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d6-s7-n1",
+              "title": "Pride of Times 32F Rooftop Nightcap",
+              "chineseName": "时代天骄 (新华路4号附1号 RT32)",
+              "category": "sight",
+              "transitFromPath": "10m walk, Chaotianmen",
+              "notes": "19:00–23:00 (~¥58). Great Sunday backup if you skipped it Fri/Sat.",
+              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-4.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Bayi Food Street",
+              "url": "https://www.youtube.com/watch?v=i1T8YkRYbPE",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Non-Spicy Bayi",
+              "url": "https://www.youtube.com/watch?v=pMQjvtBkv2c",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Bayi Haochi CQ",
+              "url": "https://www.tiktok.com/search?q=Bayi%20Haochi%20street%20food%20Chongqing%20%E5%85%AB%E4%B8%80%E5%A5%BD%E5%90%83%E8%A1%97",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Charcoal-seared halal beef skewers and giant grilled squid stalls.",
+            "Chilled hand-rubbed bingfen (冰粉) iced jelly loaded with rose syrup and fruit.",
+            "Crisp brown sugar glutinous rice cakes (红糖糍粑) sizzling in syrup."
+          ],
+          "lookForNote": "Look for 清真 signs for beef skewers; skip spicy pork intestines (肥肠) and lard-fried flatbreads."
+        }
       ],
-      dayBackups: [
+      "dayBackups": [
         {
-          id: "d6-b1",
-          title: "Skip Longshuixia: Early Train + Shibati / Daijia Sunset",
-          chineseName: "十八梯 / 戴家巷",
-          transitFromPath: "Catch ~15:30 CRH back to Chongqing",
-          notes: "Smart pivot if tired or if gorge stairs are icy.",
-          image: "/itinerary/images/chongqing-shibati.jpg",
-          images: ["/itinerary/images/chongqing-shibati.jpg"],
+          "id": "d6-b1",
+          "title": "Skip Longshuixia: Early CRH + Xiahaoli Dusk",
+          "chineseName": "下浩里老街 / 十八梯",
+          "category": "sight",
+          "transitFromPath": "Catch ~15:30 CRH back to CQ",
+          "notes": "Smart pivot if tired or if winter gorge stairs are icy.",
+          "image": "/itinerary/images/chongqing-shibati.jpg",
+          "images": [
+            "/itinerary/images/chongqing-shibati.jpg"
+          ]
         },
         {
-          id: "d6-b2",
-          title: "Trip.com Private Car / Small-Group Van from Jiefangbei",
-          chineseName: "解放碑武隆直通车",
-          transitFromPath: "~2.5h highway each way",
-          notes:
-            "Eliminates 2 rail/shuttle transfers if Sunday train times do not align cleanly.",
-          image: "/itinerary/images/chongqing-wulong-bridges.jpg",
-          images: ["/itinerary/images/chongqing-wulong-bridges.jpg"],
+          "id": "d6-b2",
+          "title": "Trip.com Private Car / Small-Group Van",
+          "chineseName": "解放碑武隆直通车",
+          "category": "activity",
+          "transitFromPath": "~2.5h highway each way",
+          "notes": "Eliminates 2 rail/shuttle transfers if Sunday train times do not align cleanly.",
+          "image": "/itinerary/images/chongqing-wulong-bridges.jpg",
+          "images": [
+            "/itinerary/images/chongqing-wulong-bridges.jpg"
+          ]
+        }
+      ]
+    },
+
+    {
+      "dayNumber": 7,
+      "date": "2027-01-18",
+      "weekdayLabel": "Mon Jan 18",
+      "regionId": "chongqing",
+      "headline": "Pandas, Graffiti Teahouse, Capybara & The Ring to Lijiang Flight",
+      "baseLocation": "Chongqing to CKG T3 to Shuhe",
+      "steps": [
+        {
+          "id": "d7-s1",
+          "timeSlot": "08:30–10:35",
+          "duration": "2h 05m",
+          "title": "Chongqing Zoo Giant & Red Pandas (East Gate 2)",
+          "chineseName": "重庆动物园 (东二门)",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "10m DiDi to Huangjueping Graffiti St",
+            "routeDetail": "Chongqing Zoo east along Jiulongpo roads to Huangjueping",
+            "estMinutes": 10,
+            "estRmb": "¥12–16"
+          },
+          "winterTip": "Check out and store luggage at S·island 43F first. Take Metro Line 2 to Zoo Station, enter East Gate 2 (东二门, ¥25), and catch giant pandas actively eating breakfast + overhead red panda walkways before 10:30.",
+          "image": "/itinerary/images/chengdu-panda-valley.jpg",
+          "images": [
+            "/itinerary/images/chengdu-panda-valley.jpg",
+            "/itinerary/images/chengdu-red-panda.jpg"
+          ],
+          "swaps": [
+            {
+              "id": "d7-s1-swap-sleepin",
+              "title": "Sleep-In: Huguang Guild Hall & Baixiangju",
+              "chineseName": "湖广会馆 / 白象居",
+              "category": "sight",
+              "transitFromPath": "10m walk from S·island",
+              "notes": "Start relaxed at 10:00 near Jiefangbei if worn out from Wulong.",
+              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "images": [
+                "/itinerary/images/chongqing-shibati.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: CQ Zoo Pandas",
+              "url": "https://www.youtube.com/watch?v=va3i40qui00",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Day at CQ Zoo",
+              "url": "https://www.youtube.com/watch?v=54ogPdXwQDo",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Chongqing Zoo pandas",
+              "url": "https://www.tiktok.com/search?q=Chongqing%20Zoo%20pandas%20East%20Gate%202%20%E9%87%8D%E5%BA%86%E5%8A%A8%E7%89%A9%E5%9B%AD%E4%B8%9C%E4%BA%8C%E9%97%A8",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Four-panda mahjong table breakfast scene right inside East Gate 2.",
+            "Overhead wooden walkways where red pandas stroll above visitors.",
+            "Early morning misty enclosure view before tour groups arrive."
+          ],
+          "lookForNote": "East Gate 2 drops you straight at the Panda House (skip the long main-gate uphill walk). Be there 08:30–10:30 before pandas nap."
         },
+        {
+          "id": "d7-s2",
+          "timeSlot": "10:50–13:00",
+          "duration": "2h 10m",
+          "title": "Huangjueping Graffiti St, Jiaotong Teahouse & Jun Ge",
+          "chineseName": "黄桷坪涂鸦艺术街 / 交通茶馆 / 军哥书屋",
+          "stepType": "sight",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "22m DiDi back to Jiefangbei",
+            "routeDetail": "Huangjueping north back to Shancheng Lamb / S·island 43F",
+            "estMinutes": 22,
+            "estRmb": "¥22–28"
+          },
+          "winterTip": "Wander the art-school mural apartment blocks, drink ~¥10 covered-bowl tea beneath the 1987 timber rafters at Jiaotong Teahouse, and duck into Jun Ge Bunker Bookstore.",
+          "image": "/itinerary/images/saved-park-1.jpg",
+          "images": [
+            "/itinerary/images/saved-park-1.jpg",
+            "/itinerary/images/chengdu-heming-tea.jpg",
+            "/itinerary/images/chengdu-zhongshuge.jpg"
+          ],
+          "swaps": [
+            {
+              "id": "d7-s2-swap-liyan",
+              "title": "Liyan Baguo Palace Lunch Banquet",
+              "chineseName": "华礼宴·礼宴巴国 (九龙坡红狮大道6号巴国城)",
+              "category": "food",
+              "transitFromPath": "18m DiDi west",
+              "notes": "Immersive Ba-Yu cultural palace lunch banquet inside Baguocheng Park. Book 1–2 weeks ahead and request strictly no pork and no lard.",
+              "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+              "images": [
+                "/itinerary/images/chongqing-hotpot-2.jpg"
+              ]
+            },
+            {
+              "id": "d7-s2-swap-beicang",
+              "title": "Guanyinqiao Fangyuan LIVE & Beicang Streetwear",
+              "chineseName": "观音桥方圆LIVE / 北仓文创街区",
+              "category": "shopping",
+              "transitFromPath": "20m DiDi north",
+              "notes": "Final streetwear and vintage sweep (YESCCI, warehouse boutiques, indie cafes) before heading north to CKG.",
+              "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+              "images": [
+                "/itinerary/images/chengdu-taikooli-2.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Graffiti St Tour",
+              "url": "https://www.youtube.com/watch?v=ieI5eCKxhgU",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: Huangjueping & Tea",
+              "url": "https://www.youtube.com/watch?v=FOKRYGG61ow",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Jiaotong Teahouse",
+              "url": "https://www.tiktok.com/search?q=Huangjueping%20Jiaotong%20Teahouse%20Chongqing%20%E4%BA%A4%E9%80%9A%E8%8C%B6%E9%A6%86%E9%BB%84%E6%A1%B7%E5%9D%AA",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Entire multi-story Soviet-era apartment blocks covered in street murals.",
+            "Aged wooden stools, hanging thermos flasks, and mahjong smoke in Jiaotong Teahouse.",
+            "Floor-to-ceiling stacked vintage books inside Jun Ge Bunker Bookstore."
+          ],
+          "lookForNote": "Tea costs roughly ¥10–15 inside Jiaotong Teahouse; order simple jasmine or green tea and pay in Alipay/cash at the counter."
+        },
+        {
+          "id": "d7-s3",
+          "timeSlot": "13:30–15:25",
+          "duration": "1h 55m",
+          "title": "Shancheng Lamb Lunch, Baixiangju & Bag Pickup (43F)",
+          "chineseName": "山城羊肉馆 / 白象居 / S·island取行李",
+          "stepType": "food",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "30m DiDi north to Capybara & The Ring",
+            "routeDetail": "Jiefangbei north across river with luggage to No. 2 Huixing Rd / The Ring",
+            "estMinutes": 30,
+            "estRmb": "¥35–48"
+          },
+          "winterTip": "Warm pork-free lamb broth and rice noodles at Shancheng Lamb (No. 9 Minsheng Rd), quick peek at Baixiangju 24F or SND WFC, then collect stored bags at S·island 43F around 15:10.",
+          "image": "/itinerary/images/saved-noodles-1.jpg",
+          "images": [
+            "/itinerary/images/saved-noodles-1.jpg",
+            "/itinerary/images/gen-sisland-43f.jpg",
+            "/itinerary/images/chongqing-jiefangbei-2.jpg"
+          ],
+          "swaps": [
+            {
+              "id": "d7-s3-swap-skywalk",
+              "title": "Raffles City Crystal Skywalk",
+              "chineseName": "重庆来福士探索舱",
+              "category": "sight",
+              "transitFromPath": "10m walk, Chaotianmen",
+              "notes": "Optional ¥198 cantilevered glass skywalk thrill; skip the standard ¥128 indoor deck.",
+              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "images": [
+                "/itinerary/images/chongqing-skyline-3.jpg"
+              ]
+            }
+          ],
+          "nearbySpots": [
+            {
+              "id": "d7-s3-n1",
+              "title": "Huguang Guild Hall",
+              "chineseName": "湖广会馆",
+              "category": "sight",
+              "transitFromPath": "10m walk east",
+              "notes": "Yellow Qing-era courtyards and bridge-framed opera stages (¥32, 09:00–18:00).",
+              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "images": [
+                "/itinerary/images/chongqing-shibati.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: Huguang Guild Hall",
+              "url": "https://www.youtube.com/watch?v=EdQTrUBIfKY",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Shancheng Lamb",
+              "url": "https://www.tiktok.com/search?q=Shancheng%20Lamb%20Chongqing%20Jiefangbei%20%E9%87%8D%E5%BA%86%E5%B1%B1%E5%9F%8E%E7%BE%8A%E8%82%89%E9%A6%86",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Steaming clear lamb soup bowl and chili oil condiment tray.",
+            "Baixiangju corridor framing the passing Yangtze Cableway car.",
+            "Final luggage check and watch parcel check before departing 43F."
+          ],
+          "lookForNote": "Leave S·island with suitcases by 15:25 so you enjoy the north-side stop relaxed before your 20:30 flight."
+        },
+        {
+          "id": "d7-s4",
+          "timeSlot": "16:00–18:20",
+          "duration": "2h 20m",
+          "title": "En-Route North: Capybara House & The Ring Indoor Forest",
+          "chineseName": "卡皮巴拉之家(汇星路2号) / 重庆光环购物公园",
+          "stepType": "free-time",
+          "halalStatus": "no-pork-ok",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "25m DiDi to CKG Terminal 3",
+            "routeDetail": "The Ring Mall north-east to Chongqing Jiangbei Airport T3 (arrive ~18:45)",
+            "estMinutes": 25,
+            "estRmb": "¥45–60"
+          },
+          "winterTip": "Active Capybara House branch at No. 2 Huixing Rd, Liangjiang New Area (skip closed Beibin Rd branch). Pair with The Ring's 7-story indoor botanical forest, SND select shop, luggage storage desk, and early pork-free dinner en route to CKG T3.",
+          "image": "/itinerary/images/saved-cafe-2.jpg",
+          "images": [
+            "/itinerary/images/saved-cafe-2.jpg",
+            "/itinerary/images/chengdu-taikooli-3.jpg"
+          ],
+          "swaps": [
+            {
+              "id": "d7-s4-swap-bunker",
+              "title": "Underground City Bunker Hotpot (Early Dinner)",
+              "chineseName": "地下之城老火锅 (吉安路临5号4号洞)",
+              "category": "food",
+              "transitFromPath": "12m DiDi south, Longtousi",
+              "notes": "Air-raid tunnel beef-tallow hotpot in Liangjiang New Area. Order beef, lamb, and veggies; double-check no pork.",
+              "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+              "images": [
+                "/itinerary/images/chongqing-hotpot-3.jpg"
+              ]
+            }
+          ],
+          "videoPreviews": [
+            {
+              "platform": "youtube",
+              "label": "Watch: The Ring Mall Forest",
+              "url": "https://www.youtube.com/watch?v=sQr6oLcZvUs",
+              "isSearch": false
+            },
+            {
+              "platform": "youtube",
+              "label": "Watch: The Ring 4K Walk",
+              "url": "https://www.youtube.com/watch?v=8cpiqhdz5Zo",
+              "isSearch": false
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok: Capybara House CQ",
+              "url": "https://www.tiktok.com/search?q=Capybara%20House%20Chongqing%20Huixing%20Rd%20%E9%87%8D%E5%BA%86%E5%8D%A1%E7%9A%AE%E5%B7%B4%E6%8B%89%E4%B9%8B%E5%AE%B6%E6%B1%87%E6%98%9F%E8%B7%AF",
+              "isSearch": true
+            }
+          ],
+          "shotList": [
+            "Close-up feeding capybaras inside the active No. 2 Huixing Rd cafe.",
+            "7-story glass botanical atrium, hanging walkways, and waterfalls at The Ring.",
+            "Quick final browse at The Ring's SND concept store before airport transfer."
+          ],
+          "lookForNote": "Always double-check DiDi pin is No. 2 Huixing Rd (汇星路2号), NOT the closed Beibin Rd address. Store bags at The Ring concierge if roaming."
+        },
+        {
+          "id": "d7-s5",
+          "timeSlot": "20:30–23:30",
+          "duration": "3h 00m",
+          "title": "Flight 3U8011 (CKG T3 to LJG) & Shuhe Late Check-In",
+          "chineseName": "四川航空 3U8011 -> 云渺·逸境雪山观景民宿",
+          "stepType": "transit",
+          "halalStatus": "n/a",
+          "transitToNext": {
+            "mode": "DiDi",
+            "shortInstruction": "45m DiDi / host pickup to Shuhe",
+            "routeDetail": "Lijiang Airport (LJG) to Yunmiao Retreat, Shuhe Ancient Town (~22:45)",
+            "estMinutes": 45,
+            "estRmb": "¥90–110"
+          },
+          "winterTip": "Airbus A320 (Economy), Terminal 3 at CKG. Keep ONLY a 3C/CCC-marked power bank (<100Wh) in carry-on for domestic security. Landing 22:00 at LJG in chilly 2°C night air — pack your down jacket in carry-on and message Shuhe host about ~22:45 arrival.",
+          "image": "/itinerary/images/yunnan-hero.jpg",
+          "images": [
+            "/itinerary/images/yunnan-hero.jpg",
+            "/itinerary/images/yunnan-shuhe.jpg"
+          ]
+        }
       ],
+      "dayBackups": [
+        {
+          "id": "d7-b1",
+          "title": "Private Airport Pickup via Shuhe Host",
+          "chineseName": "束河客栈接机",
+          "category": "activity",
+          "transitFromPath": "Direct LJG to Shuhe gate (~45m, ~¥100)",
+          "notes": "Recommended for a ~22:00 arrival so the host meets you with a luggage cart at the Shuhe outer gate.",
+          "image": "/itinerary/images/yunnan-shuhe-3.jpg",
+          "images": [
+            "/itinerary/images/yunnan-shuhe-3.jpg"
+          ]
+        }
+      ]
     },
 
     // ===================== YUNNAN =====================
-    {
-      dayNumber: 7,
-      date: "2027-01-18",
-      weekdayLabel: "Mon Jan 18",
-      regionId: "yunnan",
-      headline: "Final Chongqing Stroll, Evening CKG to LJG Flight & Shuhe Late Check-In",
-      baseLocation: "Shuhe Ancient Town, Lijiang",
-      steps: [
-        {
-          id: "d7-s1",
-          timeSlot: "10:30–18:00",
-          duration: "7h 30m",
-          title: "Slow Chongqing Checkout, Shibati / Raffles Stroll & Early Dinner",
-          chineseName: "解放碑 / 十八梯 / 来福士广场",
-          stepType: "free-time",
-          halalStatus: "no-pork-ok",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail:
-              "Jiefangbei (S·island 43F) to Chongqing Jiangbei Airport T3 (CKG)",
-            estMinutes: 40,
-            estRmb: "¥65",
-          },
-          winterTip:
-            "Keep luggage stored at S·island (43F Xinhua International) for an unhurried Jiefangbei coffee and early dinner before leaving for CKG Terminal 3 around 18:00 (20:30 departure).",
-          image: "/itinerary/images/chongqing-shibati.jpg",
-          images: [
-            "/itinerary/images/chongqing-shibati.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg",
-          ],
-        },
-        {
-          id: "d7-s2",
-          timeSlot: "20:30–22:00",
-          duration: "1h 30m",
-          title: "Flight: Sichuan Airlines 3U8011 (CKG T3 to LJG)",
-          chineseName: "四川航空 3U8011 / 重庆江北T3 → 丽江三义",
-          stepType: "transit",
-          halalStatus: "n/a",
-          transitToNext: {
-            mode: "DiDi",
-            routeDetail: "Lijiang Airport (LJG) to Shuhe Ancient Town (~45m, ¥90–110)",
-            estMinutes: 45,
-            estRmb: "¥90–110",
-          },
-          winterTip:
-            "Airbus A320 (Economy), Terminal 3 at CKG. Keep a 3C/CCC-marked power bank (<100Wh) in carry-on only for domestic security. Landing 22:00 at LJG in chilly 2°C air: pack your down jacket in carry-on and keep your hotel's Chinese name ready for DiDi.",
-          image: "/itinerary/images/yunnan-hero.jpg",
-          images: [
-            "/itinerary/images/yunnan-hero.jpg",
-            "/itinerary/images/yunnan-lijiang-3.jpg",
-          ],
-        },
-        {
-          id: "d7-s3",
-          timeSlot: "22:45–23:30",
-          duration: "45m",
-          title: "Late Check-In: Yunmiao Yijing Nebula Retreat (Shuhe)",
-          chineseName: "云渺·逸境雪山观景民宿（束河古镇店）",
-          stepType: "hotel",
-          halalStatus: "n/a",
-          winterTip:
-            "50m SE of Hongfa Temple, Wenming Village, Shuhe. Message host ahead about ~22:45 late arrival after Sichuan Airlines 3U8011 lands at LJG (22:00).",
-          image: "/itinerary/images/yunnan-shuhe.jpg",
-          images: [
-            "/itinerary/images/yunnan-shuhe.jpg",
-            "/itinerary/images/yunnan-shuhe-2.jpg",
-          ],
-        },
-      ],
-      dayBackups: [
-        {
-          id: "d7-b1",
-          title: "Private Airport Pickup via Shuhe Host",
-          chineseName: "束河客栈接机",
-          transitFromPath: "Direct LJG to Shuhe gate (~45m, ~¥100)",
-          notes:
-            "Recommended for a ~22:00 arrival so the host meets you with a luggage cart at the Shuhe outer gate.",
-          image: "/itinerary/images/yunnan-shuhe-3.jpg",
-          images: ["/itinerary/images/yunnan-shuhe-3.jpg"],
-        },
-      ],
-    },
-
     {
       dayNumber: 8,
       date: "2027-01-19",
