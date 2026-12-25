@@ -44,3 +44,7 @@ next-env.d.ts
 scratch/
 /public/Claude tips/
 
+# Itinerary image staging & local selections
+.image-staging/
+image-selections.json
+

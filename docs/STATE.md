@@ -1,10 +1,10 @@
 # STATE.md: resume point (read first, keep under 30 lines)
 
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 ## Now
-- Task: Upgraded Chongqing Days 4–7 (`chinaItineraryData.ts`, moved Day 7 into `regionId: "chongqing"`) with user spots, SND/Daijia/Beicang/TESTBED 2 shopping, per-stop `swaps`/`nearbySpots`, live-verified YouTube `videoPreviews` + `shotList` + `lookForNote`, WGS-84 coords & map outlier chip (`CityMapView.tsx`, `SnakeDayTimeline.tsx`), 22 seeded Chongqing spots in `savedReelsPlaces.json` (52 total), and `docs/CHONGQING_CURRENT_SPLIT.csv` (107 rows).
-- Verified: `MISSING_IMAGES=0`, `MISSING_CQ_COORDS=0`, `CSV_OK bad_rows=0`, `npm run verify` (`PASS tsc`, `PASS legal`, 0 design errors in touched files; 12 pre-existing errors untouched). Uncommitted locally on `main` above `2e33554`.
+- Chengdu venue images committed: 252 WebPs (38.11 MiB) under `public/itinerary/images/venues/chengdu/`, 78 aliases updated in `chinaItineraryData.ts` & `savedReelsPlaces.json` (0 missing/collisions; 124 legacy kept; 4 `bookByDeadlines` covers still legacy).
+- Bilingual pipeline ready (`scripts/lib/venues.mjs`, `spot-venues.json`, `fetch/serve/commit`, `image-picker.html`). Chongqing 53/53 staged (517 candidates) pending picker review. `build` 28/28, `verify` (`PASS tsc/legal`, 12 pre-existing design errors), 390×844 QA pass.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

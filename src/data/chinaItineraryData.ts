@@ -277,11 +277,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Confirmed stay right beside Taikoo Li, Chunxi Rd, and Dongmen Bridge. Reception sits on 51F of Langyu Building Unit 1; confirm exact elevator bank and parcel-holding phone number via Trip.com before Jan 6–7 watch orders.",
           status: "booked",
-          image: "/itinerary/images/gen-kaiman-51f.jpg",
+          image: "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/01.webp",
           images: [
-            "/itinerary/images/gen-kaiman-51f.jpg",
-            "/itinerary/images/chengdu-taikooli.jpg",
-            "/itinerary/images/chengdu-taikooli-2.jpg",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/01.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/02.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/03.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/04.webp",
           ],
                   videoPreviews: [
             {
@@ -314,11 +315,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Backup zone reference near Kuanzhai Alley and the Qingyang Halal Cluster.",
           status: "to-book",
-          image: "/itinerary/images/chengdu-kuanzhai.jpg",
+          image: "/itinerary/images/venues/chengdu/tianfu-square-peoples-park-zone/01.webp",
           images: [
-            "/itinerary/images/chengdu-kuanzhai.jpg",
-            "/itinerary/images/chengdu-kuanzhai-2.jpg",
-            "/itinerary/images/chengdu-heming-tea.jpg",
+            "/itinerary/images/venues/chengdu/tianfu-square-peoples-park-zone/01.webp",
+            "/itinerary/images/venues/chengdu/tianfu-square-peoples-park-zone/02.webp",
+            "/itinerary/images/venues/chengdu/tianfu-square-peoples-park-zone/03.webp",
+            "/itinerary/images/venues/chengdu/tianfu-square-peoples-park-zone/04.webp",
           ],
         },
       ],
@@ -515,8 +517,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Reception sits on 51F, Unit 1, Langyu Building, No. 3 Dacisi Rd. Shower, unpack, and check front desk for any pre-shipped Chinese watch parcels.",
-          image: "/itinerary/images/gen-kaiman-51f.jpg",
-          images: ["/itinerary/images/gen-kaiman-51f.jpg", "/itinerary/images/chengdu-hotel-1.jpg"],
+          image: "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/01.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/02.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/03.webp",
+            "/itinerary/images/venues/chengdu/kaiman-top-floor-hotel/04.webp",
+          ],
                   videoPreviews: [
             {
               "platform": "tiktok",
@@ -557,8 +564,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Closes strictly at 20:00. Bring Oslo prescription + PD; ask for grey photochromic in-stock blanks (现片, Essilor Transitions Gen S or Zeiss PhotoFusion X) ready by Jan 14, or confirm SF Express (顺丰) to S·island Chongqing. Quick warm-up browse at Anta ARENA and Pelliot Outdoor.",
           notes:
             "Counter script: 你好，我的度数比较常规，想配一副灰色变色镜片（比如依视路全视线 Gen S 或蔡司焕色视界 X）。我1月15日离开成都，请问你们店里有我度数的现片吗？最晚1月14日前能不能拿到？可以当面扫码验真吗？ Scan sealed lens packets (片袋) in person.",
-          image: "/itinerary/images/chengdu-taikooli-2.jpg",
-          images: ["/itinerary/images/chengdu-taikooli-2.jpg", "/itinerary/images/chengdu-taikooli.jpg"],
+          image: "/itinerary/images/venues/chengdu/ciniao-optical/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/ciniao-optical/01.webp",
+            "/itinerary/images/venues/chengdu/ciniao-optical/02.webp",
+            "/itinerary/images/venues/chengdu/ciniao-optical/03.webp",
+            "/itinerary/images/venues/chengdu/ciniao-optical/04.webp",
+          ],
           swaps: [
             {
               id: "d1-s3-swap-jins",
@@ -567,8 +579,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "4m walk",
               notes: "Use ONLY for 30-min clear lenses (from ¥399) or JINS SWITCH magnetic clip-ons. Skip JINS for photochromic (7–14 day order).",
-              image: "/itinerary/images/chengdu-taikooli.jpg",
-              images: ["/itinerary/images/chengdu-taikooli.jpg"],
+              image: "/itinerary/images/venues/chengdu/jins-taikoo-li/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/jins-taikoo-li/01.webp",
+                "/itinerary/images/venues/chengdu/jins-taikoo-li/02.webp",
+                "/itinerary/images/venues/chengdu/jins-taikoo-li/03.webp",
+                "/itinerary/images/venues/chengdu/jins-taikoo-li/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "tiktok",
@@ -597,8 +614,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "6m walk, North Chunxi Rd",
               notes: "Reliable backup opticians near Chunxi Rd; verify stock lens (现片) turnaround before ordering.",
-              image: "/itinerary/images/chengdu-taikooli-3.jpg",
-              images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
+              image: "/itinerary/images/venues/chengdu/baodao-jingyi-optical/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/baodao-jingyi-optical/01.webp",
+                "/itinerary/images/venues/chengdu/baodao-jingyi-optical/02.webp",
+                "/itinerary/images/venues/chengdu/baodao-jingyi-optical/03.webp",
+                "/itinerary/images/venues/chengdu/baodao-jingyi-optical/04.webp",
+              ],
             },
           ],
           nearbySpots: [
@@ -609,8 +631,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "5m walk",
               notes: "Quiet-gorpcore waterproof shells, nylon pants, and trail shoes.",
-              image: "/itinerary/images/chengdu-taikooli-2.jpg",
-              images: ["/itinerary/images/chengdu-taikooli-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/anta-arena-pelliot-chunxi/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/anta-arena-pelliot-chunxi/01.webp",
+                "/itinerary/images/venues/chengdu/anta-arena-pelliot-chunxi/02.webp",
+                "/itinerary/images/venues/chengdu/anta-arena-pelliot-chunxi/03.webp",
+                "/itinerary/images/venues/chengdu/anta-arena-pelliot-chunxi/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "youtube",
@@ -639,8 +666,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "5m walk",
               notes: "Skip lower floors; head straight up to 4F–5F for affordable washed wide-leg denim and hoodies.",
-              image: "/itinerary/images/chengdu-taikooli-3.jpg",
-              images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
+              image: "/itinerary/images/venues/chengdu/chunxi-outdoor-kowloon-plaza/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/chunxi-outdoor-kowloon-plaza/01.webp",
+                "/itinerary/images/venues/chengdu/chunxi-outdoor-kowloon-plaza/02.webp",
+                "/itinerary/images/venues/chengdu/chunxi-outdoor-kowloon-plaza/03.webp",
+                "/itinerary/images/venues/chengdu/chunxi-outdoor-kowloon-plaza/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "tiktok",
@@ -669,8 +701,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "4m walk",
               notes: "Cavernous concrete underground bookstore and design objects under Taikoo Li.",
-              image: "/itinerary/images/chengdu-zhongshuge.jpg",
-              images: ["/itinerary/images/chengdu-zhongshuge.jpg"],
+              image: "/itinerary/images/venues/chengdu/fang-suo-commune/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/fang-suo-commune/01.webp",
+                "/itinerary/images/venues/chengdu/fang-suo-commune/02.webp",
+                "/itinerary/images/venues/chengdu/fang-suo-commune/03.webp",
+                "/itinerary/images/venues/chengdu/fang-suo-commune/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -717,8 +754,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Order mala or green-pepper sea bass, black tofu pudding, and cheese sweet potato. Confirm no pork, no lard (不要猪肉，不要猪油). Step onto IFS 7F rooftop for the Climbing Panda photo.",
-          image: "/itinerary/images/chengdu-mapo-tofu.jpg",
-          images: ["/itinerary/images/chengdu-mapo-tofu.jpg", "/itinerary/images/chengdu-taikooli.jpg"],
+          image: "/itinerary/images/venues/chengdu/kaojiang-grilled-fish-ifs/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/kaojiang-grilled-fish-ifs/01.webp",
+            "/itinerary/images/venues/chengdu/kaojiang-grilled-fish-ifs/02.webp",
+            "/itinerary/images/venues/chengdu/kaojiang-grilled-fish-ifs/03.webp",
+            "/itinerary/images/venues/chengdu/kaojiang-grilled-fish-ifs/04.webp",
+          ],
           swaps: [
             {
               id: "d1-s4-swap-sultan",
@@ -727,8 +769,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "food",
               transitFromPath: "4m walk, Taikoo Li",
               notes: "100% halal comfort backup right in Taikoo Li if you want zero spice after landing.",
-              image: "/itinerary/images/chengdu-halal-lamb.jpg",
-              images: ["/itinerary/images/chengdu-halal-lamb.jpg"],
+              image: "/itinerary/images/venues/chengdu/the-sultan-turkish/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/the-sultan-turkish/01.webp",
+                "/itinerary/images/venues/chengdu/the-sultan-turkish/02.webp",
+                "/itinerary/images/venues/chengdu/the-sultan-turkish/03.webp",
+                "/itinerary/images/venues/chengdu/the-sultan-turkish/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "tiktok",
@@ -757,8 +804,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "food",
               transitFromPath: "3m walk",
               notes: "Fast, warming hand-pulled beef noodle soup (~¥18–25).",
-              image: "/itinerary/images/saved-noodles-1.jpg",
-              images: ["/itinerary/images/saved-noodles-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/lanzhou-halal-lamian/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/lanzhou-halal-lamian/01.webp",
+                "/itinerary/images/venues/chengdu/lanzhou-halal-lamian/02.webp",
+                "/itinerary/images/venues/chengdu/lanzhou-halal-lamian/03.webp",
+                "/itinerary/images/venues/chengdu/lanzhou-halal-lamian/04.webp",
+              ],
             },
           ],
           nearbySpots: [
@@ -769,8 +821,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "3m walk",
               notes: "Giant corner LED installation best photographed after dark.",
-              image: "/itinerary/images/chengdu-taikooli-3.jpg",
-              images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
+              image: "/itinerary/images/venues/chengdu/taikoo-li-3d-screen/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/taikoo-li-3d-screen/01.webp",
+                "/itinerary/images/venues/chengdu/taikoo-li-3d-screen/02.webp",
+                "/itinerary/images/venues/chengdu/taikoo-li-3d-screen/03.webp",
+                "/itinerary/images/venues/chengdu/taikoo-li-3d-screen/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -810,8 +867,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           halalStatus: "n/a",
           winterTip:
             "Best illuminated 19:30–22:00. Calm evening riverside stroll and bridge reflection photos before heading back to Kaiman 51F.",
-          image: "/itinerary/images/chengdu-jinli.jpg",
-          images: ["/itinerary/images/chengdu-jinli.jpg", "/itinerary/images/chengdu-jinli-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/anshun-covered-bridge/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/anshun-covered-bridge/01.webp",
+            "/itinerary/images/venues/chengdu/anshun-covered-bridge/02.webp",
+            "/itinerary/images/venues/chengdu/anshun-covered-bridge/03.webp",
+            "/itinerary/images/venues/chengdu/anshun-covered-bridge/04.webp",
+          ],
           nearbySpots: [
             {
               id: "d1-s5-n1",
@@ -820,8 +882,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "10m walk north",
               notes: "Lantern-lit riverside walk lined with bakeries and quiet benches.",
-              image: "/itinerary/images/spot-iirice-1.jpg",
-              images: ["/itinerary/images/spot-iirice-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/wangping-riverside/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/wangping-riverside/01.webp",
+                "/itinerary/images/venues/chengdu/wangping-riverside/02.webp",
+                "/itinerary/images/venues/chengdu/wangping-riverside/03.webp",
+                "/itinerary/images/venues/chengdu/wangping-riverside/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -860,8 +927,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           category: "sight",
           transitFromPath: "10m walk from hotel",
           notes: "Easy flat riverfront option if tired from travel.",
-          image: "/itinerary/images/spot-iirice-1.jpg",
-          images: ["/itinerary/images/spot-iirice-1.jpg"],
+          image: "/itinerary/images/venues/chengdu/wangping-riverside/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/wangping-riverside/01.webp",
+            "/itinerary/images/venues/chengdu/wangping-riverside/02.webp",
+            "/itinerary/images/venues/chengdu/wangping-riverside/03.webp",
+            "/itinerary/images/venues/chengdu/wangping-riverside/04.webp",
+          ],
         },
       ],
     },
@@ -890,8 +962,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Opens 08:00, just 2–3m from Kaiman. Red walls and calm morning gaiwan tea, then specialty coffee on Tangba St (Chuan Na Fang Hai or The Burrow Co).",
-          image: "/itinerary/images/spot-chuan-na-1.jpg",
-          images: ["/itinerary/images/spot-chuan-na-1.jpg", "/itinerary/images/chengdu-heming-tea.jpg"],
+          image: "/itinerary/images/venues/chengdu/daci-temple-tea/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/daci-temple-tea/01.webp",
+            "/itinerary/images/venues/chengdu/daci-temple-tea/02.webp",
+            "/itinerary/images/venues/chengdu/daci-temple-tea/03.webp",
+            "/itinerary/images/venues/chengdu/daci-temple-tea/04.webp",
+          ],
           swaps: [
             {
               id: "d2-s1-swap-mixun",
@@ -900,8 +977,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "4m walk",
               notes: "100% plant-based courtyard tea room inside restored The Temple House.",
-              image: "/itinerary/images/chengdu-heming-2.jpg",
-              images: ["/itinerary/images/chengdu-heming-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/mi-xun-teahouse/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/mi-xun-teahouse/01.webp",
+                "/itinerary/images/venues/chengdu/mi-xun-teahouse/02.webp",
+                "/itinerary/images/venues/chengdu/mi-xun-teahouse/03.webp",
+                "/itinerary/images/venues/chengdu/mi-xun-teahouse/04.webp",
+              ],
             },
           ],
           nearbySpots: [
@@ -912,8 +994,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "3m walk on Tangba St",
               notes: "Cozy independent pour-over counter tucked off Daci Temple.",
-              image: "/itinerary/images/spot-chuan-na-2.jpg",
-              images: ["/itinerary/images/spot-chuan-na-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/the-burrow-co-coffee/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/the-burrow-co-coffee/01.webp",
+                "/itinerary/images/venues/chengdu/the-burrow-co-coffee/02.webp",
+                "/itinerary/images/venues/chengdu/the-burrow-co-coffee/03.webp",
+                "/itinerary/images/venues/chengdu/the-burrow-co-coffee/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "youtube",
@@ -942,8 +1029,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "6m walk",
               notes: "Signature Butter Dirty coffee by day, relaxed cocktails at night.",
-              image: "/itinerary/images/saved-cafe-1.jpg",
-              images: ["/itinerary/images/saved-cafe-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/mondoli-cafe/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/mondoli-cafe/01.webp",
+                "/itinerary/images/venues/chengdu/mondoli-cafe/02.webp",
+                "/itinerary/images/venues/chengdu/mondoli-cafe/03.webp",
+                "/itinerary/images/venues/chengdu/mondoli-cafe/04.webp",
+              ],
                           videoPreviews: [
                 {
                   "platform": "youtube",
@@ -1016,8 +1108,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Hit BADMARKET, BASEMENT FG, and HARMAY at The Atrium; unmarked residential vintage courtyard next to IFS/niko and... (Lover Juice, Kevin Vintage, BAR APRIKO); then Dachuan Lane & Shuijingtang for boxy jackets and silver rings.",
-          image: "/itinerary/images/chengdu-taikooli-3.jpg",
-          images: ["/itinerary/images/chengdu-taikooli-3.jpg", "/itinerary/images/chengdu-taikooli-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/the-atrium-vintage-dachuan/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/the-atrium-vintage-dachuan/01.webp",
+            "/itinerary/images/venues/chengdu/the-atrium-vintage-dachuan/02.webp",
+            "/itinerary/images/venues/chengdu/the-atrium-vintage-dachuan/03.webp",
+            "/itinerary/images/venues/chengdu/the-atrium-vintage-dachuan/04.webp",
+          ],
           nearbySpots: [
             {
               id: "d2-s2-n1",
@@ -1026,8 +1123,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "8m walk east",
               notes: "Independent sourdough, croissants, and riverside espresso.",
-              image: "/itinerary/images/spot-iirice-1.jpg",
-              images: ["/itinerary/images/spot-iirice-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/wangping-bakery-strip/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/wangping-bakery-strip/01.webp",
+                "/itinerary/images/venues/chengdu/wangping-bakery-strip/02.webp",
+                "/itinerary/images/venues/chengdu/wangping-bakery-strip/03.webp",
+                "/itinerary/images/venues/chengdu/wangping-bakery-strip/04.webp",
+              ],
             },
             {
               id: "d2-s2-n2",
@@ -1036,8 +1138,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "3m walk, Taikoo Li",
               notes: "Quick pastry or tea pick-me-up between stores.",
-              image: "/itinerary/images/saved-bakery-1.jpg",
-              images: ["/itinerary/images/saved-bakery-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/butterful-creamorous-chagee/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/butterful-creamorous-chagee/01.webp",
+                "/itinerary/images/venues/chengdu/butterful-creamorous-chagee/02.webp",
+                "/itinerary/images/venues/chengdu/butterful-creamorous-chagee/03.webp",
+                "/itinerary/images/venues/chengdu/butterful-creamorous-chagee/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1084,8 +1191,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Order Kung Pao Shrimp with Eggplant, Water-Boiled Fish/Beef, and Leshan Sweet-Skin Duck. Confirm strictly no pork, no lard (不要猪肉，不要猪油).",
-          image: "/itinerary/images/chengdu-sichuan-food-3.jpg",
-          images: ["/itinerary/images/chengdu-sichuan-food-3.jpg", "/itinerary/images/chengdu-mapo-tofu.jpg"],
+          image: "/itinerary/images/venues/chengdu/ma-wang-zi/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/ma-wang-zi/01.webp",
+            "/itinerary/images/venues/chengdu/ma-wang-zi/02.webp",
+            "/itinerary/images/venues/chengdu/ma-wang-zi/03.webp",
+            "/itinerary/images/venues/chengdu/ma-wang-zi/04.webp",
+          ],
                   videoPreviews: [
             {
               "platform": "tiktok",
@@ -1124,8 +1236,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Dongjiao Memory: Crying Center, 1807 (Bldg 32), STAHOOD, coffee at OldSpeak Factory. 10m DiDi to The MixC: Decathlon B1 (MH500 shell/pants), Kailas Rock Space (Phase 2 B-101), Carhartt WIP, tea'stone.",
-          image: "/itinerary/images/chengdu-taikooli.jpg",
-          images: ["/itinerary/images/chengdu-taikooli.jpg", "/itinerary/images/chengdu-taikooli-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/dongjiao-memory/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/dongjiao-memory/01.webp",
+            "/itinerary/images/venues/chengdu/dongjiao-memory/02.webp",
+            "/itinerary/images/venues/chengdu/dongjiao-memory/03.webp",
+            "/itinerary/images/venues/chengdu/dongjiao-memory/04.webp",
+          ],
           nearbySpots: [
             {
               id: "d2-s4-n1",
@@ -1134,8 +1251,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "On-site",
               notes: "Minimal industrial coffee break inside the creative park.",
-              image: "/itinerary/images/saved-cafe-2.jpg",
-              images: ["/itinerary/images/saved-cafe-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/soarin-cafe-dongjiao/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/soarin-cafe-dongjiao/01.webp",
+                "/itinerary/images/venues/chengdu/soarin-cafe-dongjiao/02.webp",
+                "/itinerary/images/venues/chengdu/soarin-cafe-dongjiao/03.webp",
+                "/itinerary/images/venues/chengdu/soarin-cafe-dongjiao/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1182,8 +1304,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Triple Major (closes 20:00) for boxy independent menswear & mfpen stock. Unwind next with a 60m chili-herb hotpot foot soak and massage at Le Xiaotui (6F Silver Stone Plaza).",
-          image: "/itinerary/images/chengdu-hero.jpg",
-          images: ["/itinerary/images/chengdu-hero.jpg", "/itinerary/images/chengdu-taikooli-3.jpg"],
+          image: "/itinerary/images/venues/chengdu/triple-major-le-xiaotui/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/triple-major-le-xiaotui/01.webp",
+            "/itinerary/images/venues/chengdu/triple-major-le-xiaotui/02.webp",
+            "/itinerary/images/venues/chengdu/triple-major-le-xiaotui/03.webp",
+            "/itinerary/images/venues/chengdu/triple-major-le-xiaotui/04.webp",
+          ],
           swaps: [
             {
               id: "d2-s5-swap-dacheng",
@@ -1192,8 +1319,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "activity",
               transitFromPath: "6m walk",
               notes: "Recliner 8K screen foot spa backup if Le Xiaotui has a wait.",
-              image: "/itinerary/images/chengdu-hotel-1.jpg",
-              images: ["/itinerary/images/chengdu-hotel-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/dacheng-jiangnan-foot-spa/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/dacheng-jiangnan-foot-spa/01.webp",
+                "/itinerary/images/venues/chengdu/dacheng-jiangnan-foot-spa/02.webp",
+                "/itinerary/images/venues/chengdu/dacheng-jiangnan-foot-spa/03.webp",
+                "/itinerary/images/venues/chengdu/dacheng-jiangnan-foot-spa/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1235,8 +1367,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "Grab casual no-pork dinner (The Sultan, Kaojiang, or Ma Wang Zi), then Junky's Garage upcycled cyberpunk bar + adjacent Japanese Jazz Kissa or Ralph's Bar. HARD ALARM 21:00 CST: book Jade Dragon Snow Mountain + Spruce Meadow (Wed Jan 20).",
           notes:
             "21:00 CST alarm on WeChat mini-program 丽江旅游集团 (or Trip.com proxy). Do not miss the exact 7-day release window.",
-          image: "/itinerary/images/chengdu-jinli-2.jpg",
-          images: ["/itinerary/images/chengdu-jinli-2.jpg", "/itinerary/images/chengdu-taikooli.jpg"],
+          image: "/itinerary/images/venues/chengdu/junkys-garage-jazz-kissa/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/junkys-garage-jazz-kissa/01.webp",
+            "/itinerary/images/venues/chengdu/junkys-garage-jazz-kissa/02.webp",
+            "/itinerary/images/venues/chengdu/junkys-garage-jazz-kissa/03.webp",
+            "/itinerary/images/venues/chengdu/junkys-garage-jazz-kissa/04.webp",
+          ],
           swaps: [
             {
               id: "d2-s6-swap-jah",
@@ -1245,8 +1382,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "activity",
               transitFromPath: "10m DiDi south",
               notes: "Intimate live indie music bar if skipping Taikoo Li bars.",
-              image: "/itinerary/images/chengdu-jinli-3.jpg",
-              images: ["/itinerary/images/chengdu-jinli-3.jpg"],
+              image: "/itinerary/images/venues/chengdu/jah-bar-indie-rock/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/jah-bar-indie-rock/01.webp",
+                "/itinerary/images/venues/chengdu/jah-bar-indie-rock/02.webp",
+                "/itinerary/images/venues/chengdu/jah-bar-indie-rock/03.webp",
+                "/itinerary/images/venues/chengdu/jah-bar-indie-rock/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1285,8 +1427,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           category: "sight",
           transitFromPath: "16:00–21:45 (replaces Core evening)",
           notes: "REGULAR Dayuan Park (16:00–18:00) -> Hong Ding Yan dinner show (18:30, book Jan 2, no pork/lard) -> Twin Towers (20:30) -> SKP Tower of Vitality (20:55–21:45; shuts off sharply 22:00). Nearby: Tiexiang Temple Water St & Chen Jin Teahouse.",
-          image: "/itinerary/images/gen-hongdingyan.jpg",
-          images: ["/itinerary/images/gen-hongdingyan.jpg", "/itinerary/images/spot-chengdu-skp-1.jpg", "/itinerary/images/spot-regular-1.jpg"],
+          image: "/itinerary/images/venues/chengdu/south-modern-hongdingyan-skp-loop/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/south-modern-hongdingyan-skp-loop/01.webp",
+            "/itinerary/images/venues/chengdu/south-modern-hongdingyan-skp-loop/02.webp",
+            "/itinerary/images/venues/chengdu/south-modern-hongdingyan-skp-loop/03.webp",
+            "/itinerary/images/venues/chengdu/south-modern-hongdingyan-skp-loop/04.webp",
+          ],
         },
         {
           id: "d2-b2",
@@ -1295,8 +1442,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           category: "sight",
           transitFromPath: "13:30–21:30 (replaces East loop)",
           notes: "Metro to Xipu -> train to Lidui Park (离堆公园站) -> Yangtianwo Plaza + Dujiangyan Irrigation (enter by 15:15, winter close 17:30, ¥80) -> South Bridge Blue Tears (18:30–20:00, free) -> 15m DiDi to Dujiangyan Station (都江堰站) for return.",
-          image: "/itinerary/images/chengdu-dujiangyan-bridge.jpg",
-          images: ["/itinerary/images/chengdu-dujiangyan-bridge.jpg", "/itinerary/images/chengdu-dujiangyan-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/dujiangyan-blue-tears/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/dujiangyan-blue-tears/01.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-blue-tears/02.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-blue-tears/03.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-blue-tears/04.webp",
+          ],
         },
       ],
     },
@@ -1325,8 +1477,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Arrive Heming before 09:00 for lakeside bamboo-chair gaiwan tea + optional ear cleaning (skip minced-meat dim sum). Walk straight to Citang Street (Cell Aging*, BUNKER, red-wall Patagonia, M Woods), then 25m pass through Kuanzhai Jingxiang lane.",
-          image: "/itinerary/images/chengdu-heming-tea.jpg",
-          images: ["/itinerary/images/chengdu-heming-tea.jpg", "/itinerary/images/chengdu-kuanzhai-2.jpg", "/itinerary/images/chengdu-kuanzhai-3.jpg"],
+          image: "/itinerary/images/venues/chengdu/heming-citang-kuanzhai/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/heming-citang-kuanzhai/01.webp",
+            "/itinerary/images/venues/chengdu/heming-citang-kuanzhai/02.webp",
+            "/itinerary/images/venues/chengdu/heming-citang-kuanzhai/03.webp",
+            "/itinerary/images/venues/chengdu/heming-citang-kuanzhai/04.webp",
+          ],
           swaps: [
             {
               id: "d3-s1-swap-wenshu",
@@ -1335,8 +1492,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "Line 1 Exit K",
               notes: "Free historic monastery with calm red walls and courtyard tea.",
-              image: "/itinerary/images/chengdu-heming-2.jpg",
-              images: ["/itinerary/images/chengdu-heming-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/wenshu-monastery/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/wenshu-monastery/01.webp",
+                "/itinerary/images/venues/chengdu/wenshu-monastery/02.webp",
+                "/itinerary/images/venues/chengdu/wenshu-monastery/03.webp",
+                "/itinerary/images/venues/chengdu/wenshu-monastery/04.webp",
+              ],
             },
             {
               id: "d3-s1-swap-museum",
@@ -1345,8 +1507,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "8m walk, Tianfu Sq",
               notes: "Top indoor rain backup with free Sanxingdui masks and shadow puppets.",
-              image: "/itinerary/images/chengdu-zhongshuge-2.jpg",
-              images: ["/itinerary/images/chengdu-zhongshuge-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/chengdu-museum/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/chengdu-museum/01.webp",
+                "/itinerary/images/venues/chengdu/chengdu-museum/02.webp",
+                "/itinerary/images/venues/chengdu/chengdu-museum/03.webp",
+                "/itinerary/images/venues/chengdu/chengdu-museum/04.webp",
+              ],
             },
           ],
           nearbySpots: [
@@ -1357,8 +1524,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "On-site, Kuanzhai",
               notes: "No. 13 Zhai Alley rooftop tea or No. 72 Shuhua St old-school courtyard.",
-              image: "/itinerary/images/chengdu-kuanzhai-2.jpg",
-              images: ["/itinerary/images/chengdu-kuanzhai-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/charger-tea-daqi/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/charger-tea-daqi/01.webp",
+                "/itinerary/images/venues/chengdu/charger-tea-daqi/02.webp",
+                "/itinerary/images/venues/chengdu/charger-tea-daqi/03.webp",
+                "/itinerary/images/venues/chengdu/charger-tea-daqi/04.webp",
+              ],
             },
             {
               id: "d3-s1-n2",
@@ -1367,8 +1539,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "10m DiDi west",
               notes: "Calm bamboo grove lakeside path, ideal in light drizzle.",
-              image: "/itinerary/images/saved-park-1.jpg",
-              images: ["/itinerary/images/saved-park-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/huanhua-xi-park/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/huanhua-xi-park/01.webp",
+                "/itinerary/images/venues/chengdu/huanhua-xi-park/02.webp",
+                "/itinerary/images/venues/chengdu/huanhua-xi-park/03.webp",
+                "/itinerary/images/venues/chengdu/huanhua-xi-park/04.webp",
+              ],
             },
             {
               id: "d3-s1-n3",
@@ -1377,8 +1554,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "shopping",
               transitFromPath: "15m DiDi west",
               notes: "Only if hunting 14–16oz raw selvedge denim & chore jackets (~¥150–400).",
-              image: "/itinerary/images/chengdu-taikooli-3.jpg",
-              images: ["/itinerary/images/chengdu-taikooli-3.jpg"],
+              image: "/itinerary/images/venues/chengdu/maden-workwear/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/maden-workwear/01.webp",
+                "/itinerary/images/venues/chengdu/maden-workwear/02.webp",
+                "/itinerary/images/venues/chengdu/maden-workwear/03.webp",
+                "/itinerary/images/venues/chengdu/maden-workwear/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1431,8 +1613,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "100% Halal lunch (zero pork/lard): roasted lamb chops & cumin lamb at Tianfanglou, OR steamed/braised beef & crisp beef pancakes at Huangchengba (No. 51 Sangui Qianjie).",
-          image: "/itinerary/images/chengdu-halal-lamb.jpg",
-          images: ["/itinerary/images/chengdu-halal-lamb.jpg", "/itinerary/images/chengdu-sichuan-food-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/qingyang-halal-tianfanglou-huangchengba/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/qingyang-halal-tianfanglou-huangchengba/01.webp",
+            "/itinerary/images/venues/chengdu/qingyang-halal-tianfanglou-huangchengba/02.webp",
+            "/itinerary/images/venues/chengdu/qingyang-halal-tianfanglou-huangchengba/03.webp",
+            "/itinerary/images/venues/chengdu/qingyang-halal-tianfanglou-huangchengba/04.webp",
+          ],
           swaps: [
             {
               id: "d3-s2-swap-sanyang",
@@ -1441,8 +1628,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "food",
               transitFromPath: "8m walk north",
               notes: "Request beef or vegetable toppings only (不要猪肉，不要猪油).",
-              image: "/itinerary/images/spot-sanyang-noodles-1.jpg",
-              images: ["/itinerary/images/spot-sanyang-noodles-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/laochengdu-sanyang-noodles/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/laochengdu-sanyang-noodles/01.webp",
+                "/itinerary/images/venues/chengdu/laochengdu-sanyang-noodles/02.webp",
+                "/itinerary/images/venues/chengdu/laochengdu-sanyang-noodles/03.webp",
+                "/itinerary/images/venues/chengdu/laochengdu-sanyang-noodles/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1495,8 +1687,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Play Vintage, Special By Side (墟), ROCKHOUSE; Yulin Market (Yindou Shifu coffee + Scissors Potatoes — say 不要火腿肠 to skip sausage); Nautilus Co., Yinshuicun Coffee, or Yinshanxiuxing Teahouse.",
-          image: "/itinerary/images/spot-nautilus-1.jpg",
-          images: ["/itinerary/images/spot-nautilus-1.jpg", "/itinerary/images/spot-yulin-market-1.jpg", "/itinerary/images/spot-yulin-potatoes-1.jpg"],
+          image: "/itinerary/images/venues/chengdu/yulin-vintage-market-fanghua/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/yulin-vintage-market-fanghua/01.webp",
+            "/itinerary/images/venues/chengdu/yulin-vintage-market-fanghua/02.webp",
+            "/itinerary/images/venues/chengdu/yulin-vintage-market-fanghua/03.webp",
+            "/itinerary/images/venues/chengdu/yulin-vintage-market-fanghua/04.webp",
+          ],
           nearbySpots: [
             {
               id: "d3-s3-n1",
@@ -1505,8 +1702,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "sight",
               transitFromPath: "8m walk north of Yulin",
               notes: "¥50 + passport. Quiet iconic crimson walls and bamboo lanes.",
-              image: "/itinerary/images/chengdu-jinli-2.jpg",
-              images: ["/itinerary/images/chengdu-jinli-2.jpg"],
+              image: "/itinerary/images/venues/chengdu/wuhou-shrine/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/wuhou-shrine/01.webp",
+                "/itinerary/images/venues/chengdu/wuhou-shrine/02.webp",
+                "/itinerary/images/venues/chengdu/wuhou-shrine/03.webp",
+                "/itinerary/images/venues/chengdu/wuhou-shrine/04.webp",
+              ],
             },
             {
               id: "d3-s3-n2",
@@ -1515,8 +1717,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "activity",
               transitFromPath: "3m walk",
               notes: "Cozy midday foot spa inside Yulin.",
-              image: "/itinerary/images/chengdu-hotel-1.jpg",
-              images: ["/itinerary/images/chengdu-hotel-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/qingcheng-footprint-spa/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/qingcheng-footprint-spa/01.webp",
+                "/itinerary/images/venues/chengdu/qingcheng-footprint-spa/02.webp",
+                "/itinerary/images/venues/chengdu/qingcheng-footprint-spa/03.webp",
+                "/itinerary/images/venues/chengdu/qingcheng-footprint-spa/04.webp",
+              ],
             },
             {
               id: "d3-s3-n3",
@@ -1525,8 +1732,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "cafe",
               transitFromPath: "4m walk",
               notes: "Warm snack stop along Fanghua St.",
-              image: "/itinerary/images/saved-bakery-1.jpg",
-              images: ["/itinerary/images/saved-bakery-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/luke-leia-egg-tarts/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/luke-leia-egg-tarts/01.webp",
+                "/itinerary/images/venues/chengdu/luke-leia-egg-tarts/02.webp",
+                "/itinerary/images/venues/chengdu/luke-leia-egg-tarts/03.webp",
+                "/itinerary/images/venues/chengdu/luke-leia-egg-tarts/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1573,8 +1785,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           },
           winterTip:
             "Hard cutoff: Ciniao Optical closes strictly at 20:00 (confirm SF Express tracking to S·island Chongqing if delayed). Collect watch parcels at Kaiman 51F, final Core sweep, early dinner (Ma Wang Zi 17:00, Kaojiang, or The Sultan).",
-          image: "/itinerary/images/gen-kaiman-51f.jpg",
-          images: ["/itinerary/images/gen-kaiman-51f.jpg", "/itinerary/images/chengdu-taikooli-2.jpg"],
+          image: "/itinerary/images/venues/chengdu/ciniao-pickup-kaiman-parcels/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/ciniao-pickup-kaiman-parcels/01.webp",
+            "/itinerary/images/venues/chengdu/ciniao-pickup-kaiman-parcels/02.webp",
+            "/itinerary/images/venues/chengdu/ciniao-pickup-kaiman-parcels/03.webp",
+            "/itinerary/images/venues/chengdu/ciniao-pickup-kaiman-parcels/04.webp",
+          ],
                   videoPreviews: [
             {
               "platform": "tiktok",
@@ -1606,8 +1823,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           halalStatus: "n/a",
           winterTip:
             "Arrive 19:30 for the 20:00 show (face-changing 变脸, fire-spitting, shadow puppets, courtyard tea, ~¥120–260). If Hong Ding Yan was done on Day 2, swap to FuFu Tang 24h spa or Junky's Garage.",
-          image: "/itinerary/images/chengdu-jinli-2.jpg",
-          images: ["/itinerary/images/chengdu-jinli-2.jpg", "/itinerary/images/chengdu-jinli-3.jpg"],
+          image: "/itinerary/images/venues/chengdu/shufengya-yun-opera/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/shufengya-yun-opera/01.webp",
+            "/itinerary/images/venues/chengdu/shufengya-yun-opera/02.webp",
+            "/itinerary/images/venues/chengdu/shufengya-yun-opera/03.webp",
+            "/itinerary/images/venues/chengdu/shufengya-yun-opera/04.webp",
+          ],
           swaps: [
             {
               id: "d3-s5-swap-fufu",
@@ -1616,8 +1838,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               category: "activity",
               transitFromPath: "18m DiDi north",
               notes: "~¥299 Mon–Thu for 18h: hot baths, steam rooms, nap pods, cinema beds, fruit/drinks, and M5 beef hotpot/seafood buffet. Book massage slot immediately upon entry.",
-              image: "/itinerary/images/chengdu-hotel-1.jpg",
-              images: ["/itinerary/images/chengdu-hotel-1.jpg"],
+              image: "/itinerary/images/venues/chengdu/fufu-tang-24h-spa/01.webp",
+              images: [
+                "/itinerary/images/venues/chengdu/fufu-tang-24h-spa/01.webp",
+                "/itinerary/images/venues/chengdu/fufu-tang-24h-spa/02.webp",
+                "/itinerary/images/venues/chengdu/fufu-tang-24h-spa/03.webp",
+                "/itinerary/images/venues/chengdu/fufu-tang-24h-spa/04.webp",
+              ],
             },
           ],
                   videoPreviews: [
@@ -1656,8 +1883,13 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           category: "sight",
           transitFromPath: "07:30–13:00 (replaces West morning)",
           notes: "Online passport ticket ¥55 (no on-site window). Strictly Panda Valley (熊猫谷) — Dujiangyan Panda Base closed Apr 2026. Only trigger if skipping pandas at Chongqing Zoo.",
-          image: "/itinerary/images/chengdu-panda-valley.jpg",
-          images: ["/itinerary/images/chengdu-panda-valley.jpg", "/itinerary/images/chengdu-red-panda.jpg"],
+          image: "/itinerary/images/venues/chengdu/dujiangyan-panda-valley/01.webp",
+          images: [
+            "/itinerary/images/venues/chengdu/dujiangyan-panda-valley/01.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-panda-valley/02.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-panda-valley/03.webp",
+            "/itinerary/images/venues/chengdu/dujiangyan-panda-valley/04.webp",
+          ],
         },
       ],
     },

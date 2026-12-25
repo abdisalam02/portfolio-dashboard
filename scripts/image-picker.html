@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spot Image Picker — A.Gure Itinerary</title>
+  <style>
+    :root {
+      --linen: #F7F4EF;
+      --paper: #FFFEFB;
+      --sand: #EFEAE0;
+      --border: #DDD6C9;
+      --border-strong: #C8BEAE;
+      --forest: #234F3E;
+      --forest-dark: #193A2E;
+      --forest-soft: #E7F0EC;
+      --pine: #162621;
+      --muted: #52615B;
+      --terracotta: #C85A3A;
+      --terracotta-soft: #FBECE7;
+      --terracotta-border: #E8B7A8;
+      --radius-card: 8px;
+      --radius-pill: 999px;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--linen);
+      color: var(--pine);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-bottom: 96px;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
+    }
+
+    /* Sticky header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 244, 239, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--pine);
+    }
+
+    .brand-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .city-switch {
+      display: inline-flex;
+      background: var(--sand);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .city-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .city-btn.active {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .city-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+    }
+
+    .city-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 38, 33, 0.08);
+      color: inherit;
+    }
+
+    .city-btn.active .city-chip {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--pine);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+
+    .count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--sand);
+      color: var(--pine);
+    }
+
+    .tab-btn.active .count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-btn.active {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .filter-btn.mandatory.active {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .dot-terra {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--pine);
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      width: 210px;
+      max-width: 100%;
+    }
+
+    .search-input::placeholder {
+      color: #7D8983;
+    }
+
+    /* Main content */
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    .group-section {
+      margin-bottom: 28px;
+    }
+
+    .group-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+
+    .group-heading h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .group-heading span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .spots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Spot card */
+    .spot-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .spot-card.is-mandatory {
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .spot-card.is-complete:not(.is-mandatory) {
+      border-left: 4px solid var(--forest);
+    }
+
+    .spot-head {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .spot-title-block {
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .spot-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--pine);
+      white-space: nowrap;
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+    }
+
+    .badge-forest {
+      background: var(--forest-soft);
+      border-color: #BCD3C9;
+      color: var(--forest);
+    }
+
+    .badge-terra {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta-border);
+      color: var(--terracotta);
+    }
+
+    .spot-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--pine);
+    }
+
+    .spot-zh {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .spot-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .replace-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .reason-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8F3920;
+      background: var(--terracotta-soft);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+    }
+
+    .spot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-sm:hover {
+      background: var(--sand);
+    }
+
+    .btn-sm.danger:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta-border);
+      color: var(--terracotta);
+    }
+
+    .spot-details-row {
+      padding: 0 16px;
+      background: #FCFBF8;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spot-details-row details {
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .spot-details-row summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--forest);
+      user-select: none;
+    }
+
+    .details-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 8px 0 4px;
+    }
+
+    .details-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .details-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Selected slots strip (01..04+) */
+    .slots-section {
+      padding: 12px 16px;
+      background: #FAF7F2;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slots-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .slots-header strong {
+      color: var(--pine);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .slot-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      background: var(--paper);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 146px;
+      position: relative;
+    }
+
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--forest);
+      cursor: grab;
+    }
+
+    .slot-box.filled:active {
+      cursor: grabbing;
+    }
+
+    .slot-box.drag-over {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .slot-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .slot-box:not(.filled) .slot-num {
+      background: var(--sand);
+      color: var(--muted);
+    }
+
+    .slot-role {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pine);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .slot-thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--sand);
+    }
+
+    .slot-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-empty {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: #7D8983;
+      padding: 8px;
+      background: var(--linen);
+      border-radius: 6px;
+    }
+
+    .slot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .slot-dims {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .slot-mini-actions {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--pine);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--sand);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .icon-btn.remove:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta-border);
+      color: var(--terracotta);
+    }
+
+    /* Candidate grid */
+    .candidates-section {
+      padding: 14px 16px 16px;
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .cand-tile {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 120ms ease;
+    }
+
+    .cand-tile:hover {
+      border-color: var(--border-strong);
+    }
+
+    .cand-tile.selected {
+      border: 2px solid var(--forest);
+    }
+
+    .cand-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--sand);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .cand-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cand-order-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 26px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 254, 251, 0.92);
+      color: var(--pine);
+      border: 1px solid rgba(22, 38, 33, 0.2);
+    }
+
+    .cand-tile.selected .cand-order-badge {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .cand-zoom-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(22, 38, 33, 0.2);
+      background: rgba(255, 254, 251, 0.92);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .cand-zoom-btn:hover {
+      background: #fff;
+    }
+
+    .cand-info {
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      background: var(--paper);
+    }
+
+    .cand-specs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--pine);
+    }
+
+    .cand-specs .warn-dim {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .cand-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .query-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--sand);
+      color: var(--pine);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .query-tag.q-zh1 { background: #E7F0EC; color: #1E4A39; }
+    .query-tag.q-zh2 { background: #E6ECEF; color: #25434F; }
+    .query-tag.q-en { background: #F5EFE4; color: #5C4724; }
+
+    .cand-domain {
+      color: var(--muted);
+      font-size: 10.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .cand-title {
+      color: var(--pine);
+      font-size: 10.5px;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--linen);
+      border-radius: var(--radius-card);
+      border: 1px dashed var(--border-strong);
+    }
+
+    /* Sticky bottom bar */
+    .bottombar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--pine);
+      color: #F7F4EF;
+      border-top: 1px solid #2D423B;
+    }
+
+    .bottombar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-sub {
+      font-size: 11px;
+      color: #C7D1CD;
+      display: block;
+    }
+
+    .dirty-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 120px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #6EBA99;
+      width: 0%;
+      transition: width 180ms ease;
+    }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      border: 0;
+      background: var(--forest);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2D644F;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(247, 244, 239, 0.35);
+      background: transparent;
+      color: #F7F4EF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 60;
+      background: var(--pine);
+      color: #fff;
+      border: 1px solid #3A544B;
+      border-radius: var(--radius-card);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      max-width: 340px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.error {
+      background: #7A2B15;
+      border-color: var(--terracotta);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(14, 24, 21, 0.94);
+      color: #F7F4EF;
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+    }
+
+    .lb-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #0A110F;
+    }
+
+    .lb-nav {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(22, 38, 33, 0.8);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lb-nav:hover {
+      background: var(--forest);
+    }
+
+    .lb-bottom {
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #D2DDD8;
+    }
+
+    .lb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+
+    .lb-link {
+      color: #96D6BA;
+      text-decoration: underline;
+    }
+
+    .lb-slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 12px; }
+      main { padding: 14px 12px 24px; }
+      .candidates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .progress-track { display: none; }
+      .search-input { width: 100%; }
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lb-nav.prev { left: 4px; }
+      .lb-nav.next { right: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <h1>Spot Image Picker</h1>
+          <span class="brand-note">Local review staging. Nothing in app data changes until commit.</span>
+        </div>
+        <div class="city-switch" role="group" aria-label="City selector">
+          <button type="button" class="city-btn active" id="city-chengdu" data-city="chengdu">
+            Chengdu <span class="city-chip" id="chip-chengdu">0</span>
+          </button>
+          <button type="button" class="city-btn" id="city-chongqing" data-city="chongqing" disabled>
+            Chongqing <span class="city-chip" id="chip-chongqing">Pending</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <nav class="tabs" aria-label="Venue group tabs">
+          <button type="button" class="tab-btn active" id="tab-core" data-tab="core">
+            <span id="tab-core-label">Core Day 1–3</span>
+            <span class="count-pill" id="count-core">0</span>
+          </button>
+          <button type="button" class="tab-btn" id="tab-secondary" data-tab="secondary">
+            <span>Swaps / Nearby / Saved</span>
+            <span class="count-pill" id="count-secondary">0</span>
+          </button>
+        </nav>
+
+        <div class="filters-group">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn mandatory" data-filter="mandatory">
+            <span class="dot-terra" aria-hidden="true"></span>
+            Mandatory Replace <span class="count-pill" id="count-mandatory">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="needs">
+            Needs Picks (&lt;4) <span class="count-pill" id="count-needs">0</span>
+          </button>
+          <input type="search" id="search-input" class="search-input" placeholder="Search EN, ZH, area, slug" aria-label="Search venues">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" aria-live="polite">
+    <div class="empty-state">Loading staged venues...</div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="bottombar-inner">
+      <div class="progress-wrap">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div>
+          <span class="progress-text" id="progress-text">0 / 0 Chengdu spots &gt;= 4 picked</span>
+          <span class="progress-sub" id="progress-sub">Loading...</span>
+        </div>
+        <span class="dirty-pill" id="dirty-pill" hidden>Unsaved edits</span>
+      </div>
+      <div class="bottom-actions">
+        <button type="button" class="btn-outline-light" id="export-btn">Export JSON</button>
+        <button type="button" class="btn-primary" id="save-btn">Save Selections</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Candidate image preview">
+    <div class="lb-top">
+      <h2 class="lb-title" id="lb-title">Preview</h2>
+      <button type="button" class="btn-outline-light" id="lb-close">Close</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav prev" id="lb-prev" aria-label="Previous image">&#8249;</button>
+      <img id="lb-img" alt="Selected candidate preview">
+      <button type="button" class="lb-nav next" id="lb-next" aria-label="Next image">&#8250;</button>
+    </div>
+    <div class="lb-bottom">
+      <div class="lb-meta" id="lb-meta"></div>
+      <div class="lb-slot-actions" id="lb-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        city: "chengdu",
+        tab: "core",
+        filter: "all",
+        search: "",
+        venues: [],
+        selections: {}, // slug -> array of candidate ids
+        manualFlags: {}, // slug -> boolean
+        citySummary: {},
+        selectionsMeta: null,
+        dirty: false,
+        dragInfo: null, // { slug, fromIndex }
+        lightbox: null, // { slug, candIndex }
+      };
+
+      const DEFAULT_ROLES = [
+        "Entrance",
+        "Interior / Vibe",
+        "Signature Dish / Rack / View",
+        "Detail",
+      ];
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHttpUrl(url) {
+        if (typeof url !== "string") return "";
+        try {
+          const parsed = new URL(url, window.location.origin);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch {}
+        return "";
+      }
+
+      function showToast(msg, isError) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.toggle("error", Boolean(isError));
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function setDirty(flag) {
+        state.dirty = Boolean(flag);
+        document.getElementById("dirty-pill").hidden = !state.dirty;
+      }
+
+      function cityLabel(city) {
+        return city === "chongqing" ? "Chongqing" : "Chengdu";
+      }
+
+      function queryTag(queryIndex) {
+        if (queryIndex === 0) return { label: "ZH 1", cls: "q-zh1" };
+        if (queryIndex === 1) return { label: "ZH 2", cls: "q-zh2" };
+        return { label: "EN", cls: "q-en" };
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes <= 0) return "";
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+        return Math.round(bytes / 1024) + " KB";
+      }
+
+      function formatRatio(cand) {
+        const r = Number.isFinite(cand.aspectRatio)
+          ? cand.aspectRatio
+          : cand.width && cand.height
+            ? cand.width / cand.height
+            : 0;
+        return r > 0 ? r.toFixed(2) : "-";
+      }
+
+      function getVenue(slug) {
+        return state.venues.find((v) => v.slug === slug) || null;
+      }
+
+      function getSelected(slug) {
+        return state.selections[slug] || [];
+      }
+
+      function updateHeaderAndFooter() {
+        const cd = state.citySummary.chengdu || { total: 0, staged: 0, complete: 0 };
+        const cq = state.citySummary.chongqing || { total: 0, staged: 0, complete: 0 };
+        document.getElementById("chip-chengdu").textContent = cd.staged + "/" + cd.total;
+        const cqBtn = document.getElementById("city-chongqing");
+        const cqChip = document.getElementById("chip-chongqing");
+        if (cq.staged > 0) {
+          cqBtn.disabled = false;
+          cqChip.textContent = cq.staged + "/" + cq.total;
+        } else {
+          cqBtn.disabled = true;
+          cqChip.textContent = "Not fetched";
+        }
+        document.getElementById("city-chengdu").classList.toggle("active", state.city === "chengdu");
+        document.getElementById("city-chongqing").classList.toggle("active", state.city === "chongqing");
+        document.getElementById("tab-core-label").textContent =
+          state.city === "chongqing" ? "Core Day 4–7" : "Core Day 1–3";
+
+        const coreCount = state.venues.filter((v) => v.group === "core").length;
+        const secCount = state.venues.filter((v) => v.group !== "core").length;
+        const mandCount = state.venues.filter((v) => v.mandatoryReplace).length;
+        const needsCount = state.venues.filter((v) => getSelected(v.slug).length < 4).length;
+
+        document.getElementById("count-core").textContent = String(coreCount);
+        document.getElementById("count-secondary").textContent = String(secCount);
+        document.getElementById("count-mandatory").textContent = String(mandCount);
+        document.getElementById("count-needs").textContent = String(needsCount);
+
+        const total = state.venues.length;
+        const complete = state.venues.filter((v) => getSelected(v.slug).length >= 4).length;
+        const mandTotal = mandCount;
+        const mandDone = state.venues.filter((v) => v.mandatoryReplace && getSelected(v.slug).length >= 4).length;
+        const stagedTotal = state.venues.filter((v) => v.candidates.length > 0).length;
+        const pct = total > 0 ? Math.round((complete / total) * 100) : 0;
+
+        document.getElementById("progress-fill").style.width = pct + "%";
+        document.getElementById("progress-text").textContent =
+          complete + " / " + total + " " + cityLabel(state.city) + " spots >= 4 picked";
+
+        const subParts = [
+          stagedTotal + " staged",
+          "Mandatory: " + mandDone + "/" + mandTotal,
+        ];
+        if (state.selectionsMeta && state.selectionsMeta.updatedAt) {
+          const dt = new Date(state.selectionsMeta.updatedAt);
+          if (!Number.isNaN(dt.getTime())) {
+            subParts.push("Last saved " + dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+          }
+        }
+        document.getElementById("progress-sub").textContent = subParts.join(" · ");
+      }
+
+      function passesFilter(v) {
+        if (state.tab === "core" && v.group !== "core") return false;
+        if (state.tab === "secondary" && v.group === "core") return false;
+        if (state.filter === "mandatory" && !v.mandatoryReplace) return false;
+        if (state.filter === "needs" && getSelected(v.slug).length >= 4) return false;
+        const q = state.search.trim().toLowerCase();
+        if (q) {
+          const hay = [v.nameEn, v.nameZh, v.area, v.slug, v.category, v.dayRef]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function secondaryGroupKey(v) {
+        const day = v.dayRef || "Other";
+        if (/saved/i.test(day)) return "Saved Reels Places";
+        return day;
+      }
+
+      function renderSpotCard(v) {
+        const sel = getSelected(v.slug);
+        const byId = new Map(v.candidates.map((c) => [c.id, c]));
+        const isComplete = sel.length >= 4;
+        const roles = Array.isArray(v.shotRoles) && v.shotRoles.length >= 4 ? v.shotRoles : DEFAULT_ROLES;
+        const slotCount = Math.max(4, sel.length);
+        const aliasCount = Array.isArray(v.aliases) ? v.aliases.length : 0;
+
+        const reasonsHtml = v.mandatoryReplace && Array.isArray(v.replaceReasons) && v.replaceReasons.length > 0
+          ? '<div class="replace-reasons">' +
+            v.replaceReasons.map((r) => '<span class="reason-chip">' + esc(r) + '</span>').join("") +
+            '</div>'
+          : "";
+
+        let slotsHtml = "";
+        for (let i = 0; i < slotCount; i++) {
+          const num = String(i + 1).padStart(2, "0");
+          const roleLabel = roles[i] || "Extra Shot";
+          const candId = sel[i];
+          const cand = candId ? byId.get(candId) : null;
+          if (cand) {
+            slotsHtml +=
+              '<div class="slot-box filled" draggable="true" data-slot-slug="' + esc(v.slug) + '" data-slot-idx="' + i + '">' +
+                '<div class="slot-top">' +
+                  '<span class="slot-num">' + num + '</span>' +
+                  '<span class="slot-role" title="' + esc(roleLabel) + '">' + esc(roleLabel) + '</span>' +
+                '</div>' +
+                '<div class="slot-thumb-wrap" data-open-lb-id="' + esc(cand.id) + '" data-slug="' + esc(v.slug) + '">' +
+                  '<img src="' + esc(cand.url) + '" alt="' + esc(v.nameEn + " slot " + num) + '" loading="lazy">' +
+                '</div>' +
+                '<div class="slot-footer">' +
+                  '<span class="slot-dims">' + esc(cand.width + "×" + cand.height) + '</span>' +
+                  '<span class="slot-mini-actions">' +
+                    '<button type="button" class="icon-btn" data-move-dir="-1" data-slug="' + esc(v.slug) + '" data-idx="' + i + '" title="Move earlier"' + (i === 0 ? " disabled" : "") + '>&#8249;</button>' +
+                    '<button type="button" class="icon-btn" data-move-dir="1" data-slug="' + esc(v.slug) + '" data-idx="' + i + '" title="Move later"' + (i === sel.length - 1 ? " disabled" : "") + '>&#8250;</button>' +
+                    '<button type="button" class="icon-btn remove" data-remove-id="' + esc(cand.id) + '" data-slug="' + esc(v.slug) + '" title="Remove from slot">&times;</button>' +
+                  '</span>' +
+                '</div>' +
+              '</div>';
+          } else {
+            slotsHtml +=
+              '<div class="slot-box" data-slot-slug="' + esc(v.slug) + '" data-slot-idx="' + i + '">' +
+                '<div class="slot-top">' +
+                  '<span class="slot-num">' + num + '</span>' +
+                  '<span class="slot-role" title="' + esc(roleLabel) + '">' + esc(roleLabel) + '</span>' +
+                '</div>' +
+                '<div class="slot-empty">Click a candidate below</div>' +
+              '</div>';
+          }
+        }
+
+        let candidatesHtml = "";
+        if (v.candidates.length === 0) {
+          candidatesHtml = '<div class="empty-state">No staged candidates yet for <code>' + esc(v.city + "/" + v.slug) + '</code>.</div>';
+        } else {
+          candidatesHtml = '<div class="candidates-grid">' + v.candidates.map((cand, idx) => {
+            const pickPos = sel.indexOf(cand.id);
+            const isSel = pickPos !== -1;
+            const badgeText = isSel ? String(pickPos + 1).padStart(2, "0") : "+";
+            const qTag = queryTag(cand.queryIndex);
+            const lowHeight = cand.height && cand.height < 600;
+            const dimCls = lowHeight ? "warn-dim" : "";
+            return (
+              '<div class="cand-tile' + (isSel ? " selected" : "") + '">' +
+                '<div class="cand-media" data-toggle-id="' + esc(cand.id) + '" data-slug="' + esc(v.slug) + '" data-lb-idx="' + idx + '" title="Click to toggle pick · Double-click to zoom">' +
+                  '<span class="cand-order-badge">' + badgeText + '</span>' +
+                  '<button type="button" class="cand-zoom-btn" data-zoom-idx="' + idx + '" data-slug="' + esc(v.slug) + '" aria-label="Zoom preview">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+                  '</button>' +
+                  '<img src="' + esc(cand.url) + '" alt="' + esc(cand.title || v.nameEn) + '" loading="lazy">' +
+                '</div>' +
+                '<div class="cand-info">' +
+                  '<div class="cand-specs">' +
+                    '<span class="' + dimCls + '">' + esc(cand.width + "×" + cand.height) + '</span>' +
+                    '<span>r ' + esc(formatRatio(cand)) + '</span>' +
+                  '</div>' +
+                  (cand.title ? '<div class="cand-title" title="' + esc(cand.title) + '">' + esc(cand.title) + '</div>' : "") +
+                  '<div class="cand-bottom">' +
+                    '<span class="query-tag ' + qTag.cls + '" title="' + esc(cand.query || "") + '">' + qTag.label + '</span>' +
+                    '<span class="cand-domain" title="' + esc(cand.domain || "") + '">' + esc(cand.domain || "source") + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("") + '</div>';
+        }
+
+        const aliasesHtml = (v.aliases || []).map((a) =>
+          '<li><code>' + esc(a.source) + '</code> · <code>' + esc(a.hotelName || a.id) + '</code>' + (a.dayNumber ? " (Day " + esc(a.dayNumber) + ")" : "") + " — " + esc(a.title || "") + "</li>"
+        ).join("");
+
+        const queriesHtml = (v.queries || []).map((q, qi) =>
+          '<li><strong>' + queryTag(qi).label + ':</strong> ' + esc(q) + '</li>'
+        ).join("");
+
+        return (
+          '<article class="spot-card' + (v.mandatoryReplace ? " is-mandatory" : "") + (isComplete ? " is-complete" : "") + '" id="spot-' + esc(v.slug) + '">' +
+            '<div class="spot-head">' +
+              '<div class="spot-title-block">' +
+                '<div class="spot-meta-top">' +
+                  '<span class="badge badge-mono">' + esc(v.dayRef || v.group) + '</span>' +
+                  '<span class="badge badge-forest">' + esc(v.category || "spot") + '</span>' +
+                  '<span class="badge">' + aliasCount + (aliasCount === 1 ? " alias" : " aliases") + '</span>' +
+                  (v.isCanary ? '<span class="badge badge-mono">Canary</span>' : "") +
+                  (v.mandatoryReplace ? '<span class="badge badge-terra">Mandatory Replace</span>' : "") +
+                  '<span class="badge ' + (isComplete ? "badge-forest" : "badge-terra") + ' badge-mono">' + sel.length + '/4 picked</span>' +
+                  (state.manualFlags[v.slug] ? "" : '<span class="badge badge-mono" title="Auto-filled from top ranked staged candidates">Auto</span>') +
+                '</div>' +
+                '<h3 class="spot-title">' + esc(v.nameEn) + '<span class="spot-zh">' + esc(v.nameZh) + '</span></h3>' +
+                '<p class="spot-sub">' + esc(v.area || "") + ' · <code>' + esc(v.slug) + '</code></p>' +
+                reasonsHtml +
+              '</div>' +
+              '<div class="spot-actions">' +
+                '<button type="button" class="btn-sm" data-auto-slug="' + esc(v.slug) + '">Auto Top 4</button>' +
+                '<button type="button" class="btn-sm danger" data-clear-slug="' + esc(v.slug) + '">Clear</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="spot-details-row">' +
+              '<details>' +
+                '<summary>Aliases &amp; search queries</summary>' +
+                '<div class="details-grid">' +
+                  '<div><strong>Aliases (' + aliasCount + ')</strong><ul class="details-list">' + (aliasesHtml || "<li>None</li>") + '</ul></div>' +
+                  '<div><strong>Queries</strong><ul class="details-list">' + (queriesHtml || "<li>None</li>") + '</ul></div>' +
+                '</div>' +
+              '</details>' +
+            '</div>' +
+            '<section class="slots-section" aria-label="Selected image slots">' +
+              '<div class="slots-header">' +
+                '<span><strong>Selected Slots</strong> (drag to reorder, or use arrows)</span>' +
+                '<span>Target: 4 unique high-res shots</span>' +
+              '</div>' +
+              '<div class="slots-grid">' + slotsHtml + '</div>' +
+            '</section>' +
+            '<section class="candidates-section" aria-label="Staged candidates">' +
+              candidatesHtml +
+            '</section>' +
+          '</article>'
+        );
+      }
+
+      function render() {
+        updateHeaderAndFooter();
+        const main = document.getElementById("app-main");
+        const visible = state.venues.filter(passesFilter);
+
+        if (state.venues.length === 0) {
+          main.innerHTML = '<div class="empty-state">No venues found for ' + esc(cityLabel(state.city)) + '. Run the registry &amp; fetch scripts first.</div>';
+          return;
+        }
+        if (visible.length === 0) {
+          main.innerHTML = '<div class="empty-state">No spots match the current tab and filter.</div>';
+          return;
+        }
+
+        if (state.tab === "core") {
+          main.innerHTML = '<div class="spots-list">' + visible.map(renderSpotCard).join("") + '</div>';
+          return;
+        }
+
+        const groups = new Map();
+        for (const v of visible) {
+          const key = secondaryGroupKey(v);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(v);
+        }
+
+        let html = "";
+        for (const [label, items] of groups.entries()) {
+          html +=
+            '<section class="group-section">' +
+              '<div class="group-heading"><h2>' + esc(label) + '</h2><span>' + items.length + (items.length === 1 ? " spot" : " spots") + '</span></div>' +
+              '<div class="spots-list">' + items.map(renderSpotCard).join("") + '</div>' +
+            '</section>';
+        }
+        main.innerHTML = html;
+      }
+
+      function toggleCandidate(slug, candId) {
+        const list = getSelected(slug).slice();
+        const idx = list.indexOf(candId);
+        if (idx !== -1) {
+          list.splice(idx, 1);
+        } else {
+          list.push(candId);
+        }
+        state.selections[slug] = list;
+        state.manualFlags[slug] = true;
+        setDirty(true);
+        render();
+        if (state.lightbox && state.lightbox.slug === slug) renderLightbox();
+      }
+
+      function removeCandidate(slug, candId) {
+        const list = getSelected(slug).filter((id) => id !== candId);
+        state.selections[slug] = list;
+        state.manualFlags[slug] = true;
+        setDirty(true);
+        render();
+      }
+
+      function moveSlot(slug, fromIdx, toIdx) {
+        const list = getSelected(slug).slice();
+        if (fromIdx < 0 || fromIdx >= list.length || toIdx < 0 || toIdx >= list.length || fromIdx === toIdx) return;
+        const [moved] = list.splice(fromIdx, 1);
+        list.splice(toIdx, 0, moved);
+        state.selections[slug] = list;
+        state.manualFlags[slug] = true;
+        setDirty(true);
+        render();
+      }
+
+      function assignToSlot(slug, candId, targetSlotIdx) {
+        const list = getSelected(slug).filter((id) => id !== candId);
+        const clamped = Math.max(0, Math.min(targetSlotIdx, list.length));
+        list.splice(clamped, 0, candId);
+        state.selections[slug] = list;
+        state.manualFlags[slug] = true;
+        setDirty(true);
+        render();
+        if (state.lightbox && state.lightbox.slug === slug) renderLightbox();
+      }
+
+      function openLightbox(slug, candIdx) {
+        const v = getVenue(slug);
+        if (!v || !v.candidates[candIdx]) return;
+        state.lightbox = { slug, candIndex: candIdx };
+        document.getElementById("lightbox").classList.add("open");
+        renderLightbox();
+      }
+
+      function closeLightbox() {
+        state.lightbox = null;
+        document.getElementById("lightbox").classList.remove("open");
+      }
+
+      function stepLightbox(delta) {
+        if (!state.lightbox) return;
+        const v = getVenue(state.lightbox.slug);
+        if (!v || v.candidates.length === 0) return;
+        const len = v.candidates.length;
+        state.lightbox.candIndex = (state.lightbox.candIndex + delta + len) % len;
+        renderLightbox();
+      }
+
+      function renderLightbox() {
+        if (!state.lightbox) return;
+        const v = getVenue(state.lightbox.slug);
+        if (!v) return;
+        const cand = v.candidates[state.lightbox.candIndex];
+        if (!cand) return;
+        const sel = getSelected(v.slug);
+        const pos = sel.indexOf(cand.id);
+        const qTag = queryTag(cand.queryIndex);
+        const safeSrc = safeHttpUrl(cand.sourceUrl);
+
+        document.getElementById("lb-title").textContent =
+          v.nameEn + " (" + v.nameZh + ") — " + (state.lightbox.candIndex + 1) + "/" + v.candidates.length;
+        const img = document.getElementById("lb-img");
+        img.src = cand.url;
+        img.alt = cand.title || v.nameEn;
+
+        const metaParts = [
+          '<span>' + esc(cand.width + "×" + cand.height) + '</span>',
+          '<span>r ' + esc(formatRatio(cand)) + '</span>',
+          cand.bytes ? '<span>' + esc(formatBytes(cand.bytes)) + '</span>' : "",
+          '<span class="query-tag ' + qTag.cls + '">' + qTag.label + '</span>',
+          '<span>' + esc(cand.domain || "") + '</span>',
+          safeSrc ? '<a class="lb-link" href="' + esc(safeSrc) + '" target="_blank" rel="noopener noreferrer">Source page</a>' : "",
+        ].filter(Boolean);
+        document.getElementById("lb-meta").innerHTML = metaParts.join("");
+
+        const actionsEl = document.getElementById("lb-actions");
+        const slotBtns = [0, 1, 2, 3].map((sIdx) => {
+          const isHere = pos === sIdx;
+          return '<button type="button" class="' + (isHere ? "btn-primary" : "btn-outline-light") + '" data-lb-slot="' + sIdx + '">Set ' + String(sIdx + 1).padStart(2, "0") + '</button>';
+        }).join("");
+        const toggleBtn = '<button type="button" class="' + (pos !== -1 ? "btn-outline-light" : "btn-primary") + '" data-lb-toggle="1">' + (pos !== -1 ? "Remove (#0" + (pos + 1) + ")" : "Add Pick") + '</button>';
+        actionsEl.innerHTML = toggleBtn + slotBtns;
+      }
+
+      async function loadCity(city) {
+        try {
+          const res = await fetch("/api/venues?city=" + encodeURIComponent(city));
+          if (!res.ok) throw new Error("Failed to load " + city + " (" + res.status + ")");
+          const data = await res.json();
+          state.city = data.city;
+          state.venues = data.venues || [];
+          state.citySummary = data.citySummary || {};
+          state.selectionsMeta = data.selectionsMeta || null;
+          state.selections = {};
+          state.manualFlags = {};
+          for (const v of state.venues) {
+            state.selections[v.slug] = Array.isArray(v.effectiveSelected) ? v.effectiveSelected.slice() : [];
+            state.manualFlags[v.slug] = Boolean(v.isManual);
+          }
+          setDirty(false);
+          render();
+        } catch (err) {
+          document.getElementById("app-main").innerHTML =
+            '<div class="empty-state">Error loading venues: ' + esc(err.message) + '</div>';
+          showToast(err.message, true);
+        }
+      }
+
+      async function saveSelections() {
+        const btn = document.getElementById("save-btn");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const cityMap = {};
+          for (const v of state.venues) {
+            const ids = getSelected(v.slug);
+            const idToFile = new Map(v.candidates.map((c) => [c.id, c.filename]));
+            cityMap[v.slug] = {
+              selected: ids,
+              files: ids.map((id) => idToFile.get(id)).filter(Boolean),
+              manual: Boolean(state.manualFlags[v.slug] || v.isManual || ids.length > 0),
+            };
+          }
+          const payload = {
+            version: 1,
+            selections: { [state.city]: cityMap },
+          };
+          const res = await fetch("/api/selections", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Save failed");
+          state.citySummary = data.citySummary || state.citySummary;
+          state.selectionsMeta = { exists: true, updatedAt: data.updatedAt, path: data.path };
+          for (const v of state.venues) {
+            v.isManual = Boolean(cityMap[v.slug]?.manual);
+            state.manualFlags[v.slug] = v.isManual;
+          }
+          setDirty(false);
+          updateHeaderAndFooter();
+          showToast("Saved selections to image-selections.json");
+        } catch (err) {
+          showToast("Save error: " + err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save Selections";
+        }
+      }
+
+      // Event bindings
+      document.getElementById("city-chengdu").addEventListener("click", () => {
+        if (state.city !== "chengdu") loadCity("chengdu");
+      });
+      document.getElementById("city-chongqing").addEventListener("click", () => {
+        if (!document.getElementById("city-chongqing").disabled && state.city !== "chongqing") {
+          loadCity("chongqing");
+        }
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        render();
+      });
+
+      document.getElementById("save-btn").addEventListener("click", saveSelections);
+      document.getElementById("export-btn").addEventListener("click", async () => {
+        if (state.dirty) await saveSelections();
+        window.location.href = "/api/export";
+      });
+
+      const mainEl = document.getElementById("app-main");
+      mainEl.addEventListener("click", (e) => {
+        const zoomBtn = e.target.closest("[data-zoom-idx]");
+        if (zoomBtn) {
+          e.stopPropagation();
+          openLightbox(zoomBtn.dataset.slug, Number(zoomBtn.dataset.zoomIdx));
+          return;
+        }
+        const openLb = e.target.closest("[data-open-lb-id]");
+        if (openLb) {
+          const v = getVenue(openLb.dataset.slug);
+          if (v) {
+            const idx = v.candidates.findIndex((c) => c.id === openLb.dataset.openLbId);
+            if (idx !== -1) openLightbox(v.slug, idx);
+          }
+          return;
+        }
+        const toggleEl = e.target.closest("[data-toggle-id]");
+        if (toggleEl) {
+          toggleCandidate(toggleEl.dataset.slug, toggleEl.dataset.toggleId);
+          return;
+        }
+        const rmBtn = e.target.closest("[data-remove-id]");
+        if (rmBtn) {
+          removeCandidate(rmBtn.dataset.slug, rmBtn.dataset.removeId);
+          return;
+        }
+        const moveBtn = e.target.closest("[data-move-dir]");
+        if (moveBtn) {
+          const idx = Number(moveBtn.dataset.idx);
+          const dir = Number(moveBtn.dataset.moveDir);
+          moveSlot(moveBtn.dataset.slug, idx, idx + dir);
+          return;
+        }
+        const autoBtn = e.target.closest("[data-auto-slug]");
+        if (autoBtn) {
+          const v = getVenue(autoBtn.dataset.autoSlug);
+          if (v) {
+            state.selections[v.slug] = (v.preselected || []).slice();
+            state.manualFlags[v.slug] = false;
+            setDirty(true);
+            render();
+          }
+          return;
+        }
+        const clearBtn = e.target.closest("[data-clear-slug]");
+        if (clearBtn) {
+          const slug = clearBtn.dataset.clearSlug;
+          state.selections[slug] = [];
+          state.manualFlags[slug] = true;
+          setDirty(true);
+          render();
+          return;
+        }
+      });
+
+      mainEl.addEventListener("dblclick", (e) => {
+        const media = e.target.closest("[data-lb-idx]");
+        if (media) {
+          e.preventDefault();
+          openLightbox(media.dataset.slug, Number(media.dataset.lbIdx));
+        }
+      });
+
+      // HTML5 drag and drop reordering for slots
+      mainEl.addEventListener("dragstart", (e) => {
+        const slot = e.target.closest(".slot-box.filled");
+        if (!slot) return;
+        state.dragInfo = {
+          slug: slot.dataset.slotSlug,
+          fromIndex: Number(slot.dataset.slotIdx),
+        };
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", String(state.dragInfo.fromIndex));
+        }
+      });
+
+      mainEl.addEventListener("dragover", (e) => {
+        const slot = e.target.closest(".slot-box");
+        if (!slot || !state.dragInfo || slot.dataset.slotSlug !== state.dragInfo.slug) return;
+        e.preventDefault();
+        slot.classList.add("drag-over");
+      });
+
+      mainEl.addEventListener("dragleave", (e) => {
+        const slot = e.target.closest(".slot-box");
+        if (slot) slot.classList.remove("drag-over");
+      });
+
+      mainEl.addEventListener("drop", (e) => {
+        const slot = e.target.closest(".slot-box");
+        if (!slot || !state.dragInfo || slot.dataset.slotSlug !== state.dragInfo.slug) return;
+        e.preventDefault();
+        slot.classList.remove("drag-over");
+        const toIdx = Number(slot.dataset.slotIdx);
+        const list = getSelected(state.dragInfo.slug);
+        const boundedTo = Math.min(toIdx, Math.max(0, list.length - 1));
+        moveSlot(state.dragInfo.slug, state.dragInfo.fromIndex, boundedTo);
+        state.dragInfo = null;
+      });
+
+      mainEl.addEventListener("dragend", () => {
+        state.dragInfo = null;
+        document.querySelectorAll(".slot-box.drag-over").forEach((el) => el.classList.remove("drag-over"));
+      });
+
+      // Lightbox bindings
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", () => stepLightbox(-1));
+      document.getElementById("lb-next").addEventListener("click", () => stepLightbox(1));
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+      document.getElementById("lb-actions").addEventListener("click", (e) => {
+        if (!state.lightbox) return;
+        const v = getVenue(state.lightbox.slug);
+        const cand = v && v.candidates[state.lightbox.candIndex];
+        if (!cand) return;
+        const toggleBtn = e.target.closest("[data-lb-toggle]");
+        if (toggleBtn) {
+          toggleCandidate(v.slug, cand.id);
+          return;
+        }
+        const slotBtn = e.target.closest("[data-lb-slot]");
+        if (slotBtn) {
+          assignToSlot(v.slug, cand.id, Number(slotBtn.dataset.lbSlot));
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!state.lightbox) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+        else if (e.key === " ") {
+          e.preventDefault();
+          const v = getVenue(state.lightbox.slug);
+          const cand = v && v.candidates[state.lightbox.candIndex];
+          if (cand) toggleCandidate(v.slug, cand.id);
+        }
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (state.dirty) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      const initCityParam = new URLSearchParams(window.location.search).get("city");
+      const initialCity = initCityParam === "chongqing" ? "chongqing" : "chengdu";
+      loadCity(initialCity);
+    })();
+  </script>
+</body>
+</html>

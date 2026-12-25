@@ -1,0 +1,4056 @@
+{
+  "schemaVersion": 1,
+  "canonicalPublicPrefix": "/itinerary/images/venues",
+  "stagingDir": ".image-staging",
+  "canarySlugs": [
+    "ciniao-optical",
+    "dongjiao-memory",
+    "huangchengba-beef",
+    "daci-temple-tea",
+    "anshun-covered-bridge"
+  ],
+  "excludedTransitIds": [
+    "d1-s1",
+    "d4-s1",
+    "d6-s1",
+    "d6-s2",
+    "d6-s6",
+    "d7-s5"
+  ],
+  "mandatoryReplaceFiles": [
+    "/itinerary/images/gen-1949-theatre.jpg",
+    "/itinerary/images/gen-deyi-world.jpg",
+    "/itinerary/images/gen-hongdingyan.jpg",
+    "/itinerary/images/gen-kaiman-51f.jpg",
+    "/itinerary/images/gen-regular-courtyard.jpg",
+    "/itinerary/images/gen-sisland-43f.jpg",
+    "/itinerary/images/gen-wadingding-cafe.jpg",
+    "/itinerary/images/chengdu-global-centre.jpg",
+    "/itinerary/images/chengdu-dujiangyan-2.jpg",
+    "/itinerary/images/chongqing-wulong-bridges.jpg"
+  ],
+  "venues": [
+    {
+      "city": "chengdu",
+      "slug": "kaiman-top-floor-hotel",
+      "group": "core",
+      "dayRef": "Hotel / Day 1",
+      "order": 10,
+      "nameEn": "Kaiman Top Floor High Altitude Hotel (Taikoo Li)",
+      "nameZh": "凯缦·顶层高空酒店公寓(成都太古里春熙路店)",
+      "area": "51F Langyu Building, No. 3 Dacisi Rd, Jinjiang",
+      "category": "stay",
+      "shotRoles": [
+        "Langyu Bldg Lobby / Arrival",
+        "51F Skyline Window View",
+        "Minimalist Bedroom & View",
+        "Taikoo Li / IFS Altitude Context"
+      ],
+      "queries": [
+        "成都 凯缦顶层高空酒店公寓 太古里 门头 外观",
+        "成都 凯缦顶层高空酒店公寓 太古里 环境 实拍",
+        "Kaiman Top Floor High Altitude Hotel Chengdu"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-kaiman-51f.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-chengdu-1",
+          "title": "Kaiman Top Floor High Altitude Hotel (Taikoo Li Branch)",
+          "hotelName": "Kaiman Top Floor High Altitude Hotel (Taikoo Li Branch)"
+        },
+        {
+          "source": "step",
+          "id": "d1-s2",
+          "title": "Check-In & Reset at Kaiman 51F",
+          "dayNumber": 1
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "tianfu-square-peoples-park-zone",
+      "group": "core",
+      "dayRef": "Hotel (Backup)",
+      "order": 20,
+      "nameEn": "Tianfu Square & People's Park Area (Backup Zone)",
+      "nameZh": "天府广场 / 人民公园",
+      "area": "Qingyang District",
+      "category": "stay",
+      "shotRoles": [
+        "Area Wide / Landmark View",
+        "Park Entrance / Lake",
+        "Surrounding Streets / Hotels",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 天府广场 人民公园 街景 门头 外观",
+        "成都 天府广场 人民公园 街景 环境 实拍",
+        "Tianfu Square Peoples Park Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-chengdu-2",
+          "title": "Tianfu Square / People's Park Area (Backup Zone)",
+          "hotelName": "Tianfu Square / People's Park Area (Backup Zone)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "ciniao-optical",
+      "group": "core",
+      "dayRef": "Day 1",
+      "order": 110,
+      "nameEn": "Ciniao Optical (First City Bldg B 2505)",
+      "nameZh": "刺鸟眼镜(第一城B座2505)",
+      "area": "Chunxi Rd / Jinjiang",
+      "category": "optical",
+      "shotRoles": [
+        "First City Bldg B / Studio Entry",
+        "500+ Frame Wall Racks",
+        "Refraction Room & Zeiss/Essilor Lenses",
+        "Chunxi Outdoor / Glasses Counter"
+      ],
+      "queries": [
+        "成都 刺鸟眼镜 第一城 门店 环境",
+        "成都 刺鸟眼镜 第一城 镜框 配镜",
+        "Ciniao Optical Chengdu glasses shop"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d1-s3",
+          "title": "Ciniao Optical & Chunxi Outdoor",
+          "dayNumber": 1
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-optical-core",
+          "title": "Ciniao Optical & JINS (Photochromic)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "kaojiang-grilled-fish-ifs",
+      "group": "core",
+      "dayRef": "Day 1",
+      "order": 120,
+      "nameEn": "Kaojiang Spicy Grilled Fish (IFS 7F)",
+      "nameZh": "烤匠麻辣烤鱼 (IFS 7楼 L707)",
+      "area": "IFS 7F, Chunxi Rd, Jinjiang",
+      "category": "food",
+      "shotRoles": [
+        "Storefront / IFS 7F Queue",
+        "Dark Brick & Neon Dining Room",
+        "Grilled Sea Bass & Black Tofu Pudding",
+        "Cheese Sweet Potato / Cat Motif Detail"
+      ],
+      "queries": [
+        "成都 烤匠麻辣烤鱼 IFS 门头 环境",
+        "成都 烤匠麻辣烤鱼 IFS 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Kaojiang Grilled Fish IFS Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d1-s4",
+          "title": "Kaojiang Grilled Fish & Climbing Panda",
+          "dayNumber": 1
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-kaojiang",
+          "title": "Kaojiang Spicy Grilled Fish (IFS 7F)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "anshun-covered-bridge",
+      "group": "core",
+      "dayRef": "Day 1",
+      "order": 130,
+      "nameEn": "Anshun Covered Bridge & Jin River",
+      "nameZh": "安顺廊桥 / 锦江夜游",
+      "area": "Jin River / Dongmen Bridge",
+      "category": "sight",
+      "shotRoles": [
+        "Blue-Hour Wide Reflection",
+        "Bridge Archway & Red Lanterns",
+        "Carved Qing Eaves Detail",
+        "Riverside Promenade Walk"
+      ],
+      "queries": [
+        "成都 安顺廊桥 夜景 门头 外观",
+        "成都 安顺廊桥 夜景 环境 实拍",
+        "Anshun Covered Bridge night Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d1-s5",
+          "title": "Anshun Covered Bridge & Jin River",
+          "dayNumber": 1
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-anshun",
+          "title": "Anshun Covered Bridge"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "daci-temple-tea",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 210,
+      "nameEn": "Daci Temple Tea Garden",
+      "nameZh": "大慈寺茶舍 (大慈寺路23号)",
+      "area": "No. 23 Dacisi Rd / Taikoo Li",
+      "category": "cafe",
+      "shotRoles": [
+        "Vermilion Wall & Taikoo Li Backdrop",
+        "Bamboo Chair Courtyard Seating",
+        "Gaiwan Jasmine Tea Pour",
+        "Ancient Trees & Incense Detail"
+      ],
+      "queries": [
+        "成都 大慈寺茶社 门头 外观",
+        "成都 大慈寺茶社 环境 实拍",
+        "Daci Temple tea garden Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s1",
+          "title": "Daci Temple Tea & Tangba St Coffee",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "the-atrium-vintage-dachuan",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 220,
+      "nameEn": "The Atrium, Hidden Vintage & Dachuan Lane",
+      "nameZh": "晶融汇 / 太古里vintage / 大川巷",
+      "area": "Dongda St / Taikoo Li / Jin River",
+      "category": "clothes",
+      "shotRoles": [
+        "The Atrium Entrance / Facade",
+        "BASEMENT FG & BADMARKET Racks",
+        "Boxy Graphic Tees & Vintage Outerwear",
+        "Dachuan Lane Indie Shopfronts"
+      ],
+      "queries": [
+        "成都 晶融汇 BASEMENT FG 门店 入口",
+        "成都 晶融汇 BASEMENT FG 店内 穿搭",
+        "The Atrium Taikoo Li mall Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s2",
+          "title": "The Atrium, Hidden Vintage & Dachuan Lane",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "ma-wang-zi",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 230,
+      "nameEn": "Ma Wang Zi (Michelin 1-Star Sichuan)",
+      "nameZh": "马旺子(东糠市街1号)",
+      "area": "No. 1 E. Kangshi St, Jinjiang",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Street Facade",
+        "Warm Wood-Paneled Dining Hall",
+        "Kung Pao Shrimp Eggplant / Sweet-Skin Duck",
+        "Open Kitchen & Table Detail"
+      ],
+      "queries": [
+        "成都 马旺子 东糠市街 门头 环境",
+        "成都 马旺子 东糠市街 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Ma Wang Zi Sichuan Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s3",
+          "title": "Ma Wang Zi Michelin Sichuan Lunch",
+          "dayNumber": 2
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-mawangzi",
+          "title": "Ma Wang Zi (Michelin 1-Star)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dongjiao-memory",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 240,
+      "nameEn": "Dongjiao Memory (1807 / Crying Center)",
+      "nameZh": "东郊记忆",
+      "area": "Chenghua / Jianshe S. Branch Rd",
+      "category": "clothes",
+      "shotRoles": [
+        "Red-Brick Entrance / Chengdu Wall",
+        "1950s Factory Steel-Truss Interior",
+        "1807 / Crying Center / STAHOOD Racks",
+        "Street Courtyard / Coffee Context"
+      ],
+      "queries": [
+        "成都 东郊记忆 1807 门店 入口",
+        "成都 东郊记忆 1807 店内 穿搭",
+        "Dongjiao Memory 1807 Chengdu store interior"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chengdu-global-centre.jpg: under 600px tall (1280x512, 2.50:1)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s4",
+          "title": "Dongjiao Memory & The MixC Gear Loop",
+          "dayNumber": 2
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-dongjiao",
+          "title": "Dongjiao Memory (东郊记忆)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "triple-major-le-xiaotui",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 250,
+      "nameEn": "Triple Major & Le Xiaotui Foot Spa",
+      "nameZh": "Triple Major (青莲上街5-8号)",
+      "area": "Qinglian Shangjie / Silver Stone Plaza",
+      "category": "clothes",
+      "shotRoles": [
+        "Minimalist Shopfront Entrance",
+        "Curated Menswear Rails",
+        "Boxy Wool Coats / Wide Trousers",
+        "Alley Context / Foot Spa Lounge"
+      ],
+      "queries": [
+        "成都 Triple Major 成都 门店 入口",
+        "成都 Triple Major 成都 店内 穿搭",
+        "Triple Major boutique Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s5",
+          "title": "Triple Major & Le Xiaotui Foot Spa",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "junkys-garage-jazz-kissa",
+      "group": "core",
+      "dayRef": "Day 2",
+      "order": 260,
+      "nameEn": "Junky's Garage & Vintage Jazz Kissa",
+      "nameZh": "破烂车库咖啡",
+      "area": "Zhongshamao St, Taikoo Li",
+      "category": "cafe",
+      "shotRoles": [
+        "Alley Gate & Flashing Arrow Entry",
+        "Upcycled Cyberpunk Interior",
+        "Ceiling Espresso Rig / Drinks",
+        "Vinyl / Ambient Lighting Detail"
+      ],
+      "queries": [
+        "成都 破烂车库 咖啡 门头 外观",
+        "成都 破烂车库 咖啡 环境 实拍",
+        "Junkys Garage cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d2-s6",
+          "title": "Junky's Garage, Jazz Kissa & 21:00 Alarm",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "heming-citang-kuanzhai",
+      "group": "core",
+      "dayRef": "Day 3",
+      "order": 310,
+      "nameEn": "Heming Teahouse, Citang St & Kuanzhai",
+      "nameZh": "鹤鸣茶社 / 人民公园",
+      "area": "People's Park / Qingyang",
+      "category": "sight",
+      "shotRoles": [
+        "People's Park Entrance & Lake",
+        "Bamboo Chairs & Tea Courtyard",
+        "Bronze Kettle Kungfu Tea Pour",
+        "Citang St / Kuanzhai Lane Detail"
+      ],
+      "queries": [
+        "成都 人民公园 鹤鸣茶社 门头 外观",
+        "成都 人民公园 鹤鸣茶社 环境 实拍",
+        "Heming Teahouse Peoples Park Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d3-s1",
+          "title": "Heming Teahouse, Citang St & Kuanzhai",
+          "dayNumber": 3
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "qingyang-halal-tianfanglou-huangchengba",
+      "group": "core",
+      "dayRef": "Day 3",
+      "order": 320,
+      "nameEn": "Tianfanglou & Huangchengba (Qingyang Halal)",
+      "nameZh": "天方楼(西御街6-8号)",
+      "area": "Xiyu St / Sangui Qianjie, Qingyang",
+      "category": "food",
+      "shotRoles": [
+        "Qingzhen Green-Gold Storefront",
+        "Local Dining Hall Interior",
+        "Roasted Lamb Chops / Steamed Beef",
+        "Crispy Beef Pie & Condiments"
+      ],
+      "queries": [
+        "成都 天方楼 清真 门头 环境",
+        "成都 天方楼 清真 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Tianfanglou Halal Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d3-s2",
+          "title": "Qingyang Halal: Tianfanglou or Huangchengba",
+          "dayNumber": 3
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "yulin-vintage-market-fanghua",
+      "group": "core",
+      "dayRef": "Day 3",
+      "order": 330,
+      "nameEn": "Yulin Vintage, Market & Fanghua St",
+      "nameZh": "玉林北巷 / 玉林综合市场 / 芳华街",
+      "area": "Yulin / Wuhou",
+      "category": "clothes",
+      "shotRoles": [
+        "Yulin North Lane Alleyway Entry",
+        "Play Vintage / Special By Side Racks",
+        "Scissors Potatoes / Market Stalls",
+        "Fanghua St / Yulin Cafe Context"
+      ],
+      "queries": [
+        "成都 玉林北巷 芳华街 vintage 门店 入口",
+        "成都 玉林北巷 芳华街 vintage 店内 穿搭",
+        "Yulin street vintage Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d3-s3",
+          "title": "Yulin Vintage, Market & Fanghua St",
+          "dayNumber": 3
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-yulin-vintage",
+          "title": "Yulin North/4th Lane & Fanghua St"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "ciniao-pickup-kaiman-parcels",
+      "group": "core",
+      "dayRef": "Day 3",
+      "order": 340,
+      "nameEn": "Ciniao Optical Pickup & Kaiman 51F Parcels",
+      "nameZh": "刺鸟眼镜取镜 / 凯缦51楼",
+      "area": "First City Bldg B / Dacisi Rd",
+      "category": "optical",
+      "shotRoles": [
+        "Optical Pickup Counter",
+        "Sealed Zeiss/Essilor Lens Packet",
+        "Finished Eyewear Frames Display",
+        "Kaiman 51F Front Desk Context"
+      ],
+      "queries": [
+        "成都 刺鸟眼镜 取镜 验光 门店 环境",
+        "成都 刺鸟眼镜 取镜 验光 镜框 配镜",
+        "Ciniao Optical lens Chengdu glasses shop"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-kaiman-51f.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d3-s4",
+          "title": "Optical Pickup, Parcels & Early Dinner",
+          "dayNumber": 3
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "shufengya-yun-opera",
+      "group": "core",
+      "dayRef": "Day 3",
+      "order": 350,
+      "nameEn": "Shufengya Yun Sichuan Opera",
+      "nameZh": "蜀风雅韵(琴台路文化公园)",
+      "area": "Qintai Rd Culture Park, Qingyang",
+      "category": "sight",
+      "shotRoles": [
+        "Historic Courtyard Entrance",
+        "Open-Air Bamboo Chair Seating",
+        "Bian Lian Face-Changing & Fire",
+        "Backstage Opera Makeup / Lanterns"
+      ],
+      "queries": [
+        "成都 蜀风雅韵 川剧 琴台路 门头 外观",
+        "成都 蜀风雅韵 川剧 琴台路 环境 实拍",
+        "Shufengya Yun Sichuan Opera Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d3-s5",
+          "title": "Shufengya Yun Sichuan Opera",
+          "dayNumber": 3
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-shufeng",
+          "title": "Shufengya Yun Sichuan Opera"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "jins-taikoo-li",
+      "group": "secondary",
+      "dayRef": "Day 1 Swap",
+      "order": 1110,
+      "nameEn": "JINS Optical (Taikoo Li M015)",
+      "nameZh": "睛姿 JINS (太古里M015)",
+      "area": "Taikoo Li, Jinjiang",
+      "category": "optical",
+      "shotRoles": [
+        "Entrance / Studio Facade",
+        "Refraction / Frame Wall",
+        "Signature Frames / Lenses",
+        "Detail / Pickup Counter"
+      ],
+      "queries": [
+        "成都 睛姿 JINS 太古里 门店 环境",
+        "成都 睛姿 JINS 太古里 镜框 配镜",
+        "JINS Taikoo Li Chengdu glasses shop"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d1-s3-swap-jins",
+          "title": "JINS (30m clear lenses / clip-ons only)",
+          "dayNumber": 1,
+          "parentStepId": "d1-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "baodao-jingyi-optical",
+      "group": "secondary",
+      "dayRef": "Day 1 Swap",
+      "order": 1120,
+      "nameEn": "Baodao & Jingyi Optical",
+      "nameZh": "宝岛眼镜 / 精益眼镜",
+      "area": "Chunxi Rd, Jinjiang",
+      "category": "optical",
+      "shotRoles": [
+        "Entrance / Studio Facade",
+        "Refraction / Frame Wall",
+        "Signature Frames / Lenses",
+        "Detail / Pickup Counter"
+      ],
+      "queries": [
+        "成都 宝岛眼镜 春熙路 门店 环境",
+        "成都 宝岛眼镜 春熙路 镜框 配镜",
+        "Baodao Optical Chengdu glasses shop"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d1-s3-swap-baodao",
+          "title": "Baodao & Jingyi Optical",
+          "dayNumber": 1,
+          "parentStepId": "d1-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "the-sultan-turkish",
+      "group": "secondary",
+      "dayRef": "Day 1 Swap",
+      "order": 1130,
+      "nameEn": "The Sultan Halal Turkish (Taikoo Li)",
+      "nameZh": "苏坦土耳其餐吧 (太古里)",
+      "area": "Taikoo Li, Jinjiang",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 苏坦土耳其餐吧 太古里 门头 环境",
+        "成都 苏坦土耳其餐吧 太古里 菜品 推荐 -猪肉 -五花肉 -培根",
+        "The Sultan Turkish Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d1-s4-swap-sultan",
+          "title": "The Sultan Halal Turkish",
+          "dayNumber": 1,
+          "parentStepId": "d1-s4"
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-sultan",
+          "title": "The Sultan Turkish"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "lanzhou-halal-lamian",
+      "group": "secondary",
+      "dayRef": "Day 1 Swap",
+      "order": 1140,
+      "nameEn": "Lanzhou Halal Beef Lamian",
+      "nameZh": "兰州拉面 (清真)",
+      "area": "Chunxi Rd Area",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 清真 兰州牛肉拉面 门头 环境",
+        "成都 清真 兰州牛肉拉面 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Lanzhou Halal beef noodles Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d1-s4-swap-lanzhou",
+          "title": "Lanzhou Halal Beef Lamian",
+          "dayNumber": 1,
+          "parentStepId": "d1-s4"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "mi-xun-teahouse",
+      "group": "secondary",
+      "dayRef": "Day 2 Swap",
+      "order": 1210,
+      "nameEn": "Mi Xun Teahouse (The Temple House)",
+      "nameZh": "谧寻茶室 (太古里博舍)",
+      "area": "The Temple House, Taikoo Li",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 博舍 谧寻茶室 门头 外观",
+        "成都 博舍 谧寻茶室 环境 实拍",
+        "Mi Xun Teahouse Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d2-s1-swap-mixun",
+          "title": "Mi Xun Teahouse (Plant-Based)",
+          "dayNumber": 2,
+          "parentStepId": "d2-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dacheng-jiangnan-foot-spa",
+      "group": "secondary",
+      "dayRef": "Day 2 Swap",
+      "order": 1220,
+      "nameEn": "Dacheng Jiangnan 8K Cinema Foot Spa",
+      "nameZh": "大诚江南 (春熙路青石桥北街51号2楼)",
+      "area": "Chunxi Rd, Jinjiang",
+      "category": "sight",
+      "shotRoles": [
+        "Spa Lobby / Reception",
+        "Recliner Cinema Suite",
+        "Herbal Foot-Soak Setup",
+        "Tea Tray / Ambient Detail"
+      ],
+      "queries": [
+        "成都 大诚江南 足疗 影院 门头 外观",
+        "成都 大诚江南 足疗 影院 环境 实拍",
+        "Dacheng Jiangnan spa Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d2-s5-swap-dacheng",
+          "title": "Dacheng Jiangnan 8K Cinema Foot Spa",
+          "dayNumber": 2,
+          "parentStepId": "d2-s5"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "jah-bar-indie-rock",
+      "group": "secondary",
+      "dayRef": "Day 2 Swap",
+      "order": 1230,
+      "nameEn": "Jah Bar Live Indie Rock",
+      "nameZh": "家吧 (老南门大桥宏门街36-118号)",
+      "area": "Laonanmen Bridge, Wuhou",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 家吧 Jah Bar 门头 外观",
+        "成都 家吧 Jah Bar 环境 实拍",
+        "Jah Bar live music Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d2-s6-swap-jah",
+          "title": "Jah Bar Live Indie Rock",
+          "dayNumber": 2,
+          "parentStepId": "d2-s6"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "wenshu-monastery",
+      "group": "secondary",
+      "dayRef": "Day 3 Swap",
+      "order": 1310,
+      "nameEn": "Wenshu Monastery & Guangshenggong Tea",
+      "nameZh": "文殊院 / 广生宫茶社",
+      "area": "Qingyang District",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 文殊院 广生宫茶社 门头 外观",
+        "成都 文殊院 广生宫茶社 环境 实拍",
+        "Wenshu Monastery Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d3-s1-swap-wenshu",
+          "title": "Wenshu Monastery & Guangshenggong Tea",
+          "dayNumber": 3,
+          "parentStepId": "d3-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "chengdu-museum",
+      "group": "secondary",
+      "dayRef": "Day 3 Swap",
+      "order": 1320,
+      "nameEn": "Chengdu Museum (Tianfu Square)",
+      "nameZh": "成都博物馆 (天府广场)",
+      "area": "Tianfu Square, Qingyang",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 成都博物馆 天府广场 门头 外观",
+        "成都 成都博物馆 天府广场 环境 实拍",
+        "Chengdu Museum Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d3-s1-swap-museum",
+          "title": "Chengdu Museum (Rain Backup)",
+          "dayNumber": 3,
+          "parentStepId": "d3-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "laochengdu-sanyang-noodles",
+      "group": "secondary",
+      "dayRef": "Day 3 Swap",
+      "order": 1330,
+      "nameEn": "Laochengdu Sanyang Noodles (Beef/Veg)",
+      "nameZh": "老成都三样面",
+      "area": "Guojielou St, Qingyang",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 老成都三样面 门头 环境",
+        "成都 老成都三样面 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Laochengdu Sanyang Noodles Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d3-s2-swap-sanyang",
+          "title": "Laochengdu Sanyang Noodles (Beef/Veg)",
+          "dayNumber": 3,
+          "parentStepId": "d3-s2"
+        },
+        {
+          "source": "saved",
+          "id": "reel-1796071734351-0-2d2s",
+          "title": "Laochengdu Sanyang Noodles"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "fufu-tang-24h-spa",
+      "group": "secondary",
+      "dayRef": "Day 3 Swap",
+      "order": 1340,
+      "nameEn": "FuFu Tang 24-Hour All-Inclusive Spa",
+      "nameZh": "FuFu汤 (一环路北二段9号7栋B1)",
+      "area": "1st Ring Rd North",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Reception",
+        "Warm Lounge / Bath Hall",
+        "Relaxation / Movie Deck",
+        "Tea & Fruit Lounge Detail"
+      ],
+      "queries": [
+        "成都 FuFu汤 温泉 门头 外观",
+        "成都 FuFu汤 温泉 环境 实拍",
+        "FuFu Tang bathhouse Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d3-s5-swap-fufu",
+          "title": "FuFu Tang 24-Hour All-Inclusive Spa",
+          "dayNumber": 3,
+          "parentStepId": "d3-s5"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "anta-arena-pelliot-chunxi",
+      "group": "secondary",
+      "dayRef": "Day 1 Nearby",
+      "order": 2110,
+      "nameEn": "Anta ARENA & Pelliot Outdoor",
+      "nameZh": "安踏冠军 / 伯希和 (金开百货)",
+      "area": "Chunxi Rd, Jinjiang",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 安踏冠军 春熙路 门店 入口",
+        "成都 安踏冠军 春熙路 店内 穿搭",
+        "Anta Arena outdoor Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d1-s3-n1",
+          "title": "Anta ARENA & Pelliot Outdoor",
+          "dayNumber": 1,
+          "parentStepId": "d1-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "chunxi-outdoor-kowloon-plaza",
+      "group": "secondary",
+      "dayRef": "Day 1 Nearby",
+      "order": 2120,
+      "nameEn": "Kowloon Plaza (4F–5F Menswear)",
+      "nameZh": "九龙广场4-5楼",
+      "area": "Chunxi Rd, Jinjiang",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 春熙路 九龙广场 男装 门店 入口",
+        "成都 春熙路 九龙广场 男装 店内 穿搭",
+        "Kowloon Plaza menswear Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d1-s3-n2",
+          "title": "Kowloon Plaza (4F–5F Menswear)",
+          "dayNumber": 1,
+          "parentStepId": "d1-s3"
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-chunxi-outdoor",
+          "title": "Chunxi Outdoor & Kowloon Plaza (4F–5F)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "fang-suo-commune",
+      "group": "secondary",
+      "dayRef": "Day 1 Nearby",
+      "order": 2130,
+      "nameEn": "Fang Suo Commune Bookstore",
+      "nameZh": "方所书店 (太古里B1)",
+      "area": "Taikoo Li B1, Jinjiang",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 方所书店 太古里 门头 外观",
+        "成都 方所书店 太古里 环境 实拍",
+        "Fang Suo Commune bookstore Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d1-s3-n3",
+          "title": "Fang Suo Commune Bookstore",
+          "dayNumber": 1,
+          "parentStepId": "d1-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "taikoo-li-3d-screen",
+      "group": "secondary",
+      "dayRef": "Day 1 Nearby",
+      "order": 2140,
+      "nameEn": "Taikoo Li 3D Naked-Eye Screen",
+      "nameZh": "太古里3D大屏",
+      "area": "Taikoo Li / Chunxi Rd",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 春熙路 太古里 裸眼3D大屏 门头 外观",
+        "成都 春熙路 太古里 裸眼3D大屏 环境 实拍",
+        "Taikoo Li 3D screen Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d1-s4-n1",
+          "title": "Taikoo Li 3D Naked-Eye Screen",
+          "dayNumber": 1,
+          "parentStepId": "d1-s4"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "wangping-riverside",
+      "group": "secondary",
+      "dayRef": "Day 1 Nearby",
+      "order": 2150,
+      "nameEn": "Wangping Riverside Night Stroll",
+      "nameZh": "望平街滨河步道",
+      "area": "Wangping St / Jin River",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 望平街 滨河 夜景 门头 外观",
+        "成都 望平街 滨河 夜景 环境 实拍",
+        "Wangping Street riverside Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d1-s5-n1",
+          "title": "Wangping Riverside Night Stroll",
+          "dayNumber": 1,
+          "parentStepId": "d1-s5"
+        },
+        {
+          "source": "backup",
+          "id": "d1-b1",
+          "title": "Wangping Riverside Evening Walk",
+          "dayNumber": 1
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "the-burrow-co-coffee",
+      "group": "secondary",
+      "dayRef": "Day 2 Nearby",
+      "order": 2210,
+      "nameEn": "The Burrow Co Coffee",
+      "nameZh": "陋屋咖啡 (中道街159-38号)",
+      "area": "Zhongdao St / Tangba",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 陋屋咖啡 中道街 门头 外观",
+        "成都 陋屋咖啡 中道街 环境 实拍",
+        "The Burrow coffee Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d2-s1-n1",
+          "title": "The Burrow Co Coffee",
+          "dayNumber": 2,
+          "parentStepId": "d2-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "mondoli-cafe",
+      "group": "secondary",
+      "dayRef": "Day 2 Nearby",
+      "order": 2220,
+      "nameEn": "Mondoli Cafe (Butter Dirty)",
+      "nameZh": "Mondoli (天仙桥南路8号附10号)",
+      "area": "Tianxianqiao S. Rd / Tangba",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 Mondoli 咖啡 天仙桥 门头 外观",
+        "成都 Mondoli 咖啡 天仙桥 环境 实拍",
+        "Mondoli cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d2-s1-n2",
+          "title": "Mondoli Cafe (Butter Dirty)",
+          "dayNumber": 2,
+          "parentStepId": "d2-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "wangping-bakery-strip",
+      "group": "secondary",
+      "dayRef": "Day 2 Nearby",
+      "order": 2230,
+      "nameEn": "Wangping Bakery Strip (Chunfeng / ANEEE)",
+      "nameZh": "望平街 (春风面包 / ANEEE BREAD)",
+      "area": "Wangping St",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 望平街 春风面包 门头 外观",
+        "成都 望平街 春风面包 环境 实拍",
+        "Wangping Street bakery Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d2-s2-n1",
+          "title": "Wangping Bakery Strip (IIRice / Chunfeng)",
+          "dayNumber": 2,
+          "parentStepId": "d2-s2"
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-wangping",
+          "title": "Wangping Street Bakery Strip"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "butterful-creamorous-chagee",
+      "group": "secondary",
+      "dayRef": "Day 2 Nearby",
+      "order": 2240,
+      "nameEn": "BUTTERFUL & CREAMOROUS / CHAGEE",
+      "nameZh": "黄油与面包 / 霸王茶姬",
+      "area": "Taikoo Li, Jinjiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 黄油与面包 太古里 门头 外观",
+        "成都 黄油与面包 太古里 环境 实拍",
+        "Butterful Creamorous Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d2-s2-n2",
+          "title": "BUTTERFUL & CREAMOROUS / CHAGEE",
+          "dayNumber": 2,
+          "parentStepId": "d2-s2"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "soarin-cafe-dongjiao",
+      "group": "secondary",
+      "dayRef": "Day 2 Nearby",
+      "order": 2250,
+      "nameEn": "Soarin Cafe (Dongjiao Memory)",
+      "nameZh": "Soarin 咖啡 (东郊记忆)",
+      "area": "Dongjiao Memory, Chenghua",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 Soarin 咖啡 东郊记忆 门头 外观",
+        "成都 Soarin 咖啡 东郊记忆 环境 实拍",
+        "Soarin cafe Dongjiao Memory Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d2-s4-n1",
+          "title": "Soarin Cafe (Dongjiao Memory)",
+          "dayNumber": 2,
+          "parentStepId": "d2-s4"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "charger-tea-daqi",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2310,
+      "nameEn": "Charger Tea 2F Rooftop & Daqi Teahouse",
+      "nameZh": "Charger茶电 / 大旗茶馆",
+      "area": "Kuanzhai Alley, Qingyang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 Charger茶电 大旗茶馆 门头 外观",
+        "成都 Charger茶电 大旗茶馆 环境 实拍",
+        "Charger Tea Kuanzhai Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s1-n1",
+          "title": "Charger Tea 2F Rooftop & Daqi Teahouse",
+          "dayNumber": 3,
+          "parentStepId": "d3-s1"
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-charger-tea",
+          "title": "Charger Tea & Daqi Teahouse"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "huanhua-xi-park",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2320,
+      "nameEn": "Huanhua Xi Park Bamboo Walk",
+      "nameZh": "浣花溪公园",
+      "area": "Qingyang District",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 浣花溪公园 竹林 门头 外观",
+        "成都 浣花溪公园 竹林 环境 实拍",
+        "Huanhua Xi Park Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s1-n2",
+          "title": "Huanhua Xi Park Bamboo Walk",
+          "dayNumber": 3,
+          "parentStepId": "d3-s1"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "maden-workwear",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2330,
+      "nameEn": "Maden Workwear (Qingyang Wanda)",
+      "nameZh": "马登工装 (青羊万达)",
+      "area": "Qingyang Wanda",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 马登工装 青羊万达 门店 入口",
+        "成都 马登工装 青羊万达 店内 穿搭",
+        "Maden Workwear Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s1-n3",
+          "title": "Maden Workwear (Raw Denim)",
+          "dayNumber": 3,
+          "parentStepId": "d3-s1"
+        },
+        {
+          "source": "saved",
+          "id": "cd-master-maden",
+          "title": "Maden Workwear (Qingyang Wanda)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "wuhou-shrine",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2340,
+      "nameEn": "Wuhou Shrine Red-Wall Bamboo",
+      "nameZh": "武侯祠",
+      "area": "Wuhou District",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 武侯祠 红墙竹影 门头 外观",
+        "成都 武侯祠 红墙竹影 环境 实拍",
+        "Wuhou Shrine red wall Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s3-n1",
+          "title": "Wuhou Shrine Red-Wall Bamboo",
+          "dayNumber": 3,
+          "parentStepId": "d3-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "qingcheng-footprint-spa",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2350,
+      "nameEn": "Qingcheng Footprint 4K Cinema Spa",
+      "nameZh": "青橙足印 (玉林北路3号2楼)",
+      "area": "Yulin North Rd, Wuhou",
+      "category": "sight",
+      "shotRoles": [
+        "Storefront / Lobby",
+        "4K Cinema Spa Room",
+        "Recliner / Foot Soak",
+        "Tea & Relax Detail"
+      ],
+      "queries": [
+        "成都 青橙足印 玉林 门头 外观",
+        "成都 青橙足印 玉林 环境 实拍",
+        "Qingcheng Footprint spa Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s3-n2",
+          "title": "Qingcheng Footprint 4K Cinema Spa",
+          "dayNumber": 3,
+          "parentStepId": "d3-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "luke-leia-egg-tarts",
+      "group": "secondary",
+      "dayRef": "Day 3 Nearby",
+      "order": 2360,
+      "nameEn": "Luke & Leia Egg Tarts / Polar Hub",
+      "nameZh": "零零挞 / Polar Hub",
+      "area": "Yulin / Wuhou",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 零零挞 玉林 门头 外观",
+        "成都 零零挞 玉林 环境 实拍",
+        "Polar Hub bakery Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d3-s3-n3",
+          "title": "Luke & Leia Egg Tarts / Polar Hub",
+          "dayNumber": 3,
+          "parentStepId": "d3-s3"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "south-modern-hongdingyan-skp-loop",
+      "group": "secondary",
+      "dayRef": "Day 2 Backup",
+      "order": 3210,
+      "nameEn": "South Modern Loop: REGULAR, Hong Ding Yan & SKP",
+      "nameZh": "源野 / 红鼎艳 / 天府双塔 / 成都SKP",
+      "area": "Dayuan / Tianfu Ave / South Chengdu",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 天府双塔 成都SKP 夜景 门头 外观",
+        "成都 天府双塔 成都SKP 夜景 环境 实拍",
+        "Chengdu SKP Twin Towers night Chengdu"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-hongdingyan.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d2-b1",
+          "title": "Swap A: South Modern, Hong Ding Yan & SKP",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dujiangyan-blue-tears",
+      "group": "secondary",
+      "dayRef": "Day 2 Backup",
+      "order": 3220,
+      "nameEn": "Dujiangyan Irrigation & Nanqiao Blue Tears",
+      "nameZh": "都江堰 / 南桥蓝眼泪",
+      "area": "Dujiangyan",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 都江堰 南桥 蓝眼泪 门头 外观",
+        "成都 都江堰 南桥 蓝眼泪 环境 实拍",
+        "Dujiangyan Nanqiao night Chengdu"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chengdu-dujiangyan-2.jpg: under 600px tall (1280x539, 2.37:1)"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d2-b2",
+          "title": "Swap B: Dujiangyan Afternoon & Blue Tears",
+          "dayNumber": 2
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dujiangyan-panda-valley",
+      "group": "secondary",
+      "dayRef": "Day 3 Backup",
+      "order": 3310,
+      "nameEn": "Dujiangyan Panda Valley",
+      "nameZh": "熊猫谷 (都江堰)",
+      "area": "Dujiangyan",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 都江堰 熊猫谷 小熊猫 门头 外观",
+        "成都 都江堰 熊猫谷 小熊猫 环境 实拍",
+        "Dujiangyan Panda Valley Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d3-b1",
+          "title": "Early Swap: Dujiangyan Panda Valley",
+          "dayNumber": 3
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "regular-dayuan",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4010,
+      "nameEn": "REGULAR (Dayuan Underground Courtyard)",
+      "nameZh": "源野",
+      "area": "Dayuan / South Chengdu",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 源野 REGULAR 门店 入口",
+        "成都 源野 REGULAR 店内 穿搭",
+        "REGULAR Dayuan Chengdu store interior"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-regular-courtyard.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071875943-0-361e",
+          "title": "REGULAR"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dayuan-central-park",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4020,
+      "nameEn": "Dayuan Central Park",
+      "nameZh": "大源中央公园",
+      "area": "Dayuan / South Chengdu",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 大源中央公园 门头 外观",
+        "成都 大源中央公园 环境 实拍",
+        "Dayuan Central Park Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071876249-1-4xin",
+          "title": "Dayuan Central Park"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "chengdu-skp",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4030,
+      "nameEn": "Chengdu SKP (Tower of Vitality)",
+      "nameZh": "成都SKP",
+      "area": "South Chengdu (SKP)",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "成都 成都SKP 生机之塔 门头 外观",
+        "成都 成都SKP 生机之塔 环境 实拍",
+        "Chengdu SKP Tower of Vitality Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071876761-2-jqre",
+          "title": "Chengdu SKP"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "chuan-na-fang-hai",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4040,
+      "nameEn": "Chuan Na Fang Hai",
+      "nameZh": "川纳方海",
+      "area": "Jinjiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 川纳方海 门头 外观",
+        "成都 川纳方海 环境 实拍",
+        "Chuan Na Fang Hai cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071788424-0-umg3",
+          "title": "Chuan Na Fang Hai"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "iirice-wangping",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4050,
+      "nameEn": "IIRice Bakery & Cafe",
+      "nameZh": "IIRice",
+      "area": "Wangping St",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 IIRice 望平街 门头 外观",
+        "成都 IIRice 望平街 环境 实拍",
+        "IIRice bakery Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071788615-1-bgpe",
+          "title": "IIRice"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "nautilus-co-yulin",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4060,
+      "nameEn": "Nautilus Co.",
+      "nameZh": "nautilus co.",
+      "area": "Yulin",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 nautilus co 玉林 门头 外观",
+        "成都 nautilus co 玉林 环境 实拍",
+        "nautilus co cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071790971-3-vd8w",
+          "title": "Nautilus Co."
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "yulin-scissors-potatoes",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4070,
+      "nameEn": "Yulin Scissors Potatoes",
+      "nameZh": "玉林剪刀土豆",
+      "area": "Yulin",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 玉林 剪刀土豆 门头 环境",
+        "成都 玉林 剪刀土豆 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Yulin scissors potatoes Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071636461-0-tebf",
+          "title": "Yulin Scissors Potatoes"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "yulin-market",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4080,
+      "nameEn": "Yulin Market",
+      "nameZh": "玉林菜市场",
+      "area": "Yulin",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 玉林综合市场 菜市场 门头 环境",
+        "成都 玉林综合市场 菜市场 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Yulin market Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "reel-1796071638449-1-2whx",
+          "title": "Yulin Market"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "the-atrium-mall",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4090,
+      "nameEn": "The Atrium (Jingronghui)",
+      "nameZh": "晶融汇",
+      "area": "Dongda St",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 晶融汇 潮牌 门店 入口",
+        "成都 晶融汇 潮牌 店内 穿搭",
+        "The Atrium Jingronghui Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-atrium",
+          "title": "The Atrium (晶融汇)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "the-mixc-chengdu",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4100,
+      "nameEn": "The MixC Chengdu (Outdoor Gear)",
+      "nameZh": "成都万象城",
+      "area": "East / Shuangqiao Rd",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 成都万象城 户外 凯乐石 门店 入口",
+        "成都 成都万象城 户外 凯乐石 店内 穿搭",
+        "The MixC mall Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-mixc",
+          "title": "The MixC Chengdu (Outdoor Gear)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "dachuan-lane-shuijingtang",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4110,
+      "nameEn": "Dachuan Lane & Shuijingtang",
+      "nameZh": "大川巷 / 水锦塘",
+      "area": "Core / Dongmen Bridge",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "成都 大川巷 买手店 门店 入口",
+        "成都 大川巷 买手店 店内 穿搭",
+        "Dachuan Lane Chengdu store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-dachuan",
+          "title": "Dachuan Lane & Shuijingtang"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "mixun-taikoo-li-cafes",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4120,
+      "nameEn": "Mi Xun Teahouse & Taikoo Li Cafes",
+      "nameZh": "谧寻茶室 / BUTTERFUL / % Arabica",
+      "area": "Taikoo Li",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 太古里 %Arabica 咖啡 门头 外观",
+        "成都 太古里 %Arabica 咖啡 环境 实拍",
+        "Taikoo Li Arabica cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-mixun",
+          "title": "Mi Xun Teahouse & Taikoo Li Cafes"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "tangba-street-coffee",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4130,
+      "nameEn": "Tangba Street (Coffee & Bakeries)",
+      "nameZh": "镗钯街",
+      "area": "South of Daci Temple",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 镗钯街 咖啡 门头 外观",
+        "成都 镗钯街 咖啡 环境 实拍",
+        "Tangba Street cafe Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-tangba",
+          "title": "Tangba Street (Coffee & Bakeries)"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "hong-ding-yan-show",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4140,
+      "nameEn": "Hong Ding Yan Dinner Show",
+      "nameZh": "红鼎艳",
+      "area": "Tianfu Ave North, South Chengdu",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 红鼎艳 宫宴 门头 环境",
+        "成都 红鼎艳 宫宴 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Hong Ding Yan dinner show Chengdu restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-hongdingyan.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-hongdingyan",
+          "title": "Hong Ding Yan Dinner Show"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "tianfanglou-halal",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4150,
+      "nameEn": "Tianfanglou Halal Restaurant",
+      "nameZh": "天方楼",
+      "area": "No. 6-8 Xiyu St, Qingyang",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "成都 天方楼 西御街 清真 门头 环境",
+        "成都 天方楼 西御街 清真 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Tianfanglou Halal Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-tianfanglou",
+          "title": "Tianfanglou Halal"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "huangchengba-beef",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4160,
+      "nameEn": "Huangchengba Beef (Halal)",
+      "nameZh": "皇城坝牛肉馆",
+      "area": "No. 51 Sangui Qianjie, Qingyang",
+      "category": "food",
+      "shotRoles": [
+        "Green-Gold Halal Storefront",
+        "Local Dining Hall Interior",
+        "Powder-Steamed Beef / Crispy Beef Pie",
+        "Tea & Condiment Counter"
+      ],
+      "queries": [
+        "成都 皇城坝牛肉馆 门头 环境",
+        "成都 皇城坝牛肉馆 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Huangchengba Beef Chengdu restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-huangchengba",
+          "title": "Huangchengba Beef"
+        }
+      ]
+    },
+    {
+      "city": "chengdu",
+      "slug": "tai-mei-yuan-zi-li",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 4170,
+      "nameEn": "Tai Mei Yuan Zi Li",
+      "nameZh": "太美院子里",
+      "area": "North / Wenshu Monastery",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "成都 太美院子里 茶馆 门头 外观",
+        "成都 太美院子里 茶馆 环境 实拍",
+        "Tai Mei Yuan Zi Li Chengdu"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cd-master-taimei",
+          "title": "Tai Mei Yuan Zi Li"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "s-island-high-altitude-hotel",
+      "group": "core",
+      "dayRef": "Hotel / Day 4",
+      "order": 510,
+      "nameEn": "S·island High Altitude River View Hotel",
+      "nameZh": "S·island高空江景酒店(重庆解放碑洪崖洞店)",
+      "area": "43F Xinhua Intl, No. 27 Minquan Rd, Jiefangbei",
+      "category": "stay",
+      "shotRoles": [
+        "Xinhua Intl Lobby / Arrival",
+        "43F River-View Window Wall",
+        "Minimalist Room & Skyline",
+        "Yu Xiao Mu Halal Xiaomian Context"
+      ],
+      "queries": [
+        "重庆 S·island高空江景酒店 解放碑 门头 外观",
+        "重庆 S·island高空江景酒店 解放碑 环境 实拍",
+        "S island high altitude hotel Jiefangbei Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-sisland-43f.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-chongqing-1",
+          "title": "S·island High Altitude River View Hotel",
+          "hotelName": "S·island High Altitude River View Hotel"
+        },
+        {
+          "source": "step",
+          "id": "d4-s2",
+          "title": "Check-In S·island 43F & Yu Xiao Mu Halal Xiaomian",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "luohan-temple",
+      "group": "core",
+      "dayRef": "Day 4",
+      "order": 540,
+      "nameEn": "Luohan Temple",
+      "nameZh": "罗汉寺",
+      "area": "Jiefangbei, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 罗汉寺 门头 外观",
+        "重庆 罗汉寺 环境 实拍",
+        "Luohan Temple Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d4-s3",
+          "title": "Luohan Temple",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "cafe-wadingding-s95",
+      "group": "core",
+      "dayRef": "Day 4",
+      "order": 550,
+      "nameEn": "Cafe Wadingding (S95 5F)",
+      "nameZh": "S95超次元中心5楼 瓦丁丁咖啡",
+      "area": "S95 Center 5F, Jiefangbei",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "重庆 瓦丁丁咖啡 S95 门头 外观",
+        "重庆 瓦丁丁咖啡 S95 环境 实拍",
+        "Wadingding cafe Luohan Temple Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-wadingding-cafe.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d4-s4",
+          "title": "Cafe Wadingding (S95 5F Temple Roof Mist)",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "chopsticks-museum-daijia-snd",
+      "group": "core",
+      "dayRef": "Day 4",
+      "order": 560,
+      "nameEn": "Chongqing Art Museum, Daijia Alley & SND",
+      "nameZh": "重庆美术馆 / 戴家巷",
+      "area": "Jiefangbei / Hongyadong Cliff",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 重庆美术馆 国泰艺术中心 门头 外观",
+        "重庆 重庆美术馆 国泰艺术中心 环境 实拍",
+        "Chongqing Art Museum chopsticks Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d4-s5",
+          "title": "Chopsticks Museum, Daijia Alley Cliff Vintage & SND",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "hongyadong-grand-theatre-riverside",
+      "group": "core",
+      "dayRef": "Day 4",
+      "order": 570,
+      "nameEn": "Hongyadong & Qiansimen Bridge (Grand Theatre Bank)",
+      "nameZh": "大剧院江滩公园 / 千厮门大桥 / 洪崖洞",
+      "area": "Jiangbeizui / Jialing River",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 大剧院江滩公园 洪崖洞 千厮门大桥 门头 外观",
+        "重庆 大剧院江滩公园 洪崖洞 千厮门大桥 环境 实拍",
+        "Hongyadong Qiansimen Bridge night Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d4-s6",
+          "title": "Hongyadong & Qiansimen Bridge from Grand Theatre Riverside",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "zhang-san-de-kao-rou-nanshan",
+      "group": "core",
+      "dayRef": "Day 4",
+      "order": 580,
+      "nameEn": "Zhang San De Kao Rou (Nanshan Skyline BBQ)",
+      "nameZh": "张三的烤肉 / 南山",
+      "area": "Nanshan, Nan'an",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 南山 张三的烤肉 门头 环境",
+        "重庆 南山 张三的烤肉 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Nanshan BBQ skyline Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d4-s7",
+          "title": "Nanshan Skyline BBQ: Zhang San De Kao Rou (or Cliff Hotpot)",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "shancheng-lane-shibati",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 610,
+      "nameEn": "Shancheng Lane Cliff Walk & Shibati",
+      "nameZh": "山城巷 -> 十八梯",
+      "area": "Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 山城巷 悬空栈道 门头 外观",
+        "重庆 山城巷 悬空栈道 环境 实拍",
+        "Shancheng Lane cliff walk Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s1",
+          "title": "Shancheng Lane Downhill Cliff Walk into Shibati",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "ciqikou-ancient-town",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 620,
+      "nameEn": "Ciqikou Ancient Town",
+      "nameZh": "磁器口古镇",
+      "area": "Shapingba",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 磁器口古镇 门头 外观",
+        "重庆 磁器口古镇 环境 实拍",
+        "Ciqikou Ancient Town Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s2",
+          "title": "Quick Ciqikou Stroll & Early Pork-Free Lunch",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "chongqing-1949-theatre",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 630,
+      "nameEn": "Chongqing 1949 Rotating Theatre",
+      "nameZh": "重庆1949大剧院",
+      "area": "Ciqikou, Shapingba",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 重庆1949大剧院 舞台 门头 外观",
+        "重庆 重庆1949大剧院 舞台 环境 实拍",
+        "Chongqing 1949 theatre Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-1949-theatre.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s3",
+          "title": "Chongqing 1949 Rotating Theatre (14:00 Matinee)",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "liziba-monorail-station",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 640,
+      "nameEn": "Liziba Metro Line 2 Monorail Station",
+      "nameZh": "李子坝轻轨站",
+      "area": "Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 李子坝轻轨穿楼 门头 外观",
+        "重庆 李子坝轻轨穿楼 环境 实拍",
+        "Liziba station monorail Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s4",
+          "title": "Ride Metro Line 2 Through Liziba Station",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "kuixinglou-square",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 650,
+      "nameEn": "Kuixinglou Square (22F Optical Illusion)",
+      "nameZh": "魁星楼",
+      "area": "Jiefangbei, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 魁星楼 22楼 门头 外观",
+        "重庆 魁星楼 22楼 环境 实拍",
+        "Kuixinglou Square Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s5",
+          "title": "Kuixinglou Square (22F Optical Illusion)",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "cloud-eye-observatory",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 660,
+      "nameEn": "Cloud Eye Observatory (67F)",
+      "nameZh": "云端之眼 (联合国际67楼)",
+      "area": "Xinhua Rd, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 云端之眼 67楼 联合国际 门头 外观",
+        "重庆 云端之眼 67楼 联合国际 环境 实拍",
+        "Cloud Eye observatory 67F Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s6",
+          "title": "Cloud Eye Observatory (67F Sunset & Blue Hour)",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "deyi-world-neon-alley",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 670,
+      "nameEn": "Deyi World Neon Alley",
+      "nameZh": "得意世界",
+      "area": "Jiaochangkou, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 得意世界 夜景 门头 外观",
+        "重庆 得意世界 夜景 环境 实拍",
+        "Deyi World night Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-deyi-world.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s7",
+          "title": "Deyi World Neon Cyberpunk Alley",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "xiahaoli-changjiahui-drone-show",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 680,
+      "nameEn": "Xiahaoli & Changjiahui Drone Show",
+      "nameZh": "长嘉汇无人机表演 / 下浩里",
+      "area": "Nanbin Rd, Nan'an",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 长嘉汇 无人机表演 来福士 门头 外观",
+        "重庆 长嘉汇 无人机表演 来福士 环境 实拍",
+        "Chongqing drone show Raffles City Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s8",
+          "title": "Xiahaoli Lantern Archway & 20:30 Changjiahui Drone Show",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "zhenyishun-halal-hotpot",
+      "group": "core",
+      "dayRef": "Day 5",
+      "order": 690,
+      "nameEn": "Zhenyishun Halal Hotpot",
+      "nameZh": "真伊顺重庆火锅 (中兴路5号)",
+      "area": "Jiaochangkou / Zhongxing Rd, Yuzhong",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 真伊顺 清真火锅 门头 环境",
+        "重庆 真伊顺 清真火锅 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Zhenyishun halal hotpot Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d5-s9",
+          "title": "Jiaochangkou Halal Hotpot Dinner",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "wulong-three-natural-bridges",
+      "group": "core",
+      "dayRef": "Day 6",
+      "order": 730,
+      "nameEn": "Wulong Three Natural Bridges",
+      "nameZh": "武隆天生三桥",
+      "area": "Wulong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 武隆天生三桥 门头 外观",
+        "重庆 武隆天生三桥 环境 实拍",
+        "Wulong Three Natural Bridges Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chongqing-wulong-bridges.jpg: under 600px tall (900x596, 1.51:1)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d6-s3",
+          "title": "Wulong Three Natural Bridges",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "fairy-mountain-visitor-center-lunch",
+      "group": "core",
+      "dayRef": "Day 6",
+      "order": 740,
+      "nameEn": "Fairy Mountain Visitor Center Break",
+      "nameZh": "仙女山游客中心",
+      "area": "Wulong",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "重庆 仙女山游客中心 门头 外观",
+        "重庆 仙女山游客中心 环境 实拍",
+        "Fairy Mountain visitor center Wulong Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d6-s4",
+          "title": "Trail Lunch / Hot Coffee Break",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "longshuixia-fissure-gorge",
+      "group": "core",
+      "dayRef": "Day 6",
+      "order": 750,
+      "nameEn": "Longshuixia Fissure Gorge",
+      "nameZh": "龙水峡地缝",
+      "area": "Wulong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 龙水峡地缝 瀑布 门头 外观",
+        "重庆 龙水峡地缝 瀑布 环境 实拍",
+        "Longshuixia Fissure Gorge Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d6-s5",
+          "title": "Longshuixia Fissure Gorge",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "bayi-haochi-street",
+      "group": "core",
+      "dayRef": "Day 6",
+      "order": 770,
+      "nameEn": "Bayi Haochi Street Snacks",
+      "nameZh": "八一好吃街",
+      "area": "Jiefangbei, Yuzhong",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 八一好吃街 牛肉串 冰粉 门头 环境",
+        "重庆 八一好吃街 牛肉串 冰粉 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Bayi food street Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d6-s7",
+          "title": "Bayi Haochi Street Snacks & Optional Pride of Times",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "chongqing-zoo-pandas",
+      "group": "core",
+      "dayRef": "Day 7",
+      "order": 810,
+      "nameEn": "Chongqing Zoo Giant & Red Pandas",
+      "nameZh": "重庆动物园 (东二门)",
+      "area": "Yangjiaping, Jiulongpo",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 重庆动物园 熊猫 门头 外观",
+        "重庆 重庆动物园 熊猫 环境 实拍",
+        "Chongqing Zoo pandas Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d7-s1",
+          "title": "Chongqing Zoo Giant & Red Pandas (East Gate 2)",
+          "dayNumber": 7
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-chongqing-zoo",
+          "title": "Chongqing Zoo Pandas (East Gate 2)"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "huangjueping-graffiti-jiaotong-junge",
+      "group": "core",
+      "dayRef": "Day 7",
+      "order": 820,
+      "nameEn": "Huangjueping Graffiti St, Jiaotong Tea & Jun Ge",
+      "nameZh": "黄桷坪涂鸦艺术街 / 交通茶馆 / 军哥书屋",
+      "area": "Jiulongpo",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 黄桷坪涂鸦艺术街 门头 外观",
+        "重庆 黄桷坪涂鸦艺术街 环境 实拍",
+        "Huangjueping graffiti street Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d7-s2",
+          "title": "Huangjueping Graffiti St, Jiaotong Teahouse & Jun Ge",
+          "dayNumber": 7
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "shancheng-lamb-baixiangju-pickup",
+      "group": "core",
+      "dayRef": "Day 7",
+      "order": 830,
+      "nameEn": "Shancheng Lamb Lunch, Baixiangju & Bag Pickup",
+      "nameZh": "山城羊肉馆 / 白象居",
+      "area": "Jiefangbei / Yuzhong",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 山城羊肉馆 白象居 门头 环境",
+        "重庆 山城羊肉馆 白象居 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shancheng Lamb Baixiangju Chongqing restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "gen-sisland-43f.jpg: synthetic gen-* placeholder"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d7-s3",
+          "title": "Shancheng Lamb Lunch, Baixiangju & Bag Pickup (43F)",
+          "dayNumber": 7
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "capybara-house-the-ring",
+      "group": "core",
+      "dayRef": "Day 7",
+      "order": 840,
+      "nameEn": "Capybara House & The Ring Indoor Forest",
+      "nameZh": "卡皮巴拉之家 / 重庆光环购物公园",
+      "area": "Liangjiang / Yubei",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 重庆光环购物公园 沐光森林 门头 外观",
+        "重庆 重庆光环购物公园 沐光森林 环境 实拍",
+        "The Ring indoor forest mall Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d7-s4",
+          "title": "En-Route North: Capybara House & The Ring Indoor Forest",
+          "dayNumber": 7
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "shancheng-lamb-restaurant",
+      "group": "secondary",
+      "dayRef": "Day 4/5/6 Swap/Saved",
+      "order": 5110,
+      "nameEn": "Shancheng Lamb Restaurant",
+      "nameZh": "山城羊肉馆 (民生路9号阳光星座2楼)",
+      "area": "Minsheng Rd, Jiefangbei",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 山城羊肉馆 民生路 门头 环境",
+        "重庆 山城羊肉馆 民生路 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shancheng Lamb Restaurant Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d4-s2-swap-lamb",
+          "title": "Shancheng Lamb Restaurant",
+          "dayNumber": 4,
+          "parentStepId": "d4-s2"
+        },
+        {
+          "source": "swap",
+          "id": "d6-s7-swap-lamb",
+          "title": "Shancheng Lamb Restaurant",
+          "dayNumber": 6,
+          "parentStepId": "d6-s7"
+        },
+        {
+          "source": "nearby",
+          "id": "d5-s1-n1",
+          "title": "Shancheng Lamb Restaurant",
+          "dayNumber": 5,
+          "parentStepId": "d5-s1"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-shancheng-lamb",
+          "title": "Shancheng Lamb Restaurant"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "kaya-turkish-halal",
+      "group": "secondary",
+      "dayRef": "Day 4/6 Swap/Backup",
+      "order": 5120,
+      "nameEn": "Kaya Turkish Halal Restaurant",
+      "nameZh": "卡亚土耳其餐厅 (英利大融城6楼)",
+      "area": "Yingli Mall 6F, Jiefangbei",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 卡亚土耳其餐厅 英利大融城 门头 环境",
+        "重庆 卡亚土耳其餐厅 英利大融城 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Kaya Turkish restaurant Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d4-s2-swap-kaya",
+          "title": "Kaya Turkish Halal Restaurant",
+          "dayNumber": 4,
+          "parentStepId": "d4-s2"
+        },
+        {
+          "source": "swap",
+          "id": "d4-s7-swap-kaya",
+          "title": "Kaya Turkish Halal Restaurant",
+          "dayNumber": 4,
+          "parentStepId": "d4-s7"
+        },
+        {
+          "source": "swap",
+          "id": "d6-s7-swap-kaya",
+          "title": "Kaya Turkish Halal",
+          "dayNumber": 6,
+          "parentStepId": "d6-s7"
+        },
+        {
+          "source": "backup",
+          "id": "d4-b2",
+          "title": "Kaya Turkish Restaurant (Halal Backup)",
+          "dayNumber": 4
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "dede-cafe-s95",
+      "group": "secondary",
+      "dayRef": "Day 4 Swap",
+      "order": 5130,
+      "nameEn": "DeDe Cafe (S95 4F)",
+      "nameZh": "S95超次元中心4楼 DeDe咖啡",
+      "area": "S95 Center 4F, Jiefangbei",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "重庆 S95 DeDe咖啡 罗汉寺 门头 外观",
+        "重庆 S95 DeDe咖啡 罗汉寺 环境 实拍",
+        "DeDe cafe Luohan Temple Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d4-s4-swap-dede",
+          "title": "DeDe Cafe (S95 4F)",
+          "dayNumber": 4,
+          "parentStepId": "d4-s4"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "huguang-guild-hall",
+      "group": "secondary",
+      "dayRef": "Day 4/7 Swap/Saved",
+      "order": 5140,
+      "nameEn": "Huguang Guild Hall",
+      "nameZh": "湖广会馆",
+      "area": "Dongshuimen, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 湖广会馆 门头 外观",
+        "重庆 湖广会馆 环境 实拍",
+        "Huguang Guild Hall Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d4-s5-swap-huguang",
+          "title": "Huguang Guild Hall",
+          "dayNumber": 4,
+          "parentStepId": "d4-s5"
+        },
+        {
+          "source": "nearby",
+          "id": "d7-s3-n1",
+          "title": "Huguang Guild Hall",
+          "dayNumber": 7,
+          "parentStepId": "d7-s3"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-huguang",
+          "title": "Huguang Guild Hall"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "pride-of-times-rooftop",
+      "group": "secondary",
+      "dayRef": "Day 4/5/6 Swap/Saved",
+      "order": 5150,
+      "nameEn": "Pride of Times 32F Rooftop",
+      "nameZh": "时代天骄 (新华路4号附1号 RT32)",
+      "area": "Chaotianmen / Xinhua Rd, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 时代天骄 天台 机位 门头 外观",
+        "重庆 时代天骄 天台 机位 环境 实拍",
+        "Pride of Times rooftop Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d4-s6-swap-pride",
+          "title": "Pride of Times 32F Cyberpunk Rooftop",
+          "dayNumber": 4,
+          "parentStepId": "d4-s6"
+        },
+        {
+          "source": "swap",
+          "id": "d4-s7-swap-pride",
+          "title": "Quick Halal Noodles + Pride of Times 32F",
+          "dayNumber": 4,
+          "parentStepId": "d4-s7"
+        },
+        {
+          "source": "swap",
+          "id": "d5-s6-swap-pride",
+          "title": "Pride of Times 32F Rooftop",
+          "dayNumber": 5,
+          "parentStepId": "d5-s6"
+        },
+        {
+          "source": "nearby",
+          "id": "d6-s7-n1",
+          "title": "Pride of Times 32F Rooftop Nightcap",
+          "dayNumber": 6,
+          "parentStepId": "d6-s7"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-pride-of-times",
+          "title": "Pride of Times 32F Rooftop"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "beicang-fangyuan-live",
+      "group": "secondary",
+      "dayRef": "Day 4/5/7 Alt/Saved",
+      "order": 5160,
+      "nameEn": "Beicang Cultural Park & Fangyuan LIVE",
+      "nameZh": "北仓文创街区 / 观音桥方圆LIVE",
+      "area": "Guanyinqiao, Jiangbei",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "重庆 北仓文创街区 方圆LIVE 门店 入口",
+        "重庆 北仓文创街区 方圆LIVE 店内 穿搭",
+        "Beicang Fangyuan LIVE Chongqing store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d4-b1",
+          "title": "Beicang Cultural Park & Guanyinqiao Fangyuan LIVE",
+          "dayNumber": 4
+        },
+        {
+          "source": "swap",
+          "id": "d5-s1-swap-beicang",
+          "title": "Beicang Cultural Park & Fangyuan LIVE Streetwear",
+          "dayNumber": 5,
+          "parentStepId": "d5-s1"
+        },
+        {
+          "source": "swap",
+          "id": "d7-s2-swap-beicang",
+          "title": "Guanyinqiao Fangyuan LIVE & Beicang Streetwear",
+          "dayNumber": 7,
+          "parentStepId": "d7-s2"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-beicang-fangyuan",
+          "title": "Beicang Cultural Park & Fangyuan LIVE"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "yangtze-river-cableway",
+      "group": "secondary",
+      "dayRef": "Day 5 Swap/Backup",
+      "order": 5210,
+      "nameEn": "Yangtze River Cableway",
+      "nameZh": "长江索道",
+      "area": "Yuzhong / Nan'an",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 长江索道 门头 外观",
+        "重庆 长江索道 环境 实拍",
+        "Yangtze River Cableway Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s6-swap-cableway",
+          "title": "Yangtze River Cableway",
+          "dayNumber": 5,
+          "parentStepId": "d5-s6"
+        },
+        {
+          "source": "backup",
+          "id": "d5-b2",
+          "title": "Yangtze River Cableway",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "commune-changjiahui",
+      "group": "secondary",
+      "dayRef": "Day 5 Swap/Saved",
+      "order": 5220,
+      "nameEn": "COMMUNE 2F Changjiahui",
+      "nameZh": "COMMUNE幻师 (长嘉汇店2楼)",
+      "area": "Changjiahui, Nanbin Rd",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 COMMUNE幻师 长嘉汇 门头 环境",
+        "重庆 COMMUNE幻师 长嘉汇 菜品 推荐 -猪肉 -五花肉 -培根",
+        "COMMUNE Changjiahui Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s8-swap-commune",
+          "title": "COMMUNE 2F Changjiahui (Top Pick)",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-commune-changjiahui",
+          "title": "COMMUNE 2F Changjiahui"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "sparkling-sky-bar",
+      "group": "secondary",
+      "dayRef": "Day 5 Swap/Saved",
+      "order": 5230,
+      "nameEn": "Sparkling Sky Bar (Changjiahui L6)",
+      "nameZh": "北纬30°重庆之眼 (长嘉汇L6)",
+      "area": "Changjiahui L6, Nanbin Rd",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 北纬30度重庆之眼 长嘉汇 门头 外观",
+        "重庆 北纬30度重庆之眼 长嘉汇 环境 实拍",
+        "Sparkling Sky Bar Changjiahui Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s8-swap-sparkling",
+          "title": "Sparkling Sky Bar (Changjiahui L6)",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-sparkling-sky-bar",
+          "title": "Sparkling Sky Bar L6"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "yinghuadu-hotpot",
+      "group": "secondary",
+      "dayRef": "Day 5 Swap/Saved",
+      "order": 5240,
+      "nameEn": "Ying Hua Du Hotpot (Changjiahui 3F)",
+      "nameZh": "莺花渡火锅 (长嘉汇店3楼)",
+      "area": "Changjiahui 3F, Nanbin Rd",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 莺花渡火锅 长嘉汇 门头 环境",
+        "重庆 莺花渡火锅 长嘉汇 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Ying Hua Du hotpot Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s8-swap-yinghuadu",
+          "title": "Ying Hua Du Hotpot (3F) or Qingshu Chinese",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-yinghuadu",
+          "title": "Ying Hua Du Hotpot 3F"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "xiahaoli-pride-no-drone",
+      "group": "secondary",
+      "dayRef": "Day 5 Swap/Backup",
+      "order": 5250,
+      "nameEn": "Xiahaoli + Pride of Times Night View",
+      "nameZh": "下浩里老街 + 时代天骄",
+      "area": "Nanbin Rd / Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 下浩里老街 夜景 门头 外观",
+        "重庆 下浩里老街 夜景 环境 实拍",
+        "Xiahaoli old street night Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s8-swap-nodrone",
+          "title": "No-Drone Backup: Xiahaoli + Pride of Times 32F",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        },
+        {
+          "source": "backup",
+          "id": "d5-b1",
+          "title": "No-Drone Plan: Pride of Times 32F + Xiahaoli Old Street",
+          "dayNumber": 5
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "underground-city-bunker-hotpot",
+      "group": "secondary",
+      "dayRef": "Day 5/7 Swap/Saved",
+      "order": 5260,
+      "nameEn": "Underground City Bunker Hotpot",
+      "nameZh": "地下之城老火锅 (吉安路临5号4号洞)",
+      "area": "Longtousi, Liangjiang",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 地下之城老火锅 防空洞 门头 环境",
+        "重庆 地下之城老火锅 防空洞 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Underground City bunker hotpot Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d5-s9-swap-bunker",
+          "title": "Underground City Bunker Hotpot",
+          "dayNumber": 5,
+          "parentStepId": "d5-s9"
+        },
+        {
+          "source": "swap",
+          "id": "d7-s4-swap-bunker",
+          "title": "Underground City Bunker Hotpot (Early Dinner)",
+          "dayNumber": 7,
+          "parentStepId": "d7-s4"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-bunker-hotpot",
+          "title": "Underground City Bunker Hotpot"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "huguang-baixiangju-sleepin",
+      "group": "secondary",
+      "dayRef": "Day 7 Swap",
+      "order": 5310,
+      "nameEn": "Huguang Guild Hall & Baixiangju Morning Loop",
+      "nameZh": "湖广会馆 / 白象居",
+      "area": "Dongshuimen / Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 白象居 湖广会馆 门头 外观",
+        "重庆 白象居 湖广会馆 环境 实拍",
+        "Baixiangju Huguang Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d7-s1-swap-sleepin",
+          "title": "Sleep-In: Huguang Guild Hall & Baixiangju",
+          "dayNumber": 7,
+          "parentStepId": "d7-s1"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "liyan-baguo-banquet",
+      "group": "secondary",
+      "dayRef": "Day 7 Swap/Saved",
+      "order": 5320,
+      "nameEn": "Liyan Baguo Palace Banquet",
+      "nameZh": "华礼宴·礼宴巴国 (九龙坡红狮大道6号巴国城)",
+      "area": "Baguocheng, Jiulongpo",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "重庆 华礼宴 礼宴巴国 门头 环境",
+        "重庆 华礼宴 礼宴巴国 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Liyan Baguo banquet Chongqing restaurant"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d7-s2-swap-liyan",
+          "title": "Liyan Baguo Palace Lunch Banquet",
+          "dayNumber": 7,
+          "parentStepId": "d7-s2"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-liyan-baguo",
+          "title": "Liyan Baguo Palace Banquet"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "raffles-city-crystal-skywalk",
+      "group": "secondary",
+      "dayRef": "Day 4/7 Alt/Saved",
+      "order": 5330,
+      "nameEn": "Raffles City Crystal Skywalk",
+      "nameZh": "重庆来福士探索舱",
+      "area": "Chaotianmen, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 来福士探索舱 水晶连廊 门头 外观",
+        "重庆 来福士探索舱 水晶连廊 环境 实拍",
+        "Raffles City Crystal Skywalk Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d4-s5-n1",
+          "title": "Raffles City Crystal Skywalk",
+          "dayNumber": 4,
+          "parentStepId": "d4-s5"
+        },
+        {
+          "source": "swap",
+          "id": "d7-s3-swap-skywalk",
+          "title": "Raffles City Crystal Skywalk",
+          "dayNumber": 7,
+          "parentStepId": "d7-s3"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-raffles-skywalk",
+          "title": "Raffles City Crystal Skywalk"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "snd-concept-store-wfc",
+      "group": "secondary",
+      "dayRef": "Day 4 Nearby/Saved",
+      "order": 6110,
+      "nameEn": "SND Concept Store (WFC)",
+      "nameZh": "SND (环球金融中心WFC 1-2楼)",
+      "area": "Jiefangbei Core, Yuzhong",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "重庆 SND 重庆环球金融中心 WFC 门店 入口",
+        "重庆 SND 重庆环球金融中心 WFC 店内 穿搭",
+        "SND concept store WFC Chongqing store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d4-s2-n1",
+          "title": "SND Concept Store (WFC)",
+          "dayNumber": 4,
+          "parentStepId": "d4-s2"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-snd-wfc",
+          "title": "SND Concept Store (WFC)"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "baixiangju-skybridge",
+      "group": "secondary",
+      "dayRef": "Day 4 Nearby/Saved",
+      "order": 6120,
+      "nameEn": "Baixiangju 24F Skybridge Building",
+      "nameZh": "白象居 (白象街)",
+      "area": "Baixiang St, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 白象居 长江索道 门头 外观",
+        "重庆 白象居 长江索道 环境 实拍",
+        "Baixiangju building Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d4-s3-n1",
+          "title": "Baixiangju (24F No-Elevator Block)",
+          "dayNumber": 4,
+          "parentStepId": "d4-s3"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-baixiangju",
+          "title": "Baixiangju 24F Skybridge Building"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "testbed-2-creative-park",
+      "group": "secondary",
+      "dayRef": "Day 5 Nearby/Saved",
+      "order": 6210,
+      "nameEn": "TESTBED 2 Creative Park (Eling)",
+      "nameZh": "鹅岭二厂文创公园",
+      "area": "Eling Hill, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 鹅岭二厂文创公园 门头 外观",
+        "重庆 鹅岭二厂文创公园 环境 实拍",
+        "TESTBED 2 Eling Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d5-s4-n1",
+          "title": "TESTBED 2 Creative Park (Eling)",
+          "dayNumber": 5,
+          "parentStepId": "d5-s4"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-testbed2",
+          "title": "TESTBED 2 Creative Park (Eling)"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "changjiahui-clock-tower-viewpoints",
+      "group": "secondary",
+      "dayRef": "Day 5 Nearby",
+      "order": 6220,
+      "nameEn": "Changjiahui 4F/6F & Clock Tower Square",
+      "nameZh": "长嘉汇4/6楼观景台 / 南滨路钟楼广场",
+      "area": "Nanbin Rd, Nan'an",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 南滨路 钟楼广场 来福士 门头 外观",
+        "重庆 南滨路 钟楼广场 来福士 环境 实拍",
+        "Nanbin Road Clock Tower Square Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d5-s8-n1",
+          "title": "Free Viewpoints: Changjiahui 4F/6F & Clock Tower Sq",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "xiahaoli-old-street",
+      "group": "secondary",
+      "dayRef": "Day 5 Nearby/Saved",
+      "order": 6230,
+      "nameEn": "Xiahaoli Old Street",
+      "nameZh": "下浩里老街",
+      "area": "South Bank / Nanbin Rd",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 下浩里老街 灯笼 门头 外观",
+        "重庆 下浩里老街 灯笼 环境 实拍",
+        "Xiahaoli old street Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d5-s8-n2",
+          "title": "Xiahaoli Indie Shops & Hillside Cafes",
+          "dayNumber": 5,
+          "parentStepId": "d5-s8"
+        },
+        {
+          "source": "saved",
+          "id": "cq-spot-xiahaoli",
+          "title": "Xiahaoli Old Street"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "xiahaoli-shibati-dusk-backup",
+      "group": "secondary",
+      "dayRef": "Day 6 Backup",
+      "order": 7110,
+      "nameEn": "Xiahaoli & Shibati Early Dusk Loop",
+      "nameZh": "下浩里老街 / 十八梯",
+      "area": "Nan'an / Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 十八梯 夜景 灯笼 门头 外观",
+        "重庆 十八梯 夜景 灯笼 环境 实拍",
+        "Shibati lantern night Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d6-b1",
+          "title": "Skip Longshuixia: Early CRH + Xiahaoli Dusk",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "wulong-private-van-tour",
+      "group": "secondary",
+      "dayRef": "Day 6 Backup",
+      "order": 7120,
+      "nameEn": "Wulong Private Car / Small-Group Van",
+      "nameZh": "解放碑武隆直通车",
+      "area": "Jiefangbei to Wulong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 武隆天生三桥 景区 门头 外观",
+        "重庆 武隆天生三桥 景区 环境 实拍",
+        "Wulong Karst landscape Chongqing"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chongqing-wulong-bridges.jpg: under 600px tall (900x596, 1.51:1)"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d6-b2",
+          "title": "Trip.com Private Car / Small-Group Van",
+          "dayNumber": 6
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "shuhe-private-airport-pickup",
+      "group": "secondary",
+      "dayRef": "Day 7 Backup",
+      "order": 7210,
+      "nameEn": "Shuhe Ancient Town Host Pickup (Lijiang Arrival)",
+      "nameZh": "束河客栈接机",
+      "area": "Lijiang / Shuhe (Day 7 Arrival Backup)",
+      "category": "stay",
+      "shotRoles": [
+        "Exterior / Lobby Arrival",
+        "Room / Window View",
+        "Signature Skyline / Bed",
+        "Detail / Area Context"
+      ],
+      "queries": [
+        "重庆 丽江 束河古镇 民宿 门头 外观",
+        "重庆 丽江 束河古镇 民宿 环境 实拍",
+        "Lijiang Shuhe ancient town guesthouse Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d7-b1",
+          "title": "Private Airport Pickup via Shuhe Host",
+          "dayNumber": 7
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "huangjueping-graffiti-street",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8010,
+      "nameEn": "Huangjueping Graffiti Street",
+      "nameZh": "黄桷坪涂鸦艺术街",
+      "area": "Jiulongpo",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 黄桷坪涂鸦艺术街 建筑 门头 外观",
+        "重庆 黄桷坪涂鸦艺术街 建筑 环境 实拍",
+        "Huangjueping graffiti street art Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-huangjueping",
+          "title": "Huangjueping Graffiti Street"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "jiaotong-teahouse",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8020,
+      "nameEn": "Jiaotong Teahouse",
+      "nameZh": "交通茶馆",
+      "area": "Huangjueping, Jiulongpo",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "重庆 黄桷坪 交通茶馆 门头 外观",
+        "重庆 黄桷坪 交通茶馆 环境 实拍",
+        "Jiaotong Teahouse Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-jiaotong-tea",
+          "title": "Jiaotong Teahouse"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "jun-ge-bunker-bookstore",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8030,
+      "nameEn": "Jun Ge Bunker Bookstore",
+      "nameZh": "军哥书屋",
+      "area": "Huangjueping, Jiulongpo",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 军哥书屋 黄桷坪 门头 外观",
+        "重庆 军哥书屋 黄桷坪 环境 实拍",
+        "Jun Ge bookstore Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-junge-bookstore",
+          "title": "Jun Ge Bunker Bookstore"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "shancheng-lane",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8040,
+      "nameEn": "Shancheng Lane Cliff Walk",
+      "nameZh": "山城巷",
+      "area": "Qixinggang, Yuzhong",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 山城巷 老街 步道 门头 外观",
+        "重庆 山城巷 老街 步道 环境 实拍",
+        "Shancheng Lane Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-shancheng-lane",
+          "title": "Shancheng Lane Cliff Walk"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "capybara-house-huixing",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8050,
+      "nameEn": "Capybara House (Huixing Rd)",
+      "nameZh": "卡皮巴拉之家 (汇星路2号)",
+      "area": "Yubei / Liangjiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Seating Vibe",
+        "Signature Drink / Pastry",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "重庆 卡皮巴拉之家 汇星路 门头 外观",
+        "重庆 卡皮巴拉之家 汇星路 环境 实拍",
+        "Capybara cafe Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-capybara-house",
+          "title": "Capybara House (Huixing Rd)"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "the-ring-indoor-forest",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8060,
+      "nameEn": "The Ring Indoor Forest Mall",
+      "nameZh": "重庆光环购物公园",
+      "area": "Yubei / Chongguang",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Interior / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "重庆 重庆光环购物公园 瀑布 门头 外观",
+        "重庆 重庆光环购物公园 瀑布 环境 实拍",
+        "The Ring Chongqing mall Chongqing"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-the-ring",
+          "title": "The Ring Indoor Forest Mall"
+        }
+      ]
+    },
+    {
+      "city": "chongqing",
+      "slug": "daijia-alley-3re-closet",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 8070,
+      "nameEn": "Daijia Alley & 3RE CLOSET Vintage",
+      "nameZh": "戴家巷 / 3RE CLOSET古着",
+      "area": "Jiefangbei / Hongyadong Cliff",
+      "category": "clothes",
+      "shotRoles": [
+        "Entrance / Storefront",
+        "Interior / Display Racks",
+        "Signature Apparel / Fit",
+        "Detail / Street Context"
+      ],
+      "queries": [
+        "重庆 戴家巷 3RE CLOSET 古着 门店 入口",
+        "重庆 戴家巷 3RE CLOSET 古着 店内 穿搭",
+        "Daijia Alley vintage Chongqing store interior"
+      ],
+      "mandatoryReplace": false,
+      "replaceReasons": [],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "cq-spot-daijia-vintage",
+          "title": "Daijia Alley & 3RE CLOSET Vintage"
+        }
+      ]
+    }
+  ]
+}
