@@ -834,10 +834,12 @@
       106.5808,
       29.5612
     ],
-    "image": "/itinerary/images/chongqing-skyline-4.jpg",
+    "image": "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
     "images": [
-      "/itinerary/images/chongqing-skyline-4.jpg",
-      "/itinerary/images/chongqing-skyline-2.jpg"
+      "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
+      "/itinerary/images/venues/chongqing/pride-of-times-rooftop/02.webp",
+      "/itinerary/images/venues/chongqing/pride-of-times-rooftop/03.webp",
+      "/itinerary/images/venues/chongqing/pride-of-times-rooftop/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -860,10 +862,12 @@
       106.5916,
       29.5605
     ],
-    "image": "/itinerary/images/chongqing-shibati-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/xiahaoli-old-street/01.webp",
     "images": [
-      "/itinerary/images/chongqing-shibati-2.jpg",
-      "/itinerary/images/chongqing-hongyadong-2.jpg"
+      "/itinerary/images/venues/chongqing/xiahaoli-old-street/01.webp",
+      "/itinerary/images/venues/chongqing/xiahaoli-old-street/02.webp",
+      "/itinerary/images/venues/chongqing/xiahaoli-old-street/03.webp",
+      "/itinerary/images/venues/chongqing/xiahaoli-old-street/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -886,9 +890,12 @@
       106.5821,
       29.5813
     ],
-    "image": "/itinerary/images/chongqing-skyline-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/commune-changjiahui/01.webp",
     "images": [
-      "/itinerary/images/chongqing-skyline-2.jpg"
+      "/itinerary/images/venues/chongqing/commune-changjiahui/01.webp",
+      "/itinerary/images/venues/chongqing/commune-changjiahui/02.webp",
+      "/itinerary/images/venues/chongqing/commune-changjiahui/03.webp",
+      "/itinerary/images/venues/chongqing/commune-changjiahui/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -911,9 +918,12 @@
       106.5824,
       29.5816
     ],
-    "image": "/itinerary/images/chongqing-skyline-view.jpg",
+    "image": "/itinerary/images/venues/chongqing/sparkling-sky-bar/01.webp",
     "images": [
-      "/itinerary/images/chongqing-skyline-view.jpg"
+      "/itinerary/images/venues/chongqing/sparkling-sky-bar/01.webp",
+      "/itinerary/images/venues/chongqing/sparkling-sky-bar/02.webp",
+      "/itinerary/images/venues/chongqing/sparkling-sky-bar/03.webp",
+      "/itinerary/images/venues/chongqing/sparkling-sky-bar/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -936,9 +946,12 @@
       106.5819,
       29.581
     ],
-    "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/yinghuadu-hotpot/01.webp",
     "images": [
-      "/itinerary/images/chongqing-hotpot-2.jpg"
+      "/itinerary/images/venues/chongqing/yinghuadu-hotpot/01.webp",
+      "/itinerary/images/venues/chongqing/yinghuadu-hotpot/02.webp",
+      "/itinerary/images/venues/chongqing/yinghuadu-hotpot/03.webp",
+      "/itinerary/images/venues/chongqing/yinghuadu-hotpot/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -961,10 +974,12 @@
       106.5022,
       29.5066
     ],
-    "image": "/itinerary/images/chengdu-panda-valley.jpg",
+    "image": "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/01.webp",
     "images": [
-      "/itinerary/images/chengdu-panda-valley.jpg",
-      "/itinerary/images/chengdu-red-panda.jpg"
+      "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/01.webp",
+      "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/02.webp",
+      "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/03.webp",
+      "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -987,9 +1002,12 @@
       106.5403,
       29.4908
     ],
-    "image": "/itinerary/images/saved-park-1.jpg",
+    "image": "/itinerary/images/venues/chongqing/huangjueping-graffiti-street/01.webp",
     "images": [
-      "/itinerary/images/saved-park-1.jpg"
+      "/itinerary/images/venues/chongqing/huangjueping-graffiti-street/01.webp",
+      "/itinerary/images/venues/chongqing/huangjueping-graffiti-street/02.webp",
+      "/itinerary/images/venues/chongqing/huangjueping-graffiti-street/03.webp",
+      "/itinerary/images/venues/chongqing/huangjueping-graffiti-street/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1012,9 +1030,12 @@
       106.5408,
       29.4912
     ],
-    "image": "/itinerary/images/chengdu-heming-tea.jpg",
+    "image": "/itinerary/images/venues/chongqing/jiaotong-teahouse/01.webp",
     "images": [
-      "/itinerary/images/chengdu-heming-tea.jpg"
+      "/itinerary/images/venues/chongqing/jiaotong-teahouse/01.webp",
+      "/itinerary/images/venues/chongqing/jiaotong-teahouse/02.webp",
+      "/itinerary/images/venues/chongqing/jiaotong-teahouse/03.webp",
+      "/itinerary/images/venues/chongqing/jiaotong-teahouse/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1037,9 +1058,12 @@
       106.5422,
       29.4895
     ],
-    "image": "/itinerary/images/chengdu-zhongshuge.jpg",
+    "image": "/itinerary/images/venues/chongqing/jun-ge-bunker-bookstore/01.webp",
     "images": [
-      "/itinerary/images/chengdu-zhongshuge.jpg"
+      "/itinerary/images/venues/chongqing/jun-ge-bunker-bookstore/01.webp",
+      "/itinerary/images/venues/chongqing/jun-ge-bunker-bookstore/02.webp",
+      "/itinerary/images/venues/chongqing/jun-ge-bunker-bookstore/03.webp",
+      "/itinerary/images/venues/chongqing/jun-ge-bunker-bookstore/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1062,9 +1086,12 @@
       106.5834,
       29.5611
     ],
-    "image": "/itinerary/images/chongqing-shibati.jpg",
+    "image": "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
     "images": [
-      "/itinerary/images/chongqing-shibati.jpg"
+      "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
+      "/itinerary/images/venues/chongqing/huguang-guild-hall/02.webp",
+      "/itinerary/images/venues/chongqing/huguang-guild-hall/03.webp",
+      "/itinerary/images/venues/chongqing/huguang-guild-hall/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1087,10 +1114,12 @@
       106.5653,
       29.5529
     ],
-    "image": "/itinerary/images/chongqing-shibati-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/shancheng-lane/01.webp",
     "images": [
-      "/itinerary/images/chongqing-shibati-2.jpg",
-      "/itinerary/images/chongqing-shibati.jpg"
+      "/itinerary/images/venues/chongqing/shancheng-lane/01.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lane/02.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lane/03.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lane/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1113,9 +1142,12 @@
       106.5802,
       29.5572
     ],
-    "image": "/itinerary/images/chongqing-jiefangbei-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/baixiangju-skybridge/01.webp",
     "images": [
-      "/itinerary/images/chongqing-jiefangbei-2.jpg"
+      "/itinerary/images/venues/chongqing/baixiangju-skybridge/01.webp",
+      "/itinerary/images/venues/chongqing/baixiangju-skybridge/02.webp",
+      "/itinerary/images/venues/chongqing/baixiangju-skybridge/03.webp",
+      "/itinerary/images/venues/chongqing/baixiangju-skybridge/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1138,9 +1170,12 @@
       106.5595,
       29.6315
     ],
-    "image": "/itinerary/images/saved-cafe-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/capybara-house-huixing/01.webp",
     "images": [
-      "/itinerary/images/saved-cafe-2.jpg"
+      "/itinerary/images/venues/chongqing/capybara-house-huixing/01.webp",
+      "/itinerary/images/venues/chongqing/capybara-house-huixing/02.webp",
+      "/itinerary/images/venues/chongqing/capybara-house-huixing/03.webp",
+      "/itinerary/images/venues/chongqing/capybara-house-huixing/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1163,9 +1198,12 @@
       106.5266,
       29.6516
     ],
-    "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+    "image": "/itinerary/images/venues/chongqing/the-ring-indoor-forest/01.webp",
     "images": [
-      "/itinerary/images/chengdu-taikooli-3.jpg"
+      "/itinerary/images/venues/chongqing/the-ring-indoor-forest/01.webp",
+      "/itinerary/images/venues/chongqing/the-ring-indoor-forest/02.webp",
+      "/itinerary/images/venues/chongqing/the-ring-indoor-forest/03.webp",
+      "/itinerary/images/venues/chongqing/the-ring-indoor-forest/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1188,9 +1226,12 @@
       106.5831,
       29.5676
     ],
-    "image": "/itinerary/images/chongqing-skyline-3.jpg",
+    "image": "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
     "images": [
-      "/itinerary/images/chongqing-skyline-3.jpg"
+      "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
+      "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/02.webp",
+      "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/03.webp",
+      "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1213,9 +1254,12 @@
       106.4725,
       29.4988
     ],
-    "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/liyan-baguo-banquet/01.webp",
     "images": [
-      "/itinerary/images/chongqing-hotpot-2.jpg"
+      "/itinerary/images/venues/chongqing/liyan-baguo-banquet/01.webp",
+      "/itinerary/images/venues/chongqing/liyan-baguo-banquet/02.webp",
+      "/itinerary/images/venues/chongqing/liyan-baguo-banquet/03.webp",
+      "/itinerary/images/venues/chongqing/liyan-baguo-banquet/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1238,9 +1282,12 @@
       106.5738,
       29.5562
     ],
-    "image": "/itinerary/images/saved-noodles-1.jpg",
+    "image": "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
     "images": [
-      "/itinerary/images/saved-noodles-1.jpg"
+      "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/02.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/03.webp",
+      "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1263,9 +1310,12 @@
       106.546,
       29.6197
     ],
-    "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+    "image": "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
     "images": [
-      "/itinerary/images/chongqing-hotpot-3.jpg"
+      "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
+      "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/02.webp",
+      "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/03.webp",
+      "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1288,10 +1338,12 @@
       106.578,
       29.558
     ],
-    "image": "/itinerary/images/chongqing-jiefangbei.jpg",
+    "image": "/itinerary/images/venues/chongqing/snd-concept-store-wfc/01.webp",
     "images": [
-      "/itinerary/images/chongqing-jiefangbei.jpg",
-      "/itinerary/images/chengdu-taikooli-3.jpg"
+      "/itinerary/images/venues/chongqing/snd-concept-store-wfc/01.webp",
+      "/itinerary/images/venues/chongqing/snd-concept-store-wfc/02.webp",
+      "/itinerary/images/venues/chongqing/snd-concept-store-wfc/03.webp",
+      "/itinerary/images/venues/chongqing/snd-concept-store-wfc/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1314,9 +1366,12 @@
       106.5788,
       29.5618
     ],
-    "image": "/itinerary/images/chongqing-hongyadong-3.jpg",
+    "image": "/itinerary/images/venues/chongqing/daijia-alley-3re-closet/01.webp",
     "images": [
-      "/itinerary/images/chongqing-hongyadong-3.jpg"
+      "/itinerary/images/venues/chongqing/daijia-alley-3re-closet/01.webp",
+      "/itinerary/images/venues/chongqing/daijia-alley-3re-closet/02.webp",
+      "/itinerary/images/venues/chongqing/daijia-alley-3re-closet/03.webp",
+      "/itinerary/images/venues/chongqing/daijia-alley-3re-closet/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1339,10 +1394,12 @@
       106.5325,
       29.5785
     ],
-    "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
     "images": [
-      "/itinerary/images/chengdu-taikooli-2.jpg",
-      "/itinerary/images/saved-cafe-2.jpg"
+      "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
+      "/itinerary/images/venues/chongqing/beicang-fangyuan-live/02.webp",
+      "/itinerary/images/venues/chongqing/beicang-fangyuan-live/03.webp",
+      "/itinerary/images/venues/chongqing/beicang-fangyuan-live/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",
@@ -1365,9 +1422,12 @@
       106.532,
       29.5525
     ],
-    "image": "/itinerary/images/chongqing-liziba-2.jpg",
+    "image": "/itinerary/images/venues/chongqing/testbed-2-creative-park/01.webp",
     "images": [
-      "/itinerary/images/chongqing-liziba-2.jpg"
+      "/itinerary/images/venues/chongqing/testbed-2-creative-park/01.webp",
+      "/itinerary/images/venues/chongqing/testbed-2-creative-park/02.webp",
+      "/itinerary/images/venues/chongqing/testbed-2-creative-park/03.webp",
+      "/itinerary/images/venues/chongqing/testbed-2-creative-park/04.webp"
     ],
     "imageStatus": "seeded",
     "sourceUrl": "",

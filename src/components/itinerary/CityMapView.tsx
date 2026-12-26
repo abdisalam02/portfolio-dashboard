@@ -250,7 +250,12 @@ function resolvePinCategory(item: PinnedItem): PinCategoryKey {
   if (s.stepType === "hotel") return "stay";
   if (s.stepType === "transit") return "transit";
   const t = `${s.title} ${s.winterTip}`.toLowerCase();
-  if (t.includes("optical") || t.includes("glasses") || t.includes("ciniao") || t.includes("jins")) {
+  if (
+    (t.includes("optical") && !t.includes("optical illusion")) ||
+    t.includes("glasses") ||
+    t.includes("ciniao") ||
+    t.includes("jins")
+  ) {
     return "optical";
   }
   if (s.halalStatus === "halal-bonus" || s.stepType === "food") return "food";
@@ -454,7 +459,7 @@ function matchesCategoryStep(step: TimelineStep, cat: MapCategoryFilter): boolea
   if (cat === "sight") return step.stepType === "sight";
   if (cat === "shopping") {
     return (
-      t.includes("optical") ||
+      (t.includes("optical") && !t.includes("optical illusion")) ||
       t.includes("ciniao") ||
       t.includes("atrium") ||
       t.includes("vintage") ||

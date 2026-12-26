@@ -3,8 +3,8 @@
 Updated: 2026-12-26
 
 ## Now
-- Chengdu venue images committed: 252 WebPs (38.11 MiB) under `public/itinerary/images/venues/chengdu/`, 78 aliases updated in `chinaItineraryData.ts` & `savedReelsPlaces.json` (0 missing/collisions; 124 legacy kept; 4 `bookByDeadlines` covers still legacy).
-- Bilingual pipeline ready (`scripts/lib/venues.mjs`, `spot-venues.json`, `fetch/serve/commit`, `image-picker.html`). Chongqing 53/53 staged (517 candidates) pending picker review. `build` 28/28, `verify` (`PASS tsc/legal`, 12 pre-existing design errors), 390×844 QA pass.
+- Chengdu (`252` WebPs, `21.49 MiB`) and Chongqing (`212` WebPs, `21.83 MiB`) at max `1000px` q75 (`43.32 MiB` total, `-42.4%`); `162/162` non-excluded spots have `>= 4` unique local WebPs, `0` `gen-*` or `<600px`-tall spot refs, `0` collisions (124 legacy kept; 7 `bookByDeadlines` covers still legacy).
+- Timeline/map category guards fixed (`optical illusion` -> Sight, `stepType === "food"` before shopping keywords). `verify`: `PASS tsc`, `PASS legal`, 0 new design errors (12 pre-existing untouched).
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

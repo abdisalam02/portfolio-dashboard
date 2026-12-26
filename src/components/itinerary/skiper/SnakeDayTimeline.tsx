@@ -44,10 +44,16 @@ function resolveStepCategory(step: TimelineStep): CategoryMeta {
   if (step.stepType === "hotel") return { label: "Stay", kind: "stay" };
   if (step.stepType === "transit") return { label: "Transit", kind: "transit" };
   if (step.halalStatus === "halal-bonus") return { label: "Halal 清真", kind: "halal" };
-  if (t.includes("optical") || t.includes("glasses") || t.includes("ciniao") || t.includes("jins")) {
+  if (
+    (t.includes("optical") && !t.includes("optical illusion")) ||
+    t.includes("glasses") ||
+    t.includes("ciniao") ||
+    t.includes("jins")
+  ) {
     return { label: "Optical", kind: "optical" };
   }
   if (step.stepType === "sight") return { label: "Sight", kind: "sight" };
+  if (step.stepType === "food") return { label: "Food", kind: "food" };
   if (
     t.includes("shopping") ||
     t.includes("vintage") ||
@@ -68,7 +74,6 @@ function resolveStepCategory(step: TimelineStep): CategoryMeta {
   ) {
     return { label: "Shopping", kind: "shopping" };
   }
-  if (step.stepType === "food") return { label: "Food", kind: "food" };
   if (
     t.includes("teahouse") ||
     t.includes("tea garden") ||

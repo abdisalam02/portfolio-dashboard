@@ -358,11 +358,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           notes:
             "Confirmed stay in the dead center of Jiefangbei, walkable to Shibati and Hongya Cave, ~35–45m to Chongqing Jiangbei Airport (CKG) for the Mon Jan 18 flight. Lobby is on the 43rd floor of Xinhua International.",
           status: "booked",
-          image: "/itinerary/images/gen-sisland-43f.jpg",
+          image: "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/01.webp",
           images: [
-            "/itinerary/images/gen-sisland-43f.jpg",
-            "/itinerary/images/chongqing-skyline-view.jpg",
-            "/itinerary/images/chongqing-skyline-2.jpg",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/01.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/02.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/03.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/04.webp",
           ],
                   videoPreviews: [
             {
@@ -1961,11 +1962,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Lobby sits on 43F of Xinhua International (No. 27 Minquan Rd). Drop bags, check front desk for watch parcels or SF Express glasses from Chengdu, and eat halal spicy Chongqing xiaomian at Yu Xiao Mu (No. 78-1 Xinhua Rd).",
-          "image": "/itinerary/images/gen-sisland-43f.jpg",
+          "image": "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/01.webp",
           "images": [
-            "/itinerary/images/gen-sisland-43f.jpg",
-            "/itinerary/images/chongqing-hotpot-3.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg"
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/01.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/02.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/03.webp",
+            "/itinerary/images/venues/chongqing/s-island-high-altitude-hotel/04.webp",
           ],
           "swaps": [
             {
@@ -1975,10 +1977,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "6m walk west",
               "notes": "Historic Jiefangbei spot serving clear lamb broth, rice noodles, and lamb dishes with no pork.",
-              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "image": "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
               "images": [
-                "/itinerary/images/saved-noodles-1.jpg",
-                "/itinerary/images/chengdu-halal-lamb.jpg"
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/02.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/03.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2002,9 +2006,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "3m walk, Yingli IFC 6F",
               "notes": "Reliable non-spicy 100% halal comfort backup right in the center of Jiefangbei.",
-              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "image": "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
               "images": [
-                "/itinerary/images/chengdu-halal-lamb.jpg"
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/02.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/03.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2030,10 +2037,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "shopping",
               "transitFromPath": "3m walk, WFC",
               "notes": "Chongqing's flagship avant-garde menswear and unisex select shop (Jil Sander, Lemaire, Wooyoungmi, deconstructed pieces).",
-              "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/snd-concept-store-wfc/01.webp",
               "images": [
-                "/itinerary/images/chengdu-taikooli-3.jpg",
-                "/itinerary/images/chongqing-jiefangbei.jpg"
+                "/itinerary/images/venues/chongqing/snd-concept-store-wfc/01.webp",
+                "/itinerary/images/venues/chongqing/snd-concept-store-wfc/02.webp",
+                "/itinerary/images/venues/chongqing/snd-concept-store-wfc/03.webp",
+                "/itinerary/images/venues/chongqing/snd-concept-store-wfc/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2088,11 +2097,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "¥20 entry. 1,000-year-old Buddhist temple boxed in tightly by modern glass skyscrapers. Quietest in the early afternoon.",
-          "image": "/itinerary/images/chongqing-luohan.jpg",
+          "image": "/itinerary/images/venues/chongqing/luohan-temple/01.webp",
           "images": [
-            "/itinerary/images/chongqing-luohan.jpg",
-            "/itinerary/images/chongqing-luohan-2.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg"
+            "/itinerary/images/venues/chongqing/luohan-temple/01.webp",
+            "/itinerary/images/venues/chongqing/luohan-temple/02.webp",
+            "/itinerary/images/venues/chongqing/luohan-temple/03.webp",
+            "/itinerary/images/venues/chongqing/luohan-temple/04.webp",
           ],
           "nearbySpots": [
             {
@@ -2102,10 +2112,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "6m walk south",
               "notes": "Iconic 24-story residential complex without elevators, linking multiple street levels with Yangtze Cableway views.",
-              "image": "/itinerary/images/chongqing-jiefangbei-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/baixiangju-skybridge/01.webp",
               "images": [
-                "/itinerary/images/chongqing-jiefangbei-2.jpg",
-                "/itinerary/images/chongqing-skyline-3.jpg"
+                "/itinerary/images/venues/chongqing/baixiangju-skybridge/01.webp",
+                "/itinerary/images/venues/chongqing/baixiangju-skybridge/02.webp",
+                "/itinerary/images/venues/chongqing/baixiangju-skybridge/03.webp",
+                "/itinerary/images/venues/chongqing/baixiangju-skybridge/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2166,11 +2178,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Dry-ice mist runs every 20–30m by the far-left window overlooking Luohan Temple roofs (~¥40/drink).",
-          "image": "/itinerary/images/gen-wadingding-cafe.jpg",
+          "image": "/itinerary/images/venues/chongqing/cafe-wadingding-s95/01.webp",
           "images": [
-            "/itinerary/images/gen-wadingding-cafe.jpg",
-            "/itinerary/images/chongqing-luohan-2.jpg",
-            "/itinerary/images/chongqing-luohan.jpg"
+            "/itinerary/images/venues/chongqing/cafe-wadingding-s95/01.webp",
+            "/itinerary/images/venues/chongqing/cafe-wadingding-s95/02.webp",
+            "/itinerary/images/venues/chongqing/cafe-wadingding-s95/03.webp",
+            "/itinerary/images/venues/chongqing/cafe-wadingding-s95/04.webp",
           ],
           "swaps": [
             {
@@ -2180,10 +2193,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "cafe",
               "transitFromPath": "1 floor below Wadingding",
               "notes": "Same temple-roof framing angle with shorter wait times if 5F window seats are full.",
-              "image": "/itinerary/images/saved-cafe-1.jpg",
+              "image": "/itinerary/images/venues/chongqing/dede-cafe-s95/01.webp",
               "images": [
-                "/itinerary/images/saved-cafe-1.jpg",
-                "/itinerary/images/chongqing-luohan.jpg"
+                "/itinerary/images/venues/chongqing/dede-cafe-s95/01.webp",
+                "/itinerary/images/venues/chongqing/dede-cafe-s95/02.webp",
+                "/itinerary/images/venues/chongqing/dede-cafe-s95/03.webp",
+                "/itinerary/images/venues/chongqing/dede-cafe-s95/04.webp",
               ]
             }
           ],
@@ -2224,11 +2239,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥2"
           },
           "winterTip": "Snap the red interlocking facade of the Art Museum, browse cliffside vintage and independent streetwear along Daijia Alley (3RE CLOSET at No. 25 Unit 1, retro jackets and silver accessories above Jialing River), and peek into SND WFC if skipped at lunch.",
-          "image": "/itinerary/images/chongqing-chopsticks.jpg",
+          "image": "/itinerary/images/venues/chongqing/chopsticks-museum-daijia-snd/01.webp",
           "images": [
-            "/itinerary/images/chongqing-chopsticks.jpg",
-            "/itinerary/images/chongqing-jiefangbei-2.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg"
+            "/itinerary/images/venues/chongqing/chopsticks-museum-daijia-snd/01.webp",
+            "/itinerary/images/venues/chongqing/chopsticks-museum-daijia-snd/02.webp",
+            "/itinerary/images/venues/chongqing/chopsticks-museum-daijia-snd/03.webp",
+            "/itinerary/images/venues/chongqing/chopsticks-museum-daijia-snd/04.webp",
           ],
           "swaps": [
             {
@@ -2238,9 +2254,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk east",
               "notes": "Bright yellow Qing-dynasty courtyards and carved opera stages right beneath Dongshuimen Bridge (¥32, 09:00–18:00).",
-              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "image": "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
               "images": [
-                "/itinerary/images/chongqing-shibati.jpg"
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/02.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/03.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2272,10 +2291,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk to Chaotianmen",
               "notes": "Cantilevered outdoor glass skywalk atop the horizontal skybridge (¥198 thrill option; skip the standard ¥128 indoor deck).",
-              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-3.jpg",
-                "/itinerary/images/chongqing-skyline-2.jpg"
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/02.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/03.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2336,11 +2357,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥30–40"
           },
           "winterTip": "Winter Hongyadong lights turn on 18:00–18:30 while Qiansimen Bridge lights up ~19:30. Stay until 19:35 to catch both glowing together. Ignore fast-track scalpers.",
-          "image": "/itinerary/images/chongqing-hongyadong.jpg",
+          "image": "/itinerary/images/venues/chongqing/hongyadong-grand-theatre-riverside/01.webp",
           "images": [
-            "/itinerary/images/chongqing-hongyadong.jpg",
-            "/itinerary/images/chongqing-hongyadong-2.jpg",
-            "/itinerary/images/chongqing-hongyadong-3.jpg"
+            "/itinerary/images/venues/chongqing/hongyadong-grand-theatre-riverside/01.webp",
+            "/itinerary/images/venues/chongqing/hongyadong-grand-theatre-riverside/02.webp",
+            "/itinerary/images/venues/chongqing/hongyadong-grand-theatre-riverside/03.webp",
+            "/itinerary/images/venues/chongqing/hongyadong-grand-theatre-riverside/04.webp",
           ],
           "swaps": [
             {
@@ -2350,10 +2372,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk, Chaotianmen",
               "notes": "Open-air rooftop wedged inside skyscrapers facing Raffles City (19:00–23:00, ~¥58). Top cyberpunk portrait angle.",
-              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "image": "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-4.jpg",
-                "/itinerary/images/chongqing-skyline-2.jpg"
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/02.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/03.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2420,11 +2444,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥35"
           },
           "winterTip": "Order beef, lamb, chicken, squid, and veggies (skip pork belly and sausage; Chongqing hotpot base is beef tallow niuyou). Confirm 不要猪肉，不要猪油.",
-          "image": "/itinerary/images/chongqing-hotpot.jpg",
+          "image": "/itinerary/images/venues/chongqing/zhang-san-de-kao-rou-nanshan/01.webp",
           "images": [
-            "/itinerary/images/chongqing-hotpot.jpg",
-            "/itinerary/images/chongqing-hotpot-2.jpg",
-            "/itinerary/images/chongqing-skyline-4.jpg"
+            "/itinerary/images/venues/chongqing/zhang-san-de-kao-rou-nanshan/01.webp",
+            "/itinerary/images/venues/chongqing/zhang-san-de-kao-rou-nanshan/02.webp",
+            "/itinerary/images/venues/chongqing/zhang-san-de-kao-rou-nanshan/03.webp",
+            "/itinerary/images/venues/chongqing/zhang-san-de-kao-rou-nanshan/04.webp",
           ],
           "swaps": [
             {
@@ -2434,9 +2459,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "3m walk from S·island",
               "notes": "Skip the Nanshan hill ride and eat 100% halal kebabs and flatbread right by Jiefangbei.",
-              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "image": "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
               "images": [
-                "/itinerary/images/chengdu-halal-lamb.jpg"
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/02.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/03.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/04.webp",
               ]
             },
             {
@@ -2446,9 +2474,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk, Chaotianmen",
               "notes": "Swap the Nanshan dinner ride for a crisp ~¥58 late rooftop photo session facing Raffles City.",
-              "image": "/itinerary/images/chongqing-skyline-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-2.jpg"
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/02.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/03.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/04.webp",
               ]
             }
           ],
@@ -2488,10 +2519,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "shopping",
           "transitFromPath": "18m Metro L3 to Guanyinqiao",
           "notes": "Former textile warehouse alleys packed with independent menswear studios, vintage shops, and cafes, linked to Fangyuan LIVE underground streetwear mall (YESCCI, graphic labels).",
-          "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+          "image": "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
           "images": [
-            "/itinerary/images/chengdu-taikooli-2.jpg",
-            "/itinerary/images/saved-cafe-2.jpg"
+            "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
+            "/itinerary/images/venues/chongqing/beicang-fangyuan-live/02.webp",
+            "/itinerary/images/venues/chongqing/beicang-fangyuan-live/03.webp",
+            "/itinerary/images/venues/chongqing/beicang-fangyuan-live/04.webp",
           ],
           "videoPreviews": [
             {
@@ -2527,9 +2560,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "food",
           "transitFromPath": "3m walk from Jiefangbei",
           "notes": "Low-effort non-spicy 100% halal dinner right beside S·island if skipping Nanshan.",
-          "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+          "image": "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
           "images": [
-            "/itinerary/images/chengdu-halal-lamb.jpg"
+            "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
+            "/itinerary/images/venues/chongqing/kaya-turkish-halal/02.webp",
+            "/itinerary/images/venues/chongqing/kaya-turkish-halal/03.webp",
+            "/itinerary/images/venues/chongqing/kaya-turkish-halal/04.webp",
           ]
         }
       ]
@@ -2559,10 +2595,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥4"
           },
           "winterTip": "Start uphill at Qixinggang Metro Exit 1 and walk strictly downhill along the cliffside plankways and lantern stairs straight into Shibati for morning coffee. Keeps Saturday legs fresh before a late night.",
-          "image": "/itinerary/images/chongqing-shibati.jpg",
+          "image": "/itinerary/images/venues/chongqing/shancheng-lane-shibati/01.webp",
           "images": [
-            "/itinerary/images/chongqing-shibati.jpg",
-            "/itinerary/images/chongqing-shibati-2.jpg"
+            "/itinerary/images/venues/chongqing/shancheng-lane-shibati/01.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lane-shibati/02.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lane-shibati/03.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lane-shibati/04.webp",
           ],
           "swaps": [
             {
@@ -2572,9 +2610,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "shopping",
               "transitFromPath": "18m Metro L3 to Guanyinqiao",
               "notes": "Swap the morning cliff walk for Chongqing's top indie streetwear, warehouse cafe, and underground mall block.",
-              "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
               "images": [
-                "/itinerary/images/chengdu-taikooli-2.jpg"
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/02.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/03.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2594,9 +2635,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "5m walk north of Shibati",
               "notes": "Warm pork-free lamb soup and rice noodles opposite Shihuishi market.",
-              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "image": "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
               "images": [
-                "/itinerary/images/saved-noodles-1.jpg"
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/02.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/03.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/04.webp",
               ]
             }
           ],
@@ -2637,11 +2681,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Grab beef noodles or lamb skewers near Ciqikou side lanes and reach the 1949 lobby by 13:30 to collect English audio headsets.",
-          "image": "/itinerary/images/fix-ciqikou-oldtown.jpg",
+          "image": "/itinerary/images/venues/chongqing/ciqikou-ancient-town/01.webp",
           "images": [
-            "/itinerary/images/fix-ciqikou-oldtown.jpg",
-            "/itinerary/images/chongqing-shibati-2.jpg",
-            "/itinerary/images/chongqing-hotpot-3.jpg"
+            "/itinerary/images/venues/chongqing/ciqikou-ancient-town/01.webp",
+            "/itinerary/images/venues/chongqing/ciqikou-ancient-town/02.webp",
+            "/itinerary/images/venues/chongqing/ciqikou-ancient-town/03.webp",
+            "/itinerary/images/venues/chongqing/ciqikou-ancient-town/04.webp",
           ],
           "videoPreviews": [
             {
@@ -2674,10 +2719,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥25"
           },
           "winterTip": "Book the 14:00 matinee (not 16:00) so Cloud Eye sunset, Deyi World, and the 20:30 Drone Show all fit comfortably. Latecomers are barred from rotating seats.",
-          "image": "/itinerary/images/gen-1949-theatre.jpg",
+          "image": "/itinerary/images/venues/chongqing/chongqing-1949-theatre/01.webp",
           "images": [
-            "/itinerary/images/gen-1949-theatre.jpg",
-            "/itinerary/images/chongqing-shibati-2.jpg"
+            "/itinerary/images/venues/chongqing/chongqing-1949-theatre/01.webp",
+            "/itinerary/images/venues/chongqing/chongqing-1949-theatre/02.webp",
+            "/itinerary/images/venues/chongqing/chongqing-1949-theatre/03.webp",
+            "/itinerary/images/venues/chongqing/chongqing-1949-theatre/04.webp",
           ],
           "videoPreviews": [
             {
@@ -2723,11 +2770,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥2"
           },
           "winterTip": "Stand right at the front or rear cab glass to film entering directly through the apartment building; skip the crowded street viewing deck.",
-          "image": "/itinerary/images/chongqing-liziba.jpg",
+          "image": "/itinerary/images/venues/chongqing/liziba-monorail-station/01.webp",
           "images": [
-            "/itinerary/images/chongqing-liziba.jpg",
-            "/itinerary/images/chongqing-liziba-2.jpg",
-            "/itinerary/images/chongqing-skyline-3.jpg"
+            "/itinerary/images/venues/chongqing/liziba-monorail-station/01.webp",
+            "/itinerary/images/venues/chongqing/liziba-monorail-station/02.webp",
+            "/itinerary/images/venues/chongqing/liziba-monorail-station/03.webp",
+            "/itinerary/images/venues/chongqing/liziba-monorail-station/04.webp",
           ],
           "nearbySpots": [
             {
@@ -2737,10 +2785,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "shopping",
               "transitFromPath": "1 stop / 10m DiDi uphill",
               "notes": "Converted printing factory at Yuzhong's highest point with industrial rooftops, indie graphic tee studios, workwear racks, and coffee.",
-              "image": "/itinerary/images/chengdu-taikooli-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/testbed-2-creative-park/01.webp",
               "images": [
-                "/itinerary/images/chengdu-taikooli-3.jpg",
-                "/itinerary/images/saved-cafe-2.jpg"
+                "/itinerary/images/venues/chongqing/testbed-2-creative-park/01.webp",
+                "/itinerary/images/venues/chongqing/testbed-2-creative-park/02.webp",
+                "/itinerary/images/venues/chongqing/testbed-2-creative-park/03.webp",
+                "/itinerary/images/venues/chongqing/testbed-2-creative-park/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -2807,11 +2857,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Walk directly off a flat street plaza straight onto what turns out to be a 22nd-floor rooftop skybridge. Free.",
-          "image": "/itinerary/images/fix-kuixinglou.jpg",
+          "image": "/itinerary/images/venues/chongqing/kuixinglou-square/01.webp",
           "images": [
-            "/itinerary/images/fix-kuixinglou.jpg",
-            "/itinerary/images/chongqing-jiefangbei.jpg",
-            "/itinerary/images/chongqing-jiefangbei-2.jpg"
+            "/itinerary/images/venues/chongqing/kuixinglou-square/01.webp",
+            "/itinerary/images/venues/chongqing/kuixinglou-square/02.webp",
+            "/itinerary/images/venues/chongqing/kuixinglou-square/03.webp",
+            "/itinerary/images/venues/chongqing/kuixinglou-square/04.webp",
           ],
           "videoPreviews": [
             {
@@ -2850,11 +2901,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Sunset is 18:17. Arrive at 17:15 for daylight-to-neon blue hour across the 360-degree open rooftop (~¥68, open until 23:00).",
-          "image": "/itinerary/images/chongqing-skyline-view.jpg",
+          "image": "/itinerary/images/venues/chongqing/cloud-eye-observatory/01.webp",
           "images": [
-            "/itinerary/images/chongqing-skyline-view.jpg",
-            "/itinerary/images/chongqing-skyline-2.jpg",
-            "/itinerary/images/chongqing-skyline-3.jpg"
+            "/itinerary/images/venues/chongqing/cloud-eye-observatory/01.webp",
+            "/itinerary/images/venues/chongqing/cloud-eye-observatory/02.webp",
+            "/itinerary/images/venues/chongqing/cloud-eye-observatory/03.webp",
+            "/itinerary/images/venues/chongqing/cloud-eye-observatory/04.webp",
           ],
           "swaps": [
             {
@@ -2864,9 +2916,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "8m walk, Chaotianmen",
               "notes": "19:00–23:00 (~¥58). Street-level cyberpunk skyline framing Raffles City straight ahead.",
-              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "image": "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-4.jpg"
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/02.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/03.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/04.webp",
               ]
             },
             {
@@ -2876,9 +2931,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "Next door to Cloud Eye",
               "notes": "¥30 one-way. Only worth boarding if the live WeChat queue shows under 30 minutes.",
-              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/yangtze-river-cableway/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-3.jpg"
+                "/itinerary/images/venues/chongqing/yangtze-river-cableway/01.webp",
+                "/itinerary/images/venues/chongqing/yangtze-river-cableway/02.webp",
+                "/itinerary/images/venues/chongqing/yangtze-river-cableway/03.webp",
+                "/itinerary/images/venues/chongqing/yangtze-river-cableway/04.webp",
               ]
             }
           ],
@@ -2925,11 +2983,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥3"
           },
           "winterTip": "Shoot Deyi World BEFORE crossing the river for the drone show; winter neon facades switch off around 21:30. Only 8m walk from S·island.",
-          "image": "/itinerary/images/gen-deyi-world.jpg",
+          "image": "/itinerary/images/venues/chongqing/deyi-world-neon-alley/01.webp",
           "images": [
-            "/itinerary/images/gen-deyi-world.jpg",
-            "/itinerary/images/chongqing-hero.jpg",
-            "/itinerary/images/chongqing-hongyadong-3.jpg"
+            "/itinerary/images/venues/chongqing/deyi-world-neon-alley/01.webp",
+            "/itinerary/images/venues/chongqing/deyi-world-neon-alley/02.webp",
+            "/itinerary/images/venues/chongqing/deyi-world-neon-alley/03.webp",
+            "/itinerary/images/venues/chongqing/deyi-world-neon-alley/04.webp",
           ],
           "videoPreviews": [
             {
@@ -2968,11 +3027,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥3–20"
           },
           "winterTip": "VERIFY JAN 2027 OFFICIAL SCHEDULE on Jan 3–5 (Jan 2026 paused mid-month Saturday shows). Pair lantern-lit Xiahaoli hillside alleys with Changjiahui riverfront (Metro L6 Danzishi — Nanbin Rd closes to cars ~16:00).",
-          "image": "/itinerary/images/chongqing-skyline-4.jpg",
+          "image": "/itinerary/images/venues/chongqing/xiahaoli-changjiahui-drone-show/01.webp",
           "images": [
-            "/itinerary/images/chongqing-skyline-4.jpg",
-            "/itinerary/images/chongqing-skyline-2.jpg",
-            "/itinerary/images/chongqing-hongyadong-2.jpg"
+            "/itinerary/images/venues/chongqing/xiahaoli-changjiahui-drone-show/01.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-changjiahui-drone-show/02.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-changjiahui-drone-show/03.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-changjiahui-drone-show/04.webp",
           ],
           "swaps": [
             {
@@ -2982,9 +3042,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "Changjiahui 2F window",
               "notes": "Western menu (easiest pork-free options) plus panoramic river and drone windows. Reserve a 2F window table early.",
-              "image": "/itinerary/images/chongqing-skyline-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/commune-changjiahui/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-2.jpg"
+                "/itinerary/images/venues/chongqing/commune-changjiahui/01.webp",
+                "/itinerary/images/venues/chongqing/commune-changjiahui/02.webp",
+                "/itinerary/images/venues/chongqing/commune-changjiahui/03.webp",
+                "/itinerary/images/venues/chongqing/commune-changjiahui/04.webp",
               ]
             },
             {
@@ -2994,9 +3057,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "Changjiahui L6 terrace",
               "notes": "Opens 19:30 (69 Taichang Rd, beside Sisyphe Books). 270-degree river terrace, Sky Mirror, and crystal wall. Physical passport required.",
-              "image": "/itinerary/images/chongqing-skyline-view.jpg",
+              "image": "/itinerary/images/venues/chongqing/sparkling-sky-bar/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-view.jpg"
+                "/itinerary/images/venues/chongqing/sparkling-sky-bar/01.webp",
+                "/itinerary/images/venues/chongqing/sparkling-sky-bar/02.webp",
+                "/itinerary/images/venues/chongqing/sparkling-sky-bar/03.webp",
+                "/itinerary/images/venues/chongqing/sparkling-sky-bar/04.webp",
               ]
             },
             {
@@ -3006,9 +3072,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "Changjiahui 3F riverfront",
               "notes": "Ying Hua Du serves beef-tallow hotpot with high window minimum spend on show nights (skip pork buns). At Qingshu verify no-pork and no-lard dish by dish.",
-              "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/yinghuadu-hotpot/01.webp",
               "images": [
-                "/itinerary/images/chongqing-hotpot-2.jpg"
+                "/itinerary/images/venues/chongqing/yinghuadu-hotpot/01.webp",
+                "/itinerary/images/venues/chongqing/yinghuadu-hotpot/02.webp",
+                "/itinerary/images/venues/chongqing/yinghuadu-hotpot/03.webp",
+                "/itinerary/images/venues/chongqing/yinghuadu-hotpot/04.webp",
               ]
             },
             {
@@ -3018,9 +3087,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk from S·island",
               "notes": "If Jan 16 has no drone show, take your time through Xiahaoli lantern lanes then shoot Pride of Times rooftop (19:00–23:00, ~¥58).",
-              "image": "/itinerary/images/chongqing-hongyadong-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/01.webp",
               "images": [
-                "/itinerary/images/chongqing-hongyadong-2.jpg"
+                "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/01.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/02.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/03.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/04.webp",
               ]
             }
           ],
@@ -3032,9 +3104,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "On-site Nanbin Rd",
               "notes": "Free unobstructed angles facing Raffles City confluence. Arrive 1.5–2h early to hold railing space on confirmed show nights.",
-              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "image": "/itinerary/images/venues/chongqing/changjiahui-clock-tower-viewpoints/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-4.jpg"
+                "/itinerary/images/venues/chongqing/changjiahui-clock-tower-viewpoints/01.webp",
+                "/itinerary/images/venues/chongqing/changjiahui-clock-tower-viewpoints/02.webp",
+                "/itinerary/images/venues/chongqing/changjiahui-clock-tower-viewpoints/03.webp",
+                "/itinerary/images/venues/chongqing/changjiahui-clock-tower-viewpoints/04.webp",
               ]
             },
             {
@@ -3044,9 +3119,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "shopping",
               "transitFromPath": "10m walk south along bank",
               "notes": "Restored stone alleys featuring Pllipala / BoomCup design studios, slow-fashion shops, and the archway framing Dongshuimen Bridge.",
-              "image": "/itinerary/images/chongqing-shibati-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/xiahaoli-old-street/01.webp",
               "images": [
-                "/itinerary/images/chongqing-shibati-2.jpg"
+                "/itinerary/images/venues/chongqing/xiahaoli-old-street/01.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-old-street/02.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-old-street/03.webp",
+                "/itinerary/images/venues/chongqing/xiahaoli-old-street/04.webp",
               ]
             }
           ],
@@ -3099,11 +3177,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "100% halal Chongqing hotpot inside the Jiaochangkou Muslim Building (open past midnight). Eating after 21:00 skips dinner queues and keeps drone night stress-free.",
-          "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+          "image": "/itinerary/images/venues/chongqing/zhenyishun-halal-hotpot/01.webp",
           "images": [
-            "/itinerary/images/chongqing-hotpot-2.jpg",
-            "/itinerary/images/chongqing-hotpot.jpg",
-            "/itinerary/images/chengdu-halal-lamb.jpg"
+            "/itinerary/images/venues/chongqing/zhenyishun-halal-hotpot/01.webp",
+            "/itinerary/images/venues/chongqing/zhenyishun-halal-hotpot/02.webp",
+            "/itinerary/images/venues/chongqing/zhenyishun-halal-hotpot/03.webp",
+            "/itinerary/images/venues/chongqing/zhenyishun-halal-hotpot/04.webp",
           ],
           "swaps": [
             {
@@ -3113,9 +3192,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "18m DiDi north, Liangjiang",
               "notes": "Air-raid tunnel beef-tallow hotpot near Longtousi Park South Gate. Order beef, lamb, and veggies; double-check no pork on table.",
-              "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
               "images": [
-                "/itinerary/images/chongqing-hotpot-3.jpg"
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/02.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/03.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/04.webp",
               ],
               "videoPreviews": [
                 {
@@ -3157,9 +3239,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "sight",
           "transitFromPath": "10m walk from S·island",
           "notes": "If Jan 16 drone show is unscheduled, eat Halal Hotpot at 19:30 then stroll lantern-lit Xiahaoli lanes or shoot Pride of Times 32F rooftop (~¥58).",
-          "image": "/itinerary/images/chongqing-hongyadong-2.jpg",
+          "image": "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/01.webp",
           "images": [
-            "/itinerary/images/chongqing-hongyadong-2.jpg"
+            "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/01.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/02.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/03.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-pride-no-drone/04.webp",
           ]
         },
         {
@@ -3169,9 +3254,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "sight",
           "transitFromPath": "Next door to Cloud Eye",
           "notes": "¥30 one-way; only worth doing if live WeChat queue is under 30 minutes.",
-          "image": "/itinerary/images/chongqing-skyline-3.jpg",
+          "image": "/itinerary/images/venues/chongqing/yangtze-river-cableway/01.webp",
           "images": [
-            "/itinerary/images/chongqing-skyline-3.jpg"
+            "/itinerary/images/venues/chongqing/yangtze-river-cableway/01.webp",
+            "/itinerary/images/venues/chongqing/yangtze-river-cableway/02.webp",
+            "/itinerary/images/venues/chongqing/yangtze-river-cableway/03.webp",
+            "/itinerary/images/venues/chongqing/yangtze-river-cableway/04.webp",
           ]
         }
       ]
@@ -3243,11 +3331,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥15"
           },
           "winterTip": "Winter hours: 08:30–16:30. Canyon floor sits around 2–5°C and stays damp; wear warm gloves and grippy shoes.",
-          "image": "/itinerary/images/chongqing-wulong-bridges.jpg",
+          "image": "/itinerary/images/venues/chongqing/wulong-three-natural-bridges/01.webp",
           "images": [
-            "/itinerary/images/chongqing-wulong-bridges.jpg",
-            "/itinerary/images/chongqing-wulong-2.jpg",
-            "/itinerary/images/chongqing-wulong-3.jpg"
+            "/itinerary/images/venues/chongqing/wulong-three-natural-bridges/01.webp",
+            "/itinerary/images/venues/chongqing/wulong-three-natural-bridges/02.webp",
+            "/itinerary/images/venues/chongqing/wulong-three-natural-bridges/03.webp",
+            "/itinerary/images/venues/chongqing/wulong-three-natural-bridges/04.webp",
           ],
           "videoPreviews": [
             {
@@ -3292,9 +3381,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Bring bakery buns and snacks from Chongqing so lunch stays grab-and-go and you clear Longshuixia well ahead of the 16:30 winter cutoff.",
-          "image": "/itinerary/images/chongqing-wulong-2.jpg",
+          "image": "/itinerary/images/venues/chongqing/fairy-mountain-visitor-center-lunch/01.webp",
           "images": [
-            "/itinerary/images/chongqing-wulong-2.jpg"
+            "/itinerary/images/venues/chongqing/fairy-mountain-visitor-center-lunch/01.webp",
+            "/itinerary/images/venues/chongqing/fairy-mountain-visitor-center-lunch/02.webp",
+            "/itinerary/images/venues/chongqing/fairy-mountain-visitor-center-lunch/03.webp",
+            "/itinerary/images/venues/chongqing/fairy-mountain-visitor-center-lunch/04.webp",
           ]
         },
         {
@@ -3313,11 +3405,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥16"
           },
           "winterTip": "Steep, wet limestone staircases inside a narrow vertical crack lined with waterfalls.",
-          "image": "/itinerary/images/chongqing-gorge-1.jpg",
+          "image": "/itinerary/images/venues/chongqing/longshuixia-fissure-gorge/01.webp",
           "images": [
-            "/itinerary/images/chongqing-gorge-1.jpg",
-            "/itinerary/images/chongqing-wulong-3.jpg",
-            "/itinerary/images/chongqing-wulong-2.jpg"
+            "/itinerary/images/venues/chongqing/longshuixia-fissure-gorge/01.webp",
+            "/itinerary/images/venues/chongqing/longshuixia-fissure-gorge/02.webp",
+            "/itinerary/images/venues/chongqing/longshuixia-fissure-gorge/03.webp",
+            "/itinerary/images/venues/chongqing/longshuixia-fissure-gorge/04.webp",
           ],
           "videoPreviews": [
             {
@@ -3376,11 +3469,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "Free"
           },
           "winterTip": "Reward tired legs right beside Jiefangbei with grilled squid, halal beef skewers, iced jelly (冰粉), and brown sugar rice cakes (红糖糍粑). Avoid pork buns and sausage.",
-          "image": "/itinerary/images/fix-bayi-street.jpg",
+          "image": "/itinerary/images/venues/chongqing/bayi-haochi-street/01.webp",
           "images": [
-            "/itinerary/images/fix-bayi-street.jpg",
-            "/itinerary/images/chongqing-hotpot-3.jpg",
-            "/itinerary/images/chongqing-hotpot.jpg"
+            "/itinerary/images/venues/chongqing/bayi-haochi-street/01.webp",
+            "/itinerary/images/venues/chongqing/bayi-haochi-street/02.webp",
+            "/itinerary/images/venues/chongqing/bayi-haochi-street/03.webp",
+            "/itinerary/images/venues/chongqing/bayi-haochi-street/04.webp",
           ],
           "swaps": [
             {
@@ -3390,9 +3484,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "6m walk west",
               "notes": "Warm pork-free lamb soup recovery dinner after a chilly gorge day.",
-              "image": "/itinerary/images/saved-noodles-1.jpg",
+              "image": "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
               "images": [
-                "/itinerary/images/saved-noodles-1.jpg"
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/01.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/02.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/03.webp",
+                "/itinerary/images/venues/chongqing/shancheng-lamb-restaurant/04.webp",
               ]
             },
             {
@@ -3402,9 +3499,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "3m walk",
               "notes": "Easy sit-down halal kebabs with zero spice.",
-              "image": "/itinerary/images/chengdu-halal-lamb.jpg",
+              "image": "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
               "images": [
-                "/itinerary/images/chengdu-halal-lamb.jpg"
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/01.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/02.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/03.webp",
+                "/itinerary/images/venues/chongqing/kaya-turkish-halal/04.webp",
               ]
             }
           ],
@@ -3416,9 +3516,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk, Chaotianmen",
               "notes": "19:00–23:00 (~¥58). Great Sunday backup if you skipped it Fri/Sat.",
-              "image": "/itinerary/images/chongqing-skyline-4.jpg",
+              "image": "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-4.jpg"
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/01.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/02.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/03.webp",
+                "/itinerary/images/venues/chongqing/pride-of-times-rooftop/04.webp",
               ]
             }
           ],
@@ -3458,9 +3561,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "sight",
           "transitFromPath": "Catch ~15:30 CRH back to CQ",
           "notes": "Smart pivot if tired or if winter gorge stairs are icy.",
-          "image": "/itinerary/images/chongqing-shibati.jpg",
+          "image": "/itinerary/images/venues/chongqing/xiahaoli-shibati-dusk-backup/01.webp",
           "images": [
-            "/itinerary/images/chongqing-shibati.jpg"
+            "/itinerary/images/venues/chongqing/xiahaoli-shibati-dusk-backup/01.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-shibati-dusk-backup/02.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-shibati-dusk-backup/03.webp",
+            "/itinerary/images/venues/chongqing/xiahaoli-shibati-dusk-backup/04.webp",
           ]
         },
         {
@@ -3470,9 +3576,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "activity",
           "transitFromPath": "~2.5h highway each way",
           "notes": "Eliminates 2 rail/shuttle transfers if Sunday train times do not align cleanly.",
-          "image": "/itinerary/images/chongqing-wulong-bridges.jpg",
+          "image": "/itinerary/images/venues/chongqing/wulong-private-van-tour/01.webp",
           "images": [
-            "/itinerary/images/chongqing-wulong-bridges.jpg"
+            "/itinerary/images/venues/chongqing/wulong-private-van-tour/01.webp",
+            "/itinerary/images/venues/chongqing/wulong-private-van-tour/02.webp",
+            "/itinerary/images/venues/chongqing/wulong-private-van-tour/03.webp",
+            "/itinerary/images/venues/chongqing/wulong-private-van-tour/04.webp",
           ]
         }
       ]
@@ -3502,10 +3611,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥12–16"
           },
           "winterTip": "Check out and store luggage at S·island 43F first. Take Metro Line 2 to Zoo Station, enter East Gate 2 (东二门, ¥25), and catch giant pandas actively eating breakfast + overhead red panda walkways before 10:30.",
-          "image": "/itinerary/images/chengdu-panda-valley.jpg",
+          "image": "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/01.webp",
           "images": [
-            "/itinerary/images/chengdu-panda-valley.jpg",
-            "/itinerary/images/chengdu-red-panda.jpg"
+            "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/01.webp",
+            "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/02.webp",
+            "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/03.webp",
+            "/itinerary/images/venues/chongqing/chongqing-zoo-pandas/04.webp",
           ],
           "swaps": [
             {
@@ -3515,9 +3626,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk from S·island",
               "notes": "Start relaxed at 10:00 near Jiefangbei if worn out from Wulong.",
-              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "image": "/itinerary/images/venues/chongqing/huguang-baixiangju-sleepin/01.webp",
               "images": [
-                "/itinerary/images/chongqing-shibati.jpg"
+                "/itinerary/images/venues/chongqing/huguang-baixiangju-sleepin/01.webp",
+                "/itinerary/images/venues/chongqing/huguang-baixiangju-sleepin/02.webp",
+                "/itinerary/images/venues/chongqing/huguang-baixiangju-sleepin/03.webp",
+                "/itinerary/images/venues/chongqing/huguang-baixiangju-sleepin/04.webp",
               ]
             }
           ],
@@ -3564,11 +3678,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥22–28"
           },
           "winterTip": "Wander the art-school mural apartment blocks, drink ~¥10 covered-bowl tea beneath the 1987 timber rafters at Jiaotong Teahouse, and duck into Jun Ge Bunker Bookstore.",
-          "image": "/itinerary/images/saved-park-1.jpg",
+          "image": "/itinerary/images/venues/chongqing/huangjueping-graffiti-jiaotong-junge/01.webp",
           "images": [
-            "/itinerary/images/saved-park-1.jpg",
-            "/itinerary/images/chengdu-heming-tea.jpg",
-            "/itinerary/images/chengdu-zhongshuge.jpg"
+            "/itinerary/images/venues/chongqing/huangjueping-graffiti-jiaotong-junge/01.webp",
+            "/itinerary/images/venues/chongqing/huangjueping-graffiti-jiaotong-junge/02.webp",
+            "/itinerary/images/venues/chongqing/huangjueping-graffiti-jiaotong-junge/03.webp",
+            "/itinerary/images/venues/chongqing/huangjueping-graffiti-jiaotong-junge/04.webp",
           ],
           "swaps": [
             {
@@ -3578,9 +3693,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "18m DiDi west",
               "notes": "Immersive Ba-Yu cultural palace lunch banquet inside Baguocheng Park. Book 1–2 weeks ahead and request strictly no pork and no lard.",
-              "image": "/itinerary/images/chongqing-hotpot-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/liyan-baguo-banquet/01.webp",
               "images": [
-                "/itinerary/images/chongqing-hotpot-2.jpg"
+                "/itinerary/images/venues/chongqing/liyan-baguo-banquet/01.webp",
+                "/itinerary/images/venues/chongqing/liyan-baguo-banquet/02.webp",
+                "/itinerary/images/venues/chongqing/liyan-baguo-banquet/03.webp",
+                "/itinerary/images/venues/chongqing/liyan-baguo-banquet/04.webp",
               ]
             },
             {
@@ -3590,9 +3708,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "shopping",
               "transitFromPath": "20m DiDi north",
               "notes": "Final streetwear and vintage sweep (YESCCI, warehouse boutiques, indie cafes) before heading north to CKG.",
-              "image": "/itinerary/images/chengdu-taikooli-2.jpg",
+              "image": "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
               "images": [
-                "/itinerary/images/chengdu-taikooli-2.jpg"
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/01.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/02.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/03.webp",
+                "/itinerary/images/venues/chongqing/beicang-fangyuan-live/04.webp",
               ]
             }
           ],
@@ -3639,11 +3760,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥35–48"
           },
           "winterTip": "Warm pork-free lamb broth and rice noodles at Shancheng Lamb (No. 9 Minsheng Rd), quick peek at Baixiangju 24F or SND WFC, then collect stored bags at S·island 43F around 15:10.",
-          "image": "/itinerary/images/saved-noodles-1.jpg",
+          "image": "/itinerary/images/venues/chongqing/shancheng-lamb-baixiangju-pickup/01.webp",
           "images": [
-            "/itinerary/images/saved-noodles-1.jpg",
-            "/itinerary/images/gen-sisland-43f.jpg",
-            "/itinerary/images/chongqing-jiefangbei-2.jpg"
+            "/itinerary/images/venues/chongqing/shancheng-lamb-baixiangju-pickup/01.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lamb-baixiangju-pickup/02.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lamb-baixiangju-pickup/03.webp",
+            "/itinerary/images/venues/chongqing/shancheng-lamb-baixiangju-pickup/04.webp",
           ],
           "swaps": [
             {
@@ -3653,9 +3775,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk, Chaotianmen",
               "notes": "Optional ¥198 cantilevered glass skywalk thrill; skip the standard ¥128 indoor deck.",
-              "image": "/itinerary/images/chongqing-skyline-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
               "images": [
-                "/itinerary/images/chongqing-skyline-3.jpg"
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/01.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/02.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/03.webp",
+                "/itinerary/images/venues/chongqing/raffles-city-crystal-skywalk/04.webp",
               ]
             }
           ],
@@ -3667,9 +3792,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "sight",
               "transitFromPath": "10m walk east",
               "notes": "Yellow Qing-era courtyards and bridge-framed opera stages (¥32, 09:00–18:00).",
-              "image": "/itinerary/images/chongqing-shibati.jpg",
+              "image": "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
               "images": [
-                "/itinerary/images/chongqing-shibati.jpg"
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/01.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/02.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/03.webp",
+                "/itinerary/images/venues/chongqing/huguang-guild-hall/04.webp",
               ]
             }
           ],
@@ -3710,10 +3838,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
             "estRmb": "¥45–60"
           },
           "winterTip": "Active Capybara House branch at No. 2 Huixing Rd, Liangjiang New Area (skip closed Beibin Rd branch). Pair with The Ring's 7-story indoor botanical forest, SND select shop, luggage storage desk, and early pork-free dinner en route to CKG T3.",
-          "image": "/itinerary/images/saved-cafe-2.jpg",
+          "image": "/itinerary/images/venues/chongqing/capybara-house-the-ring/01.webp",
           "images": [
-            "/itinerary/images/saved-cafe-2.jpg",
-            "/itinerary/images/chengdu-taikooli-3.jpg"
+            "/itinerary/images/venues/chongqing/capybara-house-the-ring/01.webp",
+            "/itinerary/images/venues/chongqing/capybara-house-the-ring/02.webp",
+            "/itinerary/images/venues/chongqing/capybara-house-the-ring/03.webp",
+            "/itinerary/images/venues/chongqing/capybara-house-the-ring/04.webp",
           ],
           "swaps": [
             {
@@ -3723,9 +3853,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
               "category": "food",
               "transitFromPath": "12m DiDi south, Longtousi",
               "notes": "Air-raid tunnel beef-tallow hotpot in Liangjiang New Area. Order beef, lamb, and veggies; double-check no pork.",
-              "image": "/itinerary/images/chongqing-hotpot-3.jpg",
+              "image": "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
               "images": [
-                "/itinerary/images/chongqing-hotpot-3.jpg"
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/01.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/02.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/03.webp",
+                "/itinerary/images/venues/chongqing/underground-city-bunker-hotpot/04.webp",
               ]
             }
           ],
@@ -3787,9 +3920,12 @@ export const chinaItineraryData: ChinaItineraryConfig = {
           "category": "activity",
           "transitFromPath": "Direct LJG to Shuhe gate (~45m, ~¥100)",
           "notes": "Recommended for a ~22:00 arrival so the host meets you with a luggage cart at the Shuhe outer gate.",
-          "image": "/itinerary/images/yunnan-shuhe-3.jpg",
+          "image": "/itinerary/images/venues/chongqing/shuhe-private-airport-pickup/01.webp",
           "images": [
-            "/itinerary/images/yunnan-shuhe-3.jpg"
+            "/itinerary/images/venues/chongqing/shuhe-private-airport-pickup/01.webp",
+            "/itinerary/images/venues/chongqing/shuhe-private-airport-pickup/02.webp",
+            "/itinerary/images/venues/chongqing/shuhe-private-airport-pickup/03.webp",
+            "/itinerary/images/venues/chongqing/shuhe-private-airport-pickup/04.webp",
           ]
         }
       ]
