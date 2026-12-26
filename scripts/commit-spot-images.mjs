@@ -17,7 +17,7 @@ const PUBLIC_VENUES_PREFIX = "/itinerary/images/venues";
 const ITINERARY_TS_PATH = path.join(REPO_ROOT, "src", "data", "chinaItineraryData.ts");
 const SAVED_PLACES_PATH = path.join(REPO_ROOT, "src", "data", "savedReelsPlaces.json");
 
-const VALID_CITIES = new Set(["chengdu", "chongqing"]);
+const VALID_CITIES = new Set(["chengdu", "chongqing", "yunnan"]);
 const SLUG_RE = /^[a-z0-9-]+$/;
 const SAFE_FILE_RE = /^[a-zA-Z0-9._-]+\.(jpe?g|png|webp|avif|gif)$/i;
 
@@ -28,6 +28,8 @@ function parseArgs(argv) {
     city: "chengdu",
     dryRun: false,
     usePreselected: false,
+    maxWidth: 1000,
+    quality: 75,
   };
   for (const arg of argv) {
     if (arg === "--dry-run") opts.dryRun = true;
@@ -35,9 +37,17 @@ function parseArgs(argv) {
     else if (arg.startsWith("--input=")) opts.input = path.resolve(REPO_ROOT, arg.slice("--input=".length));
     else if (arg.startsWith("--venues=")) opts.venues = path.resolve(REPO_ROOT, arg.slice("--venues=".length));
     else if (arg.startsWith("--city=")) opts.city = arg.slice("--city=".length).toLowerCase();
+    else if (arg.startsWith("--max-width=")) opts.maxWidth = Number(arg.slice("--max-width=".length));
+    else if (arg.startsWith("--quality=")) opts.quality = Number(arg.slice("--quality=".length));
   }
-  if (!["chengdu", "chongqing", "all"].includes(opts.city)) {
-    throw new Error(`Invalid --city=${opts.city} (use chengdu, chongqing, or all)`);
+  if (!["chengdu", "chongqing", "yunnan", "all"].includes(opts.city)) {
+    throw new Error(`Invalid --city=${opts.city} (use chengdu, chongqing, yunnan, or all)`);
+  }
+  if (!Number.isInteger(opts.maxWidth) || opts.maxWidth < 200 || opts.maxWidth > 4000) {
+    throw new Error(`Invalid --max-width=${opts.maxWidth} (use integer 200..4000)`);
+  }
+  if (!Number.isInteger(opts.quality) || opts.quality < 1 || opts.quality > 100) {
+    throw new Error(`Invalid --quality=${opts.quality} (use integer 1..100)`);
   }
   return opts;
 }
@@ -59,7 +69,7 @@ function loadVenues(venuesPath) {
 }
 
 function loadSelectionMap(inputPath, usePreselected, venuesInScope) {
-  const map = { chengdu: {}, chongqing: {} };
+  const map = { chengdu: {}, chongqing: {}, yunnan: {} };
   if (fs.existsSync(inputPath)) {
     const raw = readJson(inputPath);
     const root = raw.selections && typeof raw.selections === "object" ? raw.selections : raw;
@@ -346,7 +356,7 @@ async function main() {
       const outName = `${String(i + 1).padStart(2, "0")}.webp`;
       const outPath = path.join(PUBLIC_ROOT, "itinerary", "images", "venues", v.city, v.slug, outName);
       const publicPath = `${PUBLIC_VENUES_PREFIX}/${v.city}/${v.slug}/${outName}`;
-      const targetWidth = meta.width ? Math.min(1200, meta.width) : null;
+      const targetWidth = meta.width ? Math.min(opts.maxWidth, meta.width) : null;
       const targetHeight =
         meta.width && meta.height ? Math.round((targetWidth / meta.width) * meta.height) : null;
       totalSourceBytes += stat.size;
@@ -503,8 +513,8 @@ async function main() {
       for (const slot of pv.slots) {
         await sharp(slot.srcPath)
           .rotate()
-          .resize({ width: 1200, withoutEnlargement: true })
-          .webp({ quality: 82 })
+          .resize({ width: opts.maxWidth, withoutEnlargement: true })
+          .webp({ quality: opts.quality })
           .toFile(slot.outPath);
       }
     }
@@ -625,7 +635,7 @@ async function main() {
     console.log("  Under-4 list:", underFour.map((u) => `${u.key}(${u.count})`).join(", "));
   }
   console.log(
-    `WebP outputs: ${totalPlannedWebps} (max 1200w, q82, withoutEnlargement; source total ${(totalSourceBytes / (1024 * 1024)).toFixed(2)} MiB)`
+    `WebP outputs: ${totalPlannedWebps} (max ${opts.maxWidth}w, q${opts.quality}, withoutEnlargement; source total ${(totalSourceBytes / (1024 * 1024)).toFixed(2)} MiB)`
   );
   console.log(
     `Alias updates: ${totalAliasesUpdated} (hotel=${aliasCounts.hotel}, step=${aliasCounts.step}, swap=${aliasCounts.swap}, nearby=${aliasCounts.nearby}, backup=${aliasCounts.backup}, saved=${aliasCounts.saved})`

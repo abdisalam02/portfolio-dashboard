@@ -29,10 +29,10 @@ export const REGION_MAP_PRESETS: Record<RegionId, MapClusterPreset[]> = {
   ],
   yunnan: [
     { id: "all", label: "All Yunnan", center: [101.4, 26.2], zoom: 6.5, pitch: 0 },
-    { id: "lijiang", label: "Lijiang & Shuhe", center: [100.22, 26.905], zoom: 12.2, pitch: 15 },
-    { id: "yulong", label: "Jade Dragon Snow Mtn", center: [100.244, 27.125], zoom: 12.2, pitch: 30 },
-    { id: "tlg", label: "Tiger Leaping Gorge", center: [100.12, 27.205], zoom: 12.0, pitch: 35 },
-    { id: "kunming", label: "Kunming & KMG", center: [102.775, 25.055], zoom: 11.1, pitch: 10 },
+    { id: "lijiang", label: "Lijiang, Shuhe & Baisha", center: [100.22, 26.915], zoom: 12.1, pitch: 15 },
+    { id: "yulong", label: "Jade Dragon Snow Mtn", center: [100.244, 27.118], zoom: 12.2, pitch: 30 },
+    { id: "tlg", label: "Upper TLG & Hetaoyuan", center: [100.132, 27.208], zoom: 12.2, pitch: 35 },
+    { id: "kunming", label: "Kunming & KMG", center: [102.795, 25.065], zoom: 11.0, pitch: 10 },
   ],
 };
 
@@ -99,40 +99,40 @@ export const STEP_COORDS: Record<string, [number, number]> = {
   "d7-s4": [106.5286, 29.6540],
   "d7-s5": [100.2460, 26.6792],
 
-  // Yunnan Day 8 (Shuhe & Lijiang Old Town)
+  // Yunnan Day 8 (Shuhe, Baisha & Lijiang Old Town)
   "d8-s1": [100.2055, 26.9218],
-  "d8-s2": [100.2068, 26.921],
-  "d8-s3": [100.2042, 26.9228],
-  "d8-s4": [100.2335, 26.8722],
+  "d8-s2": [100.2068, 26.9210],
+  "d8-s3": [100.2148, 26.9612],
+  "d8-s4": [100.2328, 26.8726],
 
-  // Yunnan Day 9 (Jade Dragon Snow Mountain & Blue Moon)
+  // Yunnan Day 9 (Jade Dragon Snow Mountain, Blue Moon & Shuhe Halal Dinner)
   "d9-s1": [100.2528, 27.0985],
   "d9-s2": [100.2545, 27.1025],
   "d9-s3": [100.2368, 27.1362],
-  "d9-s4": [100.2425, 27.129],
+  "d9-s4": [100.2425, 27.1290],
   "d9-s5": [100.2512, 27.0972],
   "d9-s6": [100.2492, 27.0998],
-  "d9-s7": [100.205, 26.9212],
-  "d9-s8": [100.2285, 26.881],
+  "d9-s7": [100.2056, 26.9216],
+  "d9-s8": [100.2072, 26.9205],
 
-  // Yunnan Day 10 (Tiger Leaping Gorge Tea Horse/Halfway to Middle Gorge)
-  "d10-s1": [100.125, 27.211],
-  "d10-s2": [100.145, 27.229],
-  "d10-s3": [100.1438, 27.2268],
-  "d10-s4": [100.1412, 27.2255],
-  "d10-s5": [100.1432, 27.2262],
-  "d10-s6": [100.1436, 27.2265],
+  // Yunnan Day 10 (Upper Tiger Leaping Gorge, Halfway Balcony, Jijing Xilu & Qiya/MoYe)
+  "d10-s1": [100.1172, 27.1856],
+  "d10-s2": [100.1172, 27.1856],
+  "d10-s3": [100.1325, 27.2185],
+  "d10-s4": [100.1438, 27.2268],
+  "d10-s5": [100.1412, 27.2255],
+  "d10-s6": [100.1438, 27.2268],
 
-  // Yunnan Day 11 (Cliff Sunrise, Lijiang to Kunming Train & Atour X Wuyi Rd)
+  // Yunnan Day 11 (Hetaoyuan Sunrise, Lijiang to Kunming C456, Atour X & Shuncheng Halal St)
   "d11-s1": [100.1438, 27.2268],
   "d11-s2": [100.2248, 26.8095],
-  "d11-s3": [102.723, 25.015],
+  "d11-s3": [102.7230, 25.0150],
   "d11-s4": [102.7078, 25.0398],
-  "d11-s5": [102.7072, 25.0368],
+  "d11-s5": [102.7070, 25.0372],
 
-  // Yunnan Day 12 (Green Lake, KMG Departure; d12-s4 omitted as Krabi Thailand)
+  // Yunnan Day 12 (Green Lake & Wenlin St, KMG Departure; d12-s4 omitted intentionally as Krabi Thailand)
   "d12-s1": [102.7032, 25.0495],
-  "d12-s2": [102.928, 25.1012],
+  "d12-s2": [102.9280, 25.1012],
   "d12-s3": [102.9295, 25.1022],
 };
 
@@ -148,9 +148,9 @@ export const BACKUP_COORDS: Record<string, [number, number]> = {
   "d6-b1": [106.5916, 29.5605],
   "d6-b2": [106.5775, 29.5572],
   "d7-b1": [100.2055, 26.9218],
-  "d8-b1": [100.2338, 26.883],
-  "d9-b1": [100.215, 26.9602],
-  "d10-b1": [100.1485, 27.2312],
+  "d8-b1": [100.2338, 26.8830],
+  "d9-b1": [100.2150, 26.9602],
+  "d10-b1": [100.1325, 27.2185],
   "d11-b1": [102.7128, 25.0355],
   "d12-b1": [102.7078, 25.0398],
 };

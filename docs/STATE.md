@@ -3,8 +3,8 @@
 Updated: 2026-12-26
 
 ## Now
-- Chengdu (`252` WebPs, `21.49 MiB`) and Chongqing (`212` WebPs, `21.83 MiB`) at max `1000px` q75 (`43.32 MiB` total, `-42.4%`); `162/162` non-excluded spots have `>= 4` unique local WebPs, `0` `gen-*` or `<600px`-tall spot refs, `0` collisions (124 legacy kept; 7 `bookByDeadlines` covers still legacy).
-- Timeline/map category guards fixed (`optical illusion` -> Sight, `stepType === "food"` before shopping keywords). `verify`: `PASS tsc`, `PASS legal`, 0 new design errors (12 pre-existing untouched).
+- Yunnan Days 8–12 upgraded (5 fixes, 16 saved spots, 49 `videoPreviews`, `YUNNAN_CURRENT_SPLIT.csv` 88 rows) + `128` lean `1000w q75` WebPs (`13.39 MiB`) committed locally (`592` total across CD/CQ/YN = `56.71 MiB`; pending push approval).
+- All `214/214` non-excluded spots (CD 78 / CQ 84 / YN 52) have `>= 4` unique local WebPs, `0` collisions, `0` missing (124 legacy kept; 24 `bookByDeadlines` covers + YN hero/transit refs still legacy). `verify`: `PASS tsc`, `PASS legal`, 12 pre-existing design errors.
 
 ## Next (max 3)
 1. Split `LuffyCakesView.tsx` (1,857 lines) into data, configurator, voucher

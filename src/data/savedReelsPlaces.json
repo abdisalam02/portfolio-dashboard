@@ -1433,5 +1433,453 @@
     "sourceUrl": "",
     "sourcePlatform": "other",
     "createdAt": "2026-12-25T03:20:00.000Z"
+  },
+  {
+    "id": "yn-spot-baisha-ancient-town",
+    "name": "Baisha Ancient Town",
+    "chineseName": "白沙古镇",
+    "regionId": "yunnan",
+    "category": "sight",
+    "neighborhood": "Baisha / Lijiang",
+    "note": "Quietest Naxi village directly under Jade Dragon Snow Mountain; 15m DiDi from Shuhe.",
+    "bestTime": "14:00–17:00",
+    "estCost": "Free",
+    "transitTip": "15m DiDi north from Shuhe (~¥20).",
+    "halalHint": false,
+    "coords": [
+      100.215,
+      26.9602
+    ],
+    "image": "/itinerary/images/venues/yunnan/baisha-rooftop-cafes/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/baisha-rooftop-cafes/01.webp",
+      "/itinerary/images/venues/yunnan/baisha-rooftop-cafes/02.webp",
+      "/itinerary/images/venues/yunnan/baisha-rooftop-cafes/03.webp",
+      "/itinerary/images/venues/yunnan/baisha-rooftop-cafes/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-yunqi-rooftop-cafe",
+    "name": "Yunqi Rooftop Cafe",
+    "chineseName": "云起天台咖啡",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Baisha / Lijiang",
+    "note": "Second-floor timber rooftop terrace framing unobstructed Jade Dragon snow peaks.",
+    "bestTime": "14:30–16:30",
+    "estCost": "~¥35–60",
+    "transitTip": "Walk inside Baisha Ancient Town main lane.",
+    "halalHint": false,
+    "coords": [
+      100.2148,
+      26.9612
+    ],
+    "image": "/itinerary/images/venues/yunnan/yunqi-rooftop-cafe-baisha/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/yunqi-rooftop-cafe-baisha/01.webp",
+      "/itinerary/images/venues/yunnan/yunqi-rooftop-cafe-baisha/02.webp",
+      "/itinerary/images/venues/yunnan/yunqi-rooftop-cafe-baisha/03.webp",
+      "/itinerary/images/venues/yunnan/yunqi-rooftop-cafe-baisha/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-melet-cafe",
+    "name": "Melet Cafe",
+    "chineseName": "美乐咖啡",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Baisha / Lijiang",
+    "note": "Relaxed Baisha courtyard specialty coffee and Yunnan pour-over stop.",
+    "bestTime": "14:00–17:00",
+    "estCost": "~¥30–55",
+    "transitTip": "Short walk inside Baisha Ancient Town.",
+    "halalHint": false,
+    "coords": [
+      100.2154,
+      26.9606
+    ],
+    "image": "/itinerary/images/venues/yunnan/melet-cafe-baisha/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/melet-cafe-baisha/01.webp",
+      "/itinerary/images/venues/yunnan/melet-cafe-baisha/02.webp",
+      "/itinerary/images/venues/yunnan/melet-cafe-baisha/03.webp",
+      "/itinerary/images/venues/yunnan/melet-cafe-baisha/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-black-dragon-pool",
+    "name": "Black Dragon Pool Park",
+    "chineseName": "黑龙潭公园",
+    "regionId": "yunnan",
+    "category": "sight",
+    "neighborhood": "Lijiang Old Town",
+    "note": "Iconic mirror-pond reflection of Jade Dragon Snow Mountain; best on calm clear mornings or pre-dusk.",
+    "bestTime": "08:30–17:30",
+    "estCost": "Free (with maintenance ticket)",
+    "transitTip": "10m DiDi from Dayan Old Town.",
+    "halalHint": false,
+    "coords": [
+      100.2338,
+      26.883
+    ],
+    "image": "/itinerary/images/venues/yunnan/black-dragon-pool-park/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/black-dragon-pool-park/01.webp",
+      "/itinerary/images/venues/yunnan/black-dragon-pool-park/02.webp",
+      "/itinerary/images/venues/yunnan/black-dragon-pool-park/03.webp",
+      "/itinerary/images/venues/yunnan/black-dragon-pool-park/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-shankaka-cafe",
+    "name": "Shankaka Cafe",
+    "chineseName": "山卡卡咖啡",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Lion Hill / Dayan",
+    "note": "Hillside sunset terrace overlooking Lijiang Old Town grey-tiled roofs before lanterns switch on.",
+    "bestTime": "18:00–19:30",
+    "estCost": "~¥40–70",
+    "transitTip": "Short climb up Lion Hill inside Lijiang Old Town.",
+    "halalHint": false,
+    "coords": [
+      100.2328,
+      26.8726
+    ],
+    "image": "/itinerary/images/venues/yunnan/shankaka-cafe-lion-hill/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/shankaka-cafe-lion-hill/01.webp",
+      "/itinerary/images/venues/yunnan/shankaka-cafe-lion-hill/02.webp",
+      "/itinerary/images/venues/yunnan/shankaka-cafe-lion-hill/03.webp",
+      "/itinerary/images/venues/yunnan/shankaka-cafe-lion-hill/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-yixingyuan-halal",
+    "name": "Yixingyuan Halal Restaurant",
+    "chineseName": "一兴园清真餐厅",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Shuhe Ancient Town",
+    "note": "Walkable Shuhe halal beef and lamb dishes; zero-commute Day 9 dinner anchor.",
+    "bestTime": "18:00–20:30",
+    "estCost": "~¥60–110",
+    "transitTip": "8m walk inside Shuhe from Yunmiao Retreat.",
+    "halalHint": true,
+    "coords": [
+      100.2072,
+      26.9205
+    ],
+    "image": "/itinerary/images/venues/yunnan/yixingyuan-halal-shuhe/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/yixingyuan-halal-shuhe/01.webp",
+      "/itinerary/images/venues/yunnan/yixingyuan-halal-shuhe/02.webp",
+      "/itinerary/images/venues/yunnan/yixingyuan-halal-shuhe/03.webp",
+      "/itinerary/images/venues/yunnan/yixingyuan-halal-shuhe/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-shuhe-xinyuege-halal",
+    "name": "Shuhe Xinyuege Halal Restaurant",
+    "chineseName": "束河新月阁清真饭店",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Shuhe Ancient Town",
+    "note": "Highland halal yak-beef hotpot and stir-fries inside Shuhe Ancient Town.",
+    "bestTime": "12:00–20:30",
+    "estCost": "~¥70–130",
+    "transitTip": "5m walk inside Shuhe Ancient Town.",
+    "halalHint": true,
+    "coords": [
+      100.2068,
+      26.921
+    ],
+    "image": "/itinerary/images/venues/yunnan/shuhe-xinyuege-halal/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/shuhe-xinyuege-halal/01.webp",
+      "/itinerary/images/venues/yunnan/shuhe-xinyuege-halal/02.webp",
+      "/itinerary/images/venues/yunnan/shuhe-xinyuege-halal/03.webp",
+      "/itinerary/images/venues/yunnan/shuhe-xinyuege-halal/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-weishan-tongpiao-beef",
+    "name": "Weishan Halal Tongpiao Beef",
+    "chineseName": "巍山清真铜瓢牛肉馆",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Lijiang Old Town",
+    "note": "Traditional copper-pot halal beef hotpot near Lijiang Old Town.",
+    "bestTime": "17:30–21:00",
+    "estCost": "~¥70–120",
+    "transitTip": "Near Dayan Old Town edge (20m DiDi from Shuhe).",
+    "halalHint": true,
+    "coords": [
+      100.2285,
+      26.881
+    ],
+    "image": "/itinerary/images/venues/yunnan/weishan-halal-tongpiao-beef/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/weishan-halal-tongpiao-beef/01.webp",
+      "/itinerary/images/venues/yunnan/weishan-halal-tongpiao-beef/02.webp",
+      "/itinerary/images/venues/yunnan/weishan-halal-tongpiao-beef/03.webp",
+      "/itinerary/images/venues/yunnan/weishan-halal-tongpiao-beef/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-baisha-qingzhenyuan",
+    "name": "Baisha Qingzhenyuan Halal",
+    "chineseName": "白沙清真园",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Baisha / Lijiang",
+    "note": "Local halal Yunnan beef restaurant near Baisha entrance for lunch or dinner while cafe-hopping.",
+    "bestTime": "12:00–20:00",
+    "estCost": "~¥50–90",
+    "transitTip": "Near Baisha Ancient Town entrance.",
+    "halalHint": true,
+    "coords": [
+      100.2158,
+      26.9592
+    ],
+    "image": "/itinerary/images/venues/yunnan/baisha-qingzhenyuan-halal/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/baisha-qingzhenyuan-halal/01.webp",
+      "/itinerary/images/venues/yunnan/baisha-qingzhenyuan-halal/02.webp",
+      "/itinerary/images/venues/yunnan/baisha-qingzhenyuan-halal/03.webp",
+      "/itinerary/images/venues/yunnan/baisha-qingzhenyuan-halal/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-upper-tiger-leaping-gorge",
+    "name": "Upper Tiger Leaping Gorge",
+    "chineseName": "上虎跳峡景区",
+    "regionId": "yunnan",
+    "category": "sight",
+    "neighborhood": "Tiger Leaping Gorge",
+    "note": "Officially open scenic boardwalk and escalator overlooking roaring Jinsha rapids (¥45, 08:00–18:00).",
+    "bestTime": "10:00–16:00",
+    "estCost": "¥45",
+    "transitTip": "90m private car north from Shuhe.",
+    "halalHint": false,
+    "coords": [
+      100.1172,
+      27.1856
+    ],
+    "image": "/itinerary/images/venues/yunnan/upper-tiger-leaping-gorge/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/upper-tiger-leaping-gorge/01.webp",
+      "/itinerary/images/venues/yunnan/upper-tiger-leaping-gorge/02.webp",
+      "/itinerary/images/venues/yunnan/upper-tiger-leaping-gorge/03.webp",
+      "/itinerary/images/venues/yunnan/upper-tiger-leaping-gorge/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-halfway-balcony",
+    "name": "Halfway Guesthouse Shuangshuang Balcony",
+    "chineseName": "中途客栈·爽死你阳台",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Tiger Leaping Gorge",
+    "note": "Famous cliff-edge wooden deck facing Jade Dragon snow wall; open by road along canyon drive.",
+    "bestTime": "12:00–15:00",
+    "estCost": "~¥40–80",
+    "transitTip": "45m cliff-road drive past Upper Gorge (watch Dashengou rockfall signs).",
+    "halalHint": false,
+    "coords": [
+      100.1325,
+      27.2185
+    ],
+    "image": "/itinerary/images/venues/yunnan/halfway-shuangshuang-balcony/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/halfway-shuangshuang-balcony/01.webp",
+      "/itinerary/images/venues/yunnan/halfway-shuangshuang-balcony/02.webp",
+      "/itinerary/images/venues/yunnan/halfway-shuangshuang-balcony/03.webp",
+      "/itinerary/images/venues/yunnan/halfway-shuangshuang-balcony/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-qiya-moye-cafe",
+    "name": "Qiya Cafe & MoYe Cliff Terrace",
+    "chineseName": "奇岩咖啡 / 牧野悬崖露台",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Hetaoyuan / TLG",
+    "note": "About 350m walk from Jijing Xilu Bieyuan; sunny afternoon canyon coffee and cliff viewpoints.",
+    "bestTime": "15:00–17:30",
+    "estCost": "~¥40–85",
+    "transitTip": "6m walk (~350m) from Jijing Xilu Bieyuan.",
+    "halalHint": false,
+    "coords": [
+      100.1412,
+      27.2255
+    ],
+    "image": "/itinerary/images/venues/yunnan/qiya-moye-cliff-cafe/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/qiya-moye-cliff-cafe/01.webp",
+      "/itinerary/images/venues/yunnan/qiya-moye-cliff-cafe/02.webp",
+      "/itinerary/images/venues/yunnan/qiya-moye-cliff-cafe/03.webp",
+      "/itinerary/images/venues/yunnan/qiya-moye-cliff-cafe/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-yingjianglou-majia",
+    "name": "Yingjianglou Halal & Majia Xiaochu",
+    "chineseName": "映江楼清真 / 马家小厨",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Shuncheng / Kunming",
+    "note": "Classic Kunming Hui halal dining steps from Atour X: braised beef noodles, small-pot beef rice noodles, crispy beef jerky.",
+    "bestTime": "18:00–21:30",
+    "estCost": "~¥40–90",
+    "transitTip": "5m walk south from Atour X Wuyi Rd.",
+    "halalHint": true,
+    "coords": [
+      102.707,
+      25.0372
+    ],
+    "image": "/itinerary/images/venues/yunnan/yingjianglou-majia-kunming/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/yingjianglou-majia-kunming/01.webp",
+      "/itinerary/images/venues/yunnan/yingjianglou-majia-kunming/02.webp",
+      "/itinerary/images/venues/yunnan/yingjianglou-majia-kunming/03.webp",
+      "/itinerary/images/venues/yunnan/yingjianglou-majia-kunming/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-shuncheng-dumplings-yunxiangzhai",
+    "name": "Shuncheng Old Dumplings & Yunxiangzhai Halal Pastries",
+    "chineseName": "顺城老锅贴 / 云香斋清真糕点",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Shuncheng / Kunming",
+    "note": "Pan-fried halal beef potstickers and lard-free Yunnan halal rose cakes right off Shuncheng St.",
+    "bestTime": "11:00–21:00",
+    "estCost": "~¥20–60",
+    "transitTip": "5m walk from Atour X Wuyi Rd.",
+    "halalHint": true,
+    "coords": [
+      102.7076,
+      25.0365
+    ],
+    "image": "/itinerary/images/venues/yunnan/shuncheng-dumplings-yunxiangzhai/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/shuncheng-dumplings-yunxiangzhai/01.webp",
+      "/itinerary/images/venues/yunnan/shuncheng-dumplings-yunxiangzhai/02.webp",
+      "/itinerary/images/venues/yunnan/shuncheng-dumplings-yunxiangzhai/03.webp",
+      "/itinerary/images/venues/yunnan/shuncheng-dumplings-yunxiangzhai/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-wenlin-wenhua-alley",
+    "name": "Wenlin Street & Wenhua Alley",
+    "chineseName": "文林街 / 文化巷",
+    "regionId": "yunnan",
+    "category": "cafe",
+    "neighborhood": "Green Lake / Kunming",
+    "note": "Plane-tree indie coffee strip, Rubber Bookstore (橡皮书店), Tianjundian Lane graffiti wall and vintage shops beside Green Lake.",
+    "bestTime": "08:30–20:00",
+    "estCost": "Free to browse (coffee ~¥30–50)",
+    "transitTip": "West gate of Green Lake Park; 10m DiDi from Atour X.",
+    "halalHint": false,
+    "coords": [
+      102.7002,
+      25.0518
+    ],
+    "image": "/itinerary/images/venues/yunnan/wenlin-street-wenhua-alley/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/wenlin-street-wenhua-alley/01.webp",
+      "/itinerary/images/venues/yunnan/wenlin-street-wenhua-alley/02.webp",
+      "/itinerary/images/venues/yunnan/wenlin-street-wenhua-alley/03.webp",
+      "/itinerary/images/venues/yunnan/wenlin-street-wenhua-alley/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
+  },
+  {
+    "id": "yn-spot-nanqiang-night-market",
+    "name": "Nanqiang Street Night Market",
+    "chineseName": "南强街巷",
+    "regionId": "yunnan",
+    "category": "food",
+    "neighborhood": "Wuhua / Kunming",
+    "note": "Historic pedestrian lantern lane 8m walk from Shuncheng; confirm no pork or lard at individual stalls.",
+    "bestTime": "18:30–22:30",
+    "estCost": "Free entry (~¥30–80 snacks)",
+    "transitTip": "8m walk east from Shuncheng Halal St.",
+    "halalHint": false,
+    "coords": [
+      102.7128,
+      25.0355
+    ],
+    "image": "/itinerary/images/venues/yunnan/nanqiang-night-market/01.webp",
+    "images": [
+      "/itinerary/images/venues/yunnan/nanqiang-night-market/01.webp",
+      "/itinerary/images/venues/yunnan/nanqiang-night-market/02.webp",
+      "/itinerary/images/venues/yunnan/nanqiang-night-market/03.webp",
+      "/itinerary/images/venues/yunnan/nanqiang-night-market/04.webp"
+    ],
+    "imageStatus": "seeded",
+    "sourceUrl": "",
+    "sourcePlatform": "other",
+    "createdAt": "2026-12-26T04:30:00.000Z"
   }
 ]

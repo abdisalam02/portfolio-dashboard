@@ -10,7 +10,7 @@ const VENUES_PATH = path.join(__dirname, "spot-venues.json");
 const STAGING_ROOT = path.join(REPO_ROOT, ".image-staging");
 const SELECTIONS_PATH = path.join(REPO_ROOT, "image-selections.json");
 
-const VALID_CITIES = new Set(["chengdu", "chongqing"]);
+const VALID_CITIES = new Set(["chengdu", "chongqing", "yunnan"]);
 const SLUG_RE = /^[a-z0-9-]+$/;
 const SAFE_FILE_RE = /^[a-zA-Z0-9._-]+\.(jpe?g|png|webp|avif|gif)$/i;
 const MAX_BODY_BYTES = 10 * 1024 * 1024;
@@ -67,10 +67,10 @@ function loadVenueRegistry() {
 
 function loadSelectionsFile() {
   const raw = readJsonSafe(SELECTIONS_PATH, null);
-  const empty = { version: 1, updatedAt: null, selections: { chengdu: {}, chongqing: {} } };
+  const empty = { version: 1, updatedAt: null, selections: { chengdu: {}, chongqing: {}, yunnan: {} } };
   if (!raw || typeof raw !== "object") return empty;
   const src = raw.selections && typeof raw.selections === "object" ? raw.selections : raw;
-  const normalized = { chengdu: {}, chongqing: {} };
+  const normalized = { chengdu: {}, chongqing: {}, yunnan: {} };
   for (const city of VALID_CITIES) {
     const cityObj = src[city];
     if (cityObj && typeof cityObj === "object" && !Array.isArray(cityObj)) {
@@ -130,6 +130,7 @@ function buildCitySummary(venues, selectionsStore) {
   const summary = {
     chengdu: { total: 0, staged: 0, selected: 0, complete: 0, mandatory: 0 },
     chongqing: { total: 0, staged: 0, selected: 0, complete: 0, mandatory: 0 },
+    yunnan: { total: 0, staged: 0, selected: 0, complete: 0, mandatory: 0 },
   };
   for (const v of venues) {
     if (!VALID_CITIES.has(v.city)) continue;
@@ -350,6 +351,7 @@ function sanitizeIncomingSelections(payload) {
     selections: {
       chengdu: payload.replaceCity === "chengdu" ? {} : { ...current.selections.chengdu },
       chongqing: payload.replaceCity === "chongqing" ? {} : { ...current.selections.chongqing },
+      yunnan: payload.replaceCity === "yunnan" ? {} : { ...current.selections.yunnan },
     },
   };
 
@@ -433,7 +435,7 @@ function buildExportPayload() {
   }
   const registry = loadVenueRegistry();
   const now = new Date().toISOString();
-  const out = { version: 1, updatedAt: now, selections: { chengdu: {}, chongqing: {} } };
+  const out = { version: 1, updatedAt: now, selections: { chengdu: {}, chongqing: {}, yunnan: {} } };
   for (const v of registry.venues) {
     if (!VALID_CITIES.has(v.city)) continue;
     const staged = loadStagedVenue(v.city, v.slug);
@@ -482,7 +484,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && pathname === "/api/venues") {
       const city = (reqUrl.searchParams.get("city") || "chengdu").toLowerCase();
       if (!VALID_CITIES.has(city)) {
-        sendError(res, 400, "Invalid city parameter (use chengdu or chongqing)");
+        sendError(res, 400, "Invalid city parameter (use chengdu, chongqing, or yunnan)");
         return;
       }
       sendJson(res, 200, buildVenuesResponse(city));

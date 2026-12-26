@@ -43,6 +43,9 @@ const BLOCKED_DOMAIN_SUBSTRINGS = [
   "vcimg",
   "vcg.com",
   "58pic",
+  "588ku",
+  "699pic",
+  "huitu",
   "nipic",
   "istockphoto",
   "dreamstime",
@@ -126,8 +129,8 @@ function parseArgs(argv) {
     }
   }
 
-  if (!["chengdu", "chongqing", "all"].includes(args.city)) {
-    throw new Error(`Invalid --city=${args.city}. Expected chengdu, chongqing, or all.`);
+  if (!["chengdu", "chongqing", "yunnan", "all"].includes(args.city)) {
+    throw new Error(`Invalid --city=${args.city}. Expected chengdu, chongqing, yunnan, or all.`);
   }
   return args;
 }
@@ -307,6 +310,10 @@ const CITY_SELF_TOKENS = {
     ascii: /\b(?:chongqing|jiefangbei|hongyadong|ciqikou|liziba|guanyinqiao|shibati|shancheng|nanshan|eling|yuzhong|beicang|daijia|kuixinglou|xiahaoli|longmenhao|wulong|testbed)\b/i,
     cjk: ["重庆", "山城", "渝中", "南岸", "江北", "渝北", "沙坪坝", "解放碑", "洪崖洞", "磁器口", "李子坝", "观音桥", "十八梯", "南山", "鹅岭", "北仓", "戴家巷", "魁星楼", "下浩里", "龙门浩", "武隆", "大坪"],
   },
+  yunnan: {
+    ascii: /\b(?:yunnan|lijiang|shuhe|baisha|dayan|jade\s*dragon|yulong|spruce\s*meadow|blue\s*moon|gan\s*haizi|ganhaizi|impression\s*lijiang|black\s*dragon|tiger\s*leaping|tlg|hutiaoxia|halfway|tea\s*horse|shangri[\s-]*la|kunming|shuncheng|wuyi|green\s*lake|nanqiang|dounan|lijiang\s*old\s*town)\b/i,
+    cjk: ["云南", "雲南", "丽江", "麗江", "束河", "白沙", "大研", "玉龙雪山", "玉龍雪山", "玉龙", "云杉坪", "雲杉坪", "蓝月谷", "藍月谷", "甘海子", "印象丽江", "印象麗江", "黑龙潭", "黑龍潭", "虎跳峡", "虎跳峽", "茶马", "茶馬", "中虎跳", "上虎跳", "香格里拉", "昆明", "顺城", "順城", "五一路", "翠湖", "南强", "南強", "斗南", "古城"],
+  },
 };
 
 const CITY_CONFLICTS = {
@@ -318,10 +325,14 @@ const CITY_CONFLICTS = {
     ascii: /\b(?:beijing|shanghai|panjiayuan|guangzhou|shenzhen|hangzhou|xi'?an|chengdu|suzhou|nanjing|wuhan|tianjin|changsha|kunming|lijiang|dali|hong\s*kong|taipei|tianfu|chunxi|kuanzhai|taikoo\s*li|jinli|dujiangyan|dongjiao)\b/i,
     cjk: ["北京", "上海", "广州", "深圳", "杭州", "西安", "成都", "南京", "苏州", "武汉", "天津", "长沙", "昆明", "丽江", "大理", "香港", "台北", "潘家园", "天府", "春熙路", "太古里", "宽窄", "锦里", "都江堰", "东郊记忆", "武侯祠", "大慈寺"],
   },
+  yunnan: {
+    ascii: /\b(?:chengdu|chongqing|beijing|panjiayuan|shanghai|guangzhou|shenzhen|hangzhou|xi'?an|wuhan|guilin|nanjing|dali)\b/i,
+    cjk: ["成都", "重庆", "北京", "潘家园", "上海", "广州", "深圳", "杭州", "西安", "武汉", "桂林", "南京", "大理"],
+  },
 };
 
 const GENERIC_EN_TOKENS = new Set([
-  "chengdu", "chongqing", "street", "temple", "market", "park", "hotel", "house", "road", "lane",
+  "chengdu", "chongqing", "yunnan", "street", "temple", "market", "park", "hotel", "house", "road", "lane",
   "store", "shop", "optical", "glasses", "beef", "noodle", "noodles", "coffee", "cafe", "tea",
   "garden", "bridge", "night", "vintage", "boutique", "restaurant", "roastery", "bakery", "museum",
   "tower", "square", "plaza", "mall", "center", "centre", "village", "alley", "town", "covered",
@@ -352,9 +363,18 @@ function analyzeVenueRelevance(title, venue) {
     .filter((t) => t.length >= 4 && !GENERIC_EN_TOKENS.has(t));
   const hasEnMatch = enTokens.some((t) => titleLower.includes(t));
 
-  const hitsConflict = Boolean(
+  let hitsConflict = Boolean(
     conf && (conf.ascii.test(safeTitle) || conf.cjk.some((w) => safeTitle.includes(w)))
   );
+  if (hitsConflict && venue.city === "yunnan") {
+    const venueCtx = [venue.nameEn || "", venue.nameZh || "", ...(venue.queries || [])].join(" ");
+    const venueMentionsDali = /\bdali\b|大理/i.test(venueCtx);
+    if (venueMentionsDali) {
+      const noDaliAscii = /\b(?:chengdu|chongqing|beijing|panjiayuan|shanghai|guangzhou|shenzhen|hangzhou|xi'?an|wuhan|guilin|nanjing)\b/i;
+      const noDaliCjk = ["成都", "重庆", "北京", "潘家园", "上海", "广州", "深圳", "杭州", "西安", "武汉", "桂林", "南京"];
+      hitsConflict = noDaliAscii.test(safeTitle) || noDaliCjk.some((w) => safeTitle.includes(w));
+    }
+  }
   const hasWrongCity = hitsConflict && !hasCity && !hasZhMatch;
   const cityVerified = !hasWrongCity && (hasCity || hasZhMatch || hasEnMatch);
 
@@ -693,10 +713,16 @@ async function fetchVenue(venue, apiKey, args, globalStats) {
   if (queries.length < 3) {
     throw new Error(`Venue ${venue.city}/${venue.slug} must have 3 queries.`);
   }
-  // Always guarantee the city name is present in the English query
-  const cityLabel = venue.city === "chongqing" ? "Chongqing" : "Chengdu";
-  const cityCjk = venue.city === "chongqing" ? "重庆" : "成都";
-  if (!new RegExp(`${cityLabel}|${cityCjk}`, "i").test(queries[2])) {
+  // Always guarantee the city/region name is present in the English query
+  const cityLabel =
+    venue.city === "chongqing" ? "Chongqing" : venue.city === "yunnan" ? "Yunnan" : "Chengdu";
+  const enCityCheck =
+    venue.city === "chongqing"
+      ? /chongqing|重庆/i
+      : venue.city === "yunnan"
+        ? /yunnan|lijiang|shuhe|baisha|kunming|tiger\s*leaping|jade\s*dragon|shangri[\s-]*la|云南|丽江|束河|白沙|昆明|虎跳峡|玉龙|香格里拉/i
+        : /chengdu|成都/i;
+  if (!enCityCheck.test(queries[2])) {
     queries[2] = `${queries[2]} ${cityLabel}`.trim();
   }
 

@@ -15,7 +15,14 @@
     "d6-s1",
     "d6-s2",
     "d6-s6",
-    "d7-s5"
+    "d7-s5",
+    "d9-s1",
+    "d10-s1",
+    "d11-s2",
+    "d11-s3",
+    "d12-s2",
+    "d12-s3",
+    "d12-s4"
   ],
   "mandatoryReplaceFiles": [
     "/itinerary/images/gen-1949-theatre.jpg",
@@ -27,7 +34,8 @@
     "/itinerary/images/gen-wadingding-cafe.jpg",
     "/itinerary/images/chengdu-global-centre.jpg",
     "/itinerary/images/chengdu-dujiangyan-2.jpg",
-    "/itinerary/images/chongqing-wulong-bridges.jpg"
+    "/itinerary/images/chongqing-wulong-bridges.jpg",
+    "/itinerary/images/yunnan-jade-2.jpg"
   ],
   "venues": [
     {
@@ -4049,6 +4057,1238 @@
           "source": "saved",
           "id": "cq-spot-daijia-vintage",
           "title": "Daijia Alley & 3RE CLOSET Vintage"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "yunmiao-yijing-retreat",
+      "group": "core",
+      "dayRef": "Hotel / Day 9",
+      "order": 910,
+      "nameEn": "Yunmiao | Yijing Nebula Retreat (Shuhe)",
+      "nameZh": "云渺·逸境雪山观景民宿（束河古镇店）",
+      "area": "50m SE of Hongfa Temple, Shuhe, Lijiang",
+      "category": "stay",
+      "shotRoles": [
+        "Hongfa Temple Lane / Arrival",
+        "Timber Naxi Courtyard & Room",
+        "Jade Dragon Snow Peak Terrace View",
+        "Luggage Cart & Evening Calm"
+      ],
+      "queries": [
+        "丽江 束河古镇 雪山观景民宿 门头 外观",
+        "丽江 束河古镇 雪山观景民宿 环境 实拍",
+        "Yunmiao Yijing Retreat Shuhe Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-lijiang-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-shuhe-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-shuhe.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-yunnan-1",
+          "title": "Yunmiao | Yijing Nebula Retreat Snow Mountain View Homestay",
+          "hotelName": "Yunmiao | Yijing Nebula Retreat Snow Mountain View Homestay"
+        },
+        {
+          "source": "step",
+          "id": "d9-s7",
+          "title": "Afternoon Recovery & Confirm TLG Private Driver",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "jijing-xilu-bieyuan",
+      "group": "core",
+      "dayRef": "Hotel / Day 10",
+      "order": 920,
+      "nameEn": "Jijing Xilu Bieyuan (Starry Canyon Homestay)",
+      "nameZh": "极景西麓别院(虎跳峡店)",
+      "area": "No. 22 Hetaoyuan Village Group 1, Tiger Leaping Gorge",
+      "category": "stay",
+      "shotRoles": [
+        "Hetaoyuan Approach / Gate",
+        "Floor-to-Ceiling Canyon Window Room",
+        "Sunrise & Starlit Balcony Deck",
+        "Homestay Courtyard & Dining"
+      ],
+      "queries": [
+        "虎跳峡 极景西麓别院 民宿 门头 外观",
+        "虎跳峡 极景西麓别院 民宿 环境 实拍",
+        "Jijing Xilu Bieyuan Tiger Leaping Gorge"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-yunnan-2",
+          "title": "Jijing Xilu Bieyuan (Starry Canyon Homestay)",
+          "hotelName": "Jijing Xilu Bieyuan (Starry Canyon Homestay)"
+        },
+        {
+          "source": "step",
+          "id": "d10-s4",
+          "title": "Check-In at Jijing Xilu Bieyuan",
+          "dayNumber": 10
+        },
+        {
+          "source": "step",
+          "id": "d11-s1",
+          "title": "Starry Canyon Balcony Sunrise & Breakfast",
+          "dayNumber": 11
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "atour-x-kunming-wuyi",
+      "group": "core",
+      "dayRef": "Hotel / Day 11",
+      "order": 930,
+      "nameEn": "Atour X Hotel Kunming Old Street Wuyi Rd",
+      "nameZh": "亚朵X酒店(昆明老街五一路店)",
+      "area": "No. 96 Dongfeng West Rd, Wuhua, Kunming",
+      "category": "stay",
+      "shotRoles": [
+        "Side Building Entrance / Sign",
+        "Reading Lounge Lobby",
+        "Modern Guest Room Interior",
+        "24h Free Self-Service Laundry"
+      ],
+      "queries": [
+        "昆明 亚朵X酒店 老街五一路店 门头 外观",
+        "昆明 亚朵X酒店 老街五一路店 环境 实拍",
+        "Atour X Hotel Kunming Old Street Wuyi Road"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "fix-kunming-greenlake.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "fix-kunming-oldstreet.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-lijiang-2.jpg: mismatched Lijiang image on Kunming spot"
+      ],
+      "aliases": [
+        {
+          "source": "hotel",
+          "id": "hotel-yunnan-3",
+          "title": "Atour X Hotel Kunming Old Street Wuyi Road",
+          "hotelName": "Atour X Hotel Kunming Old Street Wuyi Road"
+        },
+        {
+          "source": "step",
+          "id": "d11-s4",
+          "title": "Check-In & Free Laundry Reset (Atour X Wuyi Road)",
+          "dayNumber": 11
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "shuhe-ancient-town",
+      "group": "core",
+      "dayRef": "Day 8",
+      "order": 1010,
+      "nameEn": "Shuhe Ancient Town Cobble Lanes",
+      "nameZh": "束河古镇",
+      "area": "Shuhe, Gucheng District, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Qinglong Stone Bridge & Canals",
+        "Sifang Listening Sound Square",
+        "Morning Naxi Timber Eaves",
+        "Quiet Stream-Side Teahouse Chairs"
+      ],
+      "queries": [
+        "丽江 束河古镇 青龙桥 门头 外观",
+        "丽江 束河古镇 青龙桥 环境 实拍",
+        "Shuhe Ancient Town Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-shuhe-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-shuhe-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-shuhe.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d8-s1",
+          "title": "Slow Morning & Altitude Acclimatization in Shuhe Ancient Town",
+          "dayNumber": 8
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "shuhe-xinyuege-halal",
+      "group": "core",
+      "dayRef": "Day 8",
+      "order": 1020,
+      "nameEn": "Shuhe Xinyuege Halal Restaurant",
+      "nameZh": "束河新月阁清真饭店",
+      "area": "Shuhe Ancient Town, Lijiang",
+      "category": "food",
+      "shotRoles": [
+        "Green 清真 Storefront",
+        "Timber Courtyard Dining Room",
+        "Copper-Pot Highland Yak-Beef Hotpot",
+        "Wild Mushroom Chicken Broth Pot"
+      ],
+      "queries": [
+        "丽江 束河古镇 清真 牦牛肉火锅 门头 环境",
+        "丽江 束河古镇 清真 牦牛肉火锅 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shuhe Xinyuege Halal yak beef hotpot Lijiang restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-food-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-food-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-mushroom-hotpot.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d8-s2",
+          "title": "Shuhe Halal Yak-Beef or Wild Mushroom Lunch",
+          "dayNumber": 8
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-shuhe-xinyuege-halal",
+          "title": "Shuhe Xinyuege Halal Restaurant"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "baisha-rooftop-cafes",
+      "group": "core",
+      "dayRef": "Day 8",
+      "order": 1030,
+      "nameEn": "Baisha Ancient Town & Snow-Peak Cafes",
+      "nameZh": "白沙古镇 / 云起天台咖啡",
+      "area": "Baisha, Lijiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Baisha Village Lane & Gate",
+        "2F Wooden Rooftop Deck",
+        "Jade Dragon Peak Over Terracotta Roofs",
+        "Pour-Over Coffee on Sunlit Rail"
+      ],
+      "queries": [
+        "丽江 白沙古镇 雪山 咖啡 门头 外观",
+        "丽江 白沙古镇 雪山 咖啡 环境 实拍",
+        "Baisha Ancient Town rooftop cafe Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-shuhe-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-shuhe-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d8-s3",
+          "title": "Snow-Peak Rooftop Coffee (Baisha Ancient Town or Shuhe)",
+          "dayNumber": 8
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-baisha-ancient-town",
+          "title": "Baisha Ancient Town"
+        },
+        {
+          "source": "backup",
+          "id": "d9-b1",
+          "title": "Wind Closure Backup: Blue Moon Valley + Baisha Ancient Town",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "lijiang-old-town-lion-hill",
+      "group": "core",
+      "dayRef": "Day 8",
+      "order": 1040,
+      "nameEn": "Lijiang Old Town (Dayan) & Lion Hill Dusk",
+      "nameZh": "丽江古城 / 大研古镇 / 狮子山",
+      "area": "Dayan Old Town, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Lion Hill Blue-Hour Roof Panorama",
+        "Lantern-Lit Canal Bridges",
+        "Waterwheel & Old Town Gate",
+        "Roasted Milk Fan / Rose Pastry"
+      ],
+      "queries": [
+        "丽江古城 狮子山 夜景 门头 外观",
+        "丽江古城 狮子山 夜景 环境 实拍",
+        "Lijiang Old Town Dayan Lion Hill night"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-lijiang-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-lijiang-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-lijiang-oldtown.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d8-s4",
+          "title": "Lijiang Old Town (Dayan) Lanterns & Lion Hill Dusk",
+          "dayNumber": 8
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "rizhao-jinshan-sunrise",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1120,
+      "nameEn": "Golden Mountain Sunrise (Rizhao Jinshan)",
+      "nameZh": "玉龙雪山 日照金山 甘海子",
+      "area": "Gan Haizi / Dongba Valley, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "08:00 Pink-Gold Peak Alpenglow",
+        "Gan Haizi Wide Meadow Horizon",
+        "Dongba Valley Reflection View",
+        "Pre-Dawn Crisp Winter Sky"
+      ],
+      "queries": [
+        "丽江 玉龙雪山 日照金山 甘海子 门头 外观",
+        "丽江 玉龙雪山 日照金山 甘海子 环境 实拍",
+        "Jade Dragon Snow Mountain sunrise Rizhao Jinshan Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-jade-2.jpg: under 600px tall (1280x576)",
+        "yunnan-jade-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-jade-dragon.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s2",
+          "title": "Golden Mountain Sunrise (Rizhao Jinshan)",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "jade-dragon-spruce-meadow",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1130,
+      "nameEn": "Jade Dragon Spruce Meadow (3,240m)",
+      "nameZh": "玉龙雪山云杉坪索道",
+      "area": "Jade Dragon Snow Mountain, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Cable Car Ascent Approach",
+        "Snow-Dusted Spruce Forest Boardwalk",
+        "Alpine Meadow Facing Glacier Wall",
+        "Winter Wooden Viewing Deck"
+      ],
+      "queries": [
+        "丽江 玉龙雪山 云杉坪 栈道 门头 外观",
+        "丽江 玉龙雪山 云杉坪 栈道 环境 实拍",
+        "Jade Dragon Spruce Meadow Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-impression-lijiang.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-jade-2.jpg: under 600px tall (1280x576)",
+        "yunnan-jade-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s3",
+          "title": "Jade Dragon Spruce Meadow Cable Car (3,240m)",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "blue-moon-valley",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1140,
+      "nameEn": "Blue Moon Valley Terraced Lakes",
+      "nameZh": "丽江 蓝月谷",
+      "area": "Jade Dragon Snow Mountain, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Turquoise Terraced Lake Wide",
+        "White Water Travertine Falls",
+        "Snow Peak Reflected in River",
+        "Walkway Along Glacial Pools"
+      ],
+      "queries": [
+        "丽江 蓝月谷 门头 外观",
+        "丽江 蓝月谷 环境 实拍",
+        "Blue Moon Valley Jade Dragon Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-blue-moon.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-bluemoon-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-hero.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s4",
+          "title": "Blue Moon Valley",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "gan-haizi-snow-kitchen",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1150,
+      "nameEn": "Gan Haizi Visitor Center & Snow Kitchen",
+      "nameZh": "玉龙雪山 甘海子 雪厨",
+      "area": "Gan Haizi, Lijiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Gan Haizi Plaza & Peak Backdrop",
+        "Warm Dining Hall / Coffee Area",
+        "Hot Noodles / Rest Counter",
+        "Outdoor Theatre Walk Context"
+      ],
+      "queries": [
+        "丽江 玉龙雪山 甘海子 游客中心 雪厨 门头 外观",
+        "丽江 玉龙雪山 甘海子 游客中心 雪厨 环境 实拍",
+        "Gan Haizi Snow Kitchen Jade Dragon Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-mushroom-hotpot.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s5",
+          "title": "Lunch & Warm Rest at Gan Haizi",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "impression-lijiang-show",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1160,
+      "nameEn": "Impression Lijiang Outdoor Show",
+      "nameZh": "印象丽江 演出",
+      "area": "Gan Haizi Amphitheater, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Sandstone Amphitheater Entrance",
+        "Crimson Performers vs Snow Peak",
+        "Highland Horse & Drum Chorus",
+        "3,100m Sunlit Audience Seating"
+      ],
+      "queries": [
+        "丽江 印象丽江 实景演出 门头 外观",
+        "丽江 印象丽江 实景演出 环境 实拍",
+        "Impression Lijiang outdoor show Jade Dragon"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-impression-lijiang.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-jade-2.jpg: under 600px tall (1280x576)",
+        "yunnan-jade-dragon.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s6",
+          "title": "Impression Lijiang Outdoor Show",
+          "dayNumber": 9
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "yixingyuan-halal-shuhe",
+      "group": "core",
+      "dayRef": "Day 9",
+      "order": 1180,
+      "nameEn": "Yixingyuan Halal Restaurant (Shuhe)",
+      "nameZh": "一兴园清真餐厅",
+      "area": "Shuhe Ancient Town, Lijiang",
+      "category": "food",
+      "shotRoles": [
+        "清真 Storefront in Shuhe",
+        "Cozy Timber Interior",
+        "Halal Beef / Lamb Hotpot",
+        "Pineapple Beef / Side Dishes"
+      ],
+      "queries": [
+        "丽江 束河 一兴园清真 门头 环境",
+        "丽江 束河 一兴园清真 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shuhe halal beef restaurant Lijiang restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chengdu-halal-lamb.jpg: legacy Chengdu file reused on Yunnan spot",
+        "yunnan-food-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d9-s8",
+          "title": "Walkable Shuhe Halal Dinner (Yixingyuan / Xinyuege / Fuxian)",
+          "dayNumber": 9
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-yixingyuan-halal",
+          "title": "Yixingyuan Halal Restaurant"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "upper-tiger-leaping-gorge",
+      "group": "core",
+      "dayRef": "Day 10",
+      "order": 1220,
+      "nameEn": "Upper Tiger Leaping Gorge Scenic Area",
+      "nameZh": "上虎跳峡景区",
+      "area": "Tiger Leaping Gorge, Yunnan",
+      "category": "sight",
+      "shotRoles": [
+        "Scenic Gate / Boardwalk Entry",
+        "Lower Canyon Viewing Deck",
+        "Jinsha Rapids & Tiger Leaping Rock",
+        "Snow Peaks Above Gorge Walls"
+      ],
+      "queries": [
+        "云南 上虎跳峡景区 虎跳石 门头 外观",
+        "云南 上虎跳峡景区 虎跳石 环境 实拍",
+        "Upper Tiger Leaping Gorge scenic area Yunnan"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg-3.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d10-s2",
+          "title": "Upper Tiger Leaping Gorge Scenic Boardwalk",
+          "dayNumber": 10
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-upper-tiger-leaping-gorge",
+          "title": "Upper Tiger Leaping Gorge"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "halfway-shuangshuang-balcony",
+      "group": "core",
+      "dayRef": "Day 10",
+      "order": 1230,
+      "nameEn": "Halfway Guesthouse Shuangshuang Balcony",
+      "nameZh": "虎跳峡 中途客栈 爽死你阳台",
+      "area": "Tiger Leaping Gorge Cliff Road, Yunnan",
+      "category": "cafe",
+      "shotRoles": [
+        "Road-Level Village Courtyard",
+        "Timber Cliff-Edge Balcony Deck",
+        "Jade Dragon Snow Wall View",
+        "Hot Coffee & Noodle Lunch Rail"
+      ],
+      "queries": [
+        "虎跳峡 中途客栈 爽死你阳台 门头 外观",
+        "虎跳峡 中途客栈 爽死你阳台 环境 实拍",
+        "Halfway Guesthouse balcony Tiger Leaping Gorge Yunnan"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d10-s3",
+          "title": "Halfway Balcony Lunch & Canyon View",
+          "dayNumber": 10
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-halfway-balcony",
+          "title": "Halfway Guesthouse Shuangshuang Balcony"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "qiya-moye-cliff-cafe",
+      "group": "core",
+      "dayRef": "Day 10",
+      "order": 1250,
+      "nameEn": "Qiya Cafe & MoYe Cliff Terrace",
+      "nameZh": "虎跳峡 奇岩咖啡 牧野悬崖",
+      "area": "Hetaoyuan Village, Tiger Leaping Gorge",
+      "category": "cafe",
+      "shotRoles": [
+        "Stone-Village Walk Approach",
+        "Cantilevered Cliff Terrace Deck",
+        "Coffee Framed by Snow Peaks",
+        "Golden 15:30 Canyon Light"
+      ],
+      "queries": [
+        "虎跳峡 奇岩咖啡 牧野 门头 外观",
+        "虎跳峡 奇岩咖啡 牧野 环境 实拍",
+        "Qiya Cafe MoYe cliff terrace Tiger Leaping Gorge Yunnan"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-tlg-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d10-s5",
+          "title": "Qiya Cafe & MoYe Cliff Terrace Slow Chill",
+          "dayNumber": 10
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-qiya-moye-cafe",
+          "title": "Qiya Cafe & MoYe Cliff Terrace"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "tlg-homestay-canyon-dinner",
+      "group": "core",
+      "dayRef": "Day 10",
+      "order": 1260,
+      "nameEn": "Hetaoyuan Canyon Sunset & Homestay Dinner",
+      "nameZh": "虎跳峡 峡谷日落 星空 晚餐",
+      "area": "Hetaoyuan Village, Tiger Leaping Gorge",
+      "category": "food",
+      "shotRoles": [
+        "Evening Terrace & Alpenglow",
+        "Homestay Warm Dining Room",
+        "Highland Chicken Pot / Beef Stir-Fry",
+        "Starry Dark Canyon Night Sky"
+      ],
+      "queries": [
+        "虎跳峡 峡谷 日落 星空 客栈 门头 环境",
+        "虎跳峡 峡谷 日落 星空 客栈 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Tiger Leaping Gorge sunset stars homestay dinner Yunnan restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-food-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d10-s6",
+          "title": "Canyon Sunset, Stargazing & Homestay Dinner",
+          "dayNumber": 10
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "shuncheng-halal-street-kunming",
+      "group": "core",
+      "dayRef": "Day 11",
+      "order": 1350,
+      "nameEn": "Shuncheng Mosque Halal Street & Kunming Old St",
+      "nameZh": "昆明 顺城街 清真美食街 昆明老街",
+      "area": "Shuncheng / Wuhua, Kunming",
+      "category": "food",
+      "shotRoles": [
+        "Shuncheng Mosque & Alley Entry",
+        "Wine Cup Building / Old St Dusk",
+        "Braised Beef Noodles / Small-Pot Mixian",
+        "Evening Hui Street Lanterns"
+      ],
+      "queries": [
+        "昆明 顺城清真寺 顺城街 老街 门头 环境",
+        "昆明 顺城清真寺 顺城街 老街 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shuncheng Mosque halal street Kunming Old Street restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "chengdu-halal-lamb.jpg: legacy Chengdu file reused on Yunnan spot",
+        "yunnan-dali-oldtown-2.jpg: mismatched Dali image on Kunming spot",
+        "yunnan-mushroom-hotpot.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d11-s5",
+          "title": "Shuncheng Mosque Halal Street & Kunming Old Street Feast",
+          "dayNumber": 11
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "green-lake-park-kunming",
+      "group": "core",
+      "dayRef": "Day 12",
+      "order": 1410,
+      "nameEn": "Green Lake Park (Winter Seagulls)",
+      "nameZh": "昆明 翠湖公园 红嘴鸥",
+      "area": "Wuhua, Kunming",
+      "category": "sight",
+      "shotRoles": [
+        "Pavilion & Stone Bridge Wide",
+        "Red-Billed Gulls Over Water",
+        "Willow Promenade Morning Light",
+        "Locals & Winter Sun Context"
+      ],
+      "queries": [
+        "昆明 翠湖公园 红嘴鸥 门头 外观",
+        "昆明 翠湖公园 红嘴鸥 环境 实拍",
+        "Green Lake Park seagulls Kunming"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "fix-kunming-greenlake.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "fix-kunming-oldstreet.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "step",
+          "id": "d12-s1",
+          "title": "Green Lake Winter Seagulls & Wenlin St Coffee",
+          "dayNumber": 12
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "black-dragon-pool-park",
+      "group": "secondary",
+      "dayRef": "Day 8 Swap/Backup/Saved",
+      "order": 2010,
+      "nameEn": "Black Dragon Pool Park",
+      "nameZh": "丽江 黑龙潭公园",
+      "area": "Gucheng District, Lijiang",
+      "category": "sight",
+      "shotRoles": [
+        "Five-Arch Bridge & Deyue Pavilion",
+        "Jade Dragon Mirror Reflection",
+        "Cypress & Red Eaves Shoreline",
+        "Lakeside Morning Loop"
+      ],
+      "queries": [
+        "丽江 黑龙潭公园 玉龙雪山 倒影 门头 外观",
+        "丽江 黑龙潭公园 玉龙雪山 倒影 环境 实拍",
+        "Black Dragon Pool Park Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-hero.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d8-s4-swap-blackdragon",
+          "title": "Black Dragon Pool Park",
+          "dayNumber": 8,
+          "parentStepId": "d8-s4"
+        },
+        {
+          "source": "backup",
+          "id": "d8-b1",
+          "title": "Black Dragon Pool Park (Snow Reflection)",
+          "dayNumber": 8
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-black-dragon-pool",
+          "title": "Black Dragon Pool Park"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "weishan-halal-tongpiao-beef",
+      "group": "secondary",
+      "dayRef": "Day 8/9 Swap/Saved",
+      "order": 2020,
+      "nameEn": "Weishan Halal Tongpiao Beef",
+      "nameZh": "丽江 巍山清真铜瓢牛肉馆",
+      "area": "Lijiang Old Town Edge",
+      "category": "food",
+      "shotRoles": [
+        "Storefront & 清真 Sign",
+        "Bustling Local Dining Hall",
+        "Hammered Copper-Pot Beef Hotpot",
+        "Dry-Chili Dip & Flatbread"
+      ],
+      "queries": [
+        "丽江 巍山清真铜瓢牛肉 门头 环境",
+        "丽江 巍山清真铜瓢牛肉 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Weishan halal copper pot beef Lijiang restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-food-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "swap",
+          "id": "d8-s4-swap-weishan",
+          "title": "Weishan Halal Tongpiao Beef",
+          "dayNumber": 8,
+          "parentStepId": "d8-s4"
+        },
+        {
+          "source": "swap",
+          "id": "d9-s8-swap-weishan",
+          "title": "Weishan Halal Tongpiao Beef (Dayan)",
+          "dayNumber": 9,
+          "parentStepId": "d9-s8"
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-weishan-tongpiao-beef",
+          "title": "Weishan Halal Tongpiao Beef"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "baisha-qingzhenyuan-halal",
+      "group": "secondary",
+      "dayRef": "Day 8 Nearby/Saved",
+      "order": 2030,
+      "nameEn": "Baisha Qingzhenyuan Halal",
+      "nameZh": "丽江 白沙清真园",
+      "area": "Baisha Ancient Town, Lijiang",
+      "category": "food",
+      "shotRoles": [
+        "Baisha Village Storefront",
+        "Naxi Courtyard Dining Area",
+        "Highland Beef Stir-Fry / Soup",
+        "Table Tea & Condiments"
+      ],
+      "queries": [
+        "丽江 白沙古镇 清真牛肉馆 门头 环境",
+        "丽江 白沙古镇 清真牛肉馆 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Baisha halal beef restaurant Lijiang restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-food-2.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d8-s3-n1",
+          "title": "Baisha Qingzhenyuan Halal",
+          "dayNumber": 8,
+          "parentStepId": "d8-s3"
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-baisha-qingzhenyuan",
+          "title": "Baisha Qingzhenyuan Halal"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "shankaka-cafe-lion-hill",
+      "group": "secondary",
+      "dayRef": "Day 8 Nearby/Saved",
+      "order": 2040,
+      "nameEn": "Shankaka Cafe (Lion Hill)",
+      "nameZh": "丽江 山卡卡咖啡 狮子山",
+      "area": "Lion Hill, Dayan, Lijiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Hillside Cafe Entrance",
+        "Open Terrace Over Grey Roofs",
+        "Coffee / Dusk Panorama Seat",
+        "Lantern Light-On Transition"
+      ],
+      "queries": [
+        "丽江 狮子山 山卡卡咖啡 门头 外观",
+        "丽江 狮子山 山卡卡咖啡 环境 实拍",
+        "Shankaka Cafe Lion Hill Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-lijiang-2.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-lijiang-oldtown.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d8-s4-n1",
+          "title": "Shankaka Cafe (Lion Hill)",
+          "dayNumber": 8,
+          "parentStepId": "d8-s4"
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-shankaka-cafe",
+          "title": "Shankaka Cafe"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "yunqi-rooftop-cafe-baisha",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 2050,
+      "nameEn": "Yunqi Rooftop Cafe (Baisha)",
+      "nameZh": "丽江 白沙 云起天台咖啡",
+      "area": "Baisha Ancient Town, Lijiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Terrace View",
+        "Interior / Seating Vibe",
+        "Signature Coffee / View",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "丽江 白沙古镇 云起天台咖啡 门头 外观",
+        "丽江 白沙古镇 云起天台咖啡 环境 实拍",
+        "Yunqi Rooftop Cafe Baisha Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-shuhe-2.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "yn-spot-yunqi-rooftop-cafe",
+          "title": "Yunqi Rooftop Cafe"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "melet-cafe-baisha",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 2060,
+      "nameEn": "Melet Cafe (Baisha)",
+      "nameZh": "丽江 白沙 美乐咖啡",
+      "area": "Baisha Ancient Town, Lijiang",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Terrace View",
+        "Interior / Seating Vibe",
+        "Signature Coffee / View",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "丽江 白沙古镇 美乐咖啡 门头 外观",
+        "丽江 白沙古镇 美乐咖啡 环境 实拍",
+        "Melet Cafe Baisha Lijiang"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-shuhe-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "yn-spot-melet-cafe",
+          "title": "Melet Cafe"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "tea-horse-guesthouse-terrace",
+      "group": "secondary",
+      "dayRef": "Day 10 Nearby",
+      "order": 2110,
+      "nameEn": "Tea Horse Guesthouse Terrace",
+      "nameZh": "虎跳峡 茶马客栈观景台",
+      "area": "Tiger Leaping Gorge, Yunnan",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Terrace View",
+        "Interior / Seating Vibe",
+        "Signature Coffee / View",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "虎跳峡 茶马客栈 观景台 门头 外观",
+        "虎跳峡 茶马客栈 观景台 环境 实拍",
+        "Tea Horse Guesthouse Tiger Leaping Gorge Yunnan"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg-2.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d10-s3-n1",
+          "title": "Tea Horse Guesthouse Terrace",
+          "dayNumber": 10,
+          "parentStepId": "d10-s3"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "tlg-zero-stop-direct-drive",
+      "group": "secondary",
+      "dayRef": "Day 10 Backup",
+      "order": 2120,
+      "nameEn": "TLG Cliff Road Direct Drive",
+      "nameZh": "虎跳峡 悬崖公路",
+      "area": "Tiger Leaping Gorge, Yunnan",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Boardwalk / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "虎跳峡 悬崖公路 风景 门头 外观",
+        "虎跳峡 悬崖公路 风景 环境 实拍",
+        "Tiger Leaping Gorge scenic cliff road Yunnan"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-tlg.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d10-b1",
+          "title": "Zero-Stop Direct Drive to Halfway & Jijing Xilu",
+          "dayNumber": 10
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "yingjianglou-majia-kunming",
+      "group": "secondary",
+      "dayRef": "Saved",
+      "order": 2210,
+      "nameEn": "Yingjianglou Halal & Majia Xiaochu",
+      "nameZh": "昆明 顺城 映江楼清真 马家小厨",
+      "area": "Shuncheng, Kunming",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "昆明 顺城 映江楼清真 门头 环境",
+        "昆明 顺城 映江楼清真 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Yingjianglou halal Kunming restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-mushroom-hotpot.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "saved",
+          "id": "yn-spot-yingjianglou-majia",
+          "title": "Yingjianglou Halal & Majia Xiaochu"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "shuncheng-dumplings-yunxiangzhai",
+      "group": "secondary",
+      "dayRef": "Day 11 Nearby/Saved",
+      "order": 2220,
+      "nameEn": "Shuncheng Old Dumplings & Yunxiangzhai",
+      "nameZh": "昆明 顺城老锅贴 云香斋",
+      "area": "Shuncheng, Kunming",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "昆明 顺城老锅贴 云香斋 鲜花饼 门头 环境",
+        "昆明 顺城老锅贴 云香斋 鲜花饼 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Shuncheng dumplings halal rose cake Kunming restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-food-3.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d11-s5-n1",
+          "title": "Shuncheng Old Dumplings & Yunxiangzhai Pastries",
+          "dayNumber": 11,
+          "parentStepId": "d11-s5"
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-shuncheng-dumplings-yunxiangzhai",
+          "title": "Shuncheng Old Dumplings & Yunxiangzhai Halal Pastries"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "wenlin-street-wenhua-alley",
+      "group": "secondary",
+      "dayRef": "Day 11 Nearby/Saved",
+      "order": 2230,
+      "nameEn": "Wenlin Street & Wenhua Alley",
+      "nameZh": "昆明 文林街 文化巷",
+      "area": "Green Lake, Kunming",
+      "category": "cafe",
+      "shotRoles": [
+        "Entrance / Terrace View",
+        "Interior / Seating Vibe",
+        "Signature Coffee / View",
+        "Detail / Atmosphere"
+      ],
+      "queries": [
+        "昆明 文林街 文化巷 咖啡 门头 外观",
+        "昆明 文林街 文化巷 咖啡 环境 实拍",
+        "Wenlin Street Wenhua Alley cafe Kunming"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "fix-kunming-greenlake.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "fix-kunming-oldstreet.jpg: legacy flat jpg (<4 unique venue WebPs)"
+      ],
+      "aliases": [
+        {
+          "source": "nearby",
+          "id": "d11-s5-n2",
+          "title": "Wenlin Street & Wenhua Alley",
+          "dayNumber": 11,
+          "parentStepId": "d11-s5"
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-wenlin-wenhua-alley",
+          "title": "Wenlin Street & Wenhua Alley"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "nanqiang-night-market",
+      "group": "secondary",
+      "dayRef": "Day 11 Backup/Saved",
+      "order": 2240,
+      "nameEn": "Nanqiang Street Night Market",
+      "nameZh": "昆明 南强街巷",
+      "area": "Wuhua, Kunming",
+      "category": "food",
+      "shotRoles": [
+        "Entrance / Exterior",
+        "Interior / Dining Vibe",
+        "Signature Dish (No Pork)",
+        "Detail / Table Context"
+      ],
+      "queries": [
+        "昆明 南强街巷 夜景 门头 环境",
+        "昆明 南强街巷 夜景 菜品 推荐 -猪肉 -五花肉 -培根",
+        "Nanqiang Street night market Kunming restaurant"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "fix-kunming-oldstreet.jpg: legacy flat jpg (<4 unique venue WebPs)",
+        "yunnan-lijiang-oldtown.jpg: mismatched Lijiang image on Kunming spot"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d11-b1",
+          "title": "Nanqiang Street Night Market",
+          "dayNumber": 11
+        },
+        {
+          "source": "saved",
+          "id": "yn-spot-nanqiang-night-market",
+          "title": "Nanqiang Street Night Market"
+        }
+      ]
+    },
+    {
+      "city": "yunnan",
+      "slug": "kunming-metro-line3-line6-kmg",
+      "group": "secondary",
+      "dayRef": "Day 12 Backup",
+      "order": 2250,
+      "nameEn": "Kunming Metro Line 3 & 6 to KMG Airport",
+      "nameZh": "昆明 长水国际机场 地铁6号线",
+      "area": "Wuyi Rd to KMG, Kunming",
+      "category": "sight",
+      "shotRoles": [
+        "Entrance / Wide Exterior",
+        "Boardwalk / Courtyard Vibe",
+        "Signature Highlight / View",
+        "Detail / Ambient Context"
+      ],
+      "queries": [
+        "昆明长水国际机场 地铁站 航站楼 门头 外观",
+        "昆明长水国际机场 地铁站 航站楼 环境 实拍",
+        "Kunming Changshui Airport KMG metro terminal"
+      ],
+      "mandatoryReplace": true,
+      "replaceReasons": [
+        "yunnan-dali-oldtown-2.jpg: mismatched Dali image on Kunming spot"
+      ],
+      "aliases": [
+        {
+          "source": "backup",
+          "id": "d12-b1",
+          "title": "Metro Line 3 + Line 6 Backup to KMG",
+          "dayNumber": 12
         }
       ]
     }
